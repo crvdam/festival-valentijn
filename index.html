@@ -417,17 +417,17 @@
   /* ---------- Gastenboek: prikbord met post-its ---------- */
   .checker--third { rotate: -1deg; }
   .guestbook {
-    position: relative; isolation: isolate; overflow: hidden;
+    position: relative; isolation: isolate;
+    overflow: hidden; overflow: clip;   /* clip i.p.v. hidden, anders werkt sticky niet */
     background: #0d0a12;
   }
-  /* foto 1 (landhuis bij nacht) schermvullend als achtergrond */
-  .gb-bg {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: 50% 40%;
-    z-index: -1;
-  }
-  .guestbook::before {   /* lichte waas onderin zodat het formulier en de briefjes uitkomen */
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* Foto 1 (landhuis bij nacht) als achtergrond. Op mobiel is het bord veel langer dan het scherm:
+     de foto blijft dan schermgroot en "plakt" mee tijdens het scrollen, in plaats van uitgerekt te worden. */
+  .gb-bg-wrap { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .gb-bg-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .gb-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .gb-bg-sticky::after {   /* lichte waas zodat het formulier en de briefjes uitkomen */
+    content: ''; position: absolute; inset: 0;
     background: radial-gradient(ellipse at 50% 35%, transparent 40%, rgba(5,3,10,.55) 100%);
   }
   .gb-board { position: relative; min-height: 100vh; min-height: 100svh; }
@@ -748,7 +748,7 @@
 <div class="checker checker--third" aria-hidden="true"></div>
 
 <section class="guestbook" id="gastenboek">
-  <img class="gb-bg" src="assets/1.jpeg" alt="" aria-hidden="true">
+  <div class="gb-bg-wrap" aria-hidden="true"><div class="gb-bg-sticky"><img class="gb-bg" src="assets/1.jpeg" alt=""></div></div>
   <div class="gb-board">
     <div class="gb-panel">
       <h2 class="tag pink title">Gastenboek</h2>
@@ -1311,7 +1311,7 @@ const GuestbookAPI = (() => {
         board.classList.add('is-live'); obs.disconnect();
         board.querySelectorAll('.postit.pending').forEach((el) => { el.classList.remove('pending'); el.classList.add('stick'); });
       }
-    }, { threshold: 0.25 }).observe(board);
+    }, { threshold: 0, rootMargin: '0px 0px -20% 0px' }).observe(board);
   });
 
   form.addEventListener('submit', async (ev) => {
