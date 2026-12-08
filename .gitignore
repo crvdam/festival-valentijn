@@ -1,0 +1,14 @@
+# Systeembestanden
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Lokale instellingen van Claude Code / editors
+.claude/settings.local.json
+.vscode/
+
+# Muziek: auteursrechtelijk beschermd, niet mee in de (openbare) repo
+assets/audio/*.mp3
+
+# Eventuele tooling later
+node_modules/

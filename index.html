@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Got Ants In My Pants And I Need To Dance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Tenor+Sans&family=EB+Garamond:ital@1&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Pinyon+Script&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4efb6;
+    --green: #2f5d37;
+    --ink: #1c0c0e;
+    --pink: #e5196f;
+    --teal: #6ff2d0;
+    --amber: #ffb35c;
+    /* Focuspunt van de foto: moet gelijk zijn aan FOCUS in het script */
+    --focus-x: 55%;
+    --focus-y: 55%;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #120a0c; overflow-x: hidden; }
+  body { overflow-x: clip; }
+  body { font-family: "Tenor Sans", system-ui, sans-serif; color: var(--cream); }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: var(--focus-x) var(--focus-y);
+    /* iets donkerder zodat het licht eruit springt */
+    filter: brightness(.68) saturate(1.15) contrast(1.05);
+    z-index: -2;
+  }
+  /* Gekleurde podiumspots: kleuren het tentdoek in (overlay) */
+  .hero__wash {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: -2;
+  }
+  .hero__fx {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: -1;
+  }
+  /* Donkere verloop bovenin voor leesbaarheid + vignet */
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(18,6,10,.45) 0%, rgba(18,6,10,0) 40%),
+      radial-gradient(ellipse at 55% 60%, transparent 45%, rgba(10,4,6,.55) 100%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* ---------- Tekst in posterstijl (assets/2.jpeg): knipsels op gekleurde blokken ---------- */
+  .hero__text {
+    position: relative;
+    padding: clamp(1.2rem, 4vh, 3rem) clamp(1rem, 4vw, 3.5rem) 0;
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: clamp(.25rem, .8vh, .5rem);
+    max-width: min(84rem, 92vw);
+  }
+  .tag {
+    display: inline-block;
+    padding: .02em .28em .06em;
+    line-height: 1.05;
+    color: var(--cream);
+    text-transform: uppercase;
+    /* donkere schaduwrand zoals op de poster */
+    text-shadow: .045em .055em 0 #2a0b10, -.01em -.01em 0 #2a0b10;
+    box-shadow: .12em .14em 0 rgba(20,5,8,.45);
+    rotate: var(--r, 0deg);
+    translate: var(--x, 0) 0;
+    opacity: 0;
+    animation: slap .55s var(--d, 0s) cubic-bezier(.2,1.6,.4,1) forwards;
+  }
+  .pink  { background: var(--pink); }
+  .green { background: var(--green); }
+  .black { background: var(--ink); }
+
+  .title { font-family: "League Spartan", "Futura", sans-serif; font-weight: 800; letter-spacing: -.01em; }
+  .t1 { font-size: clamp(1.7rem, min(4.6vw, 8.5vh), 7.5rem); }
+  .t2 { font-size: clamp(2.6rem, min(7.4vw, 13.5vh), 12rem); padding-inline: .2em; }
+
+  .hero__info { position: absolute; left: clamp(1rem, 4vw, 3.5rem); bottom: calc(clamp(1.3rem, 2.6vw, 2.3rem) + 1.2vw + 1rem); align-items: flex-end; }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .4rem .8rem; margin-top: clamp(.4rem, 1.4vh, 1rem); }
+  .stack { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; }
+  .label { font-family: "Tenor Sans", "Optima", sans-serif; font-size: clamp(.85rem, min(1.6vw, 3vh), 2.1rem); letter-spacing: .02em; }
+  .italic {
+    font-family: "EB Garamond", Georgia, serif; font-style: italic; text-transform: none;
+    font-size: clamp(1rem, min(2vw, 3.8vh), 2.5rem); padding-inline: .4em;
+  }
+  .date { font-family: "League Spartan", sans-serif; font-weight: 800; font-size: clamp(1.3rem, min(3.2vw, 6vh), 4.6rem); }
+  .rsvp { font-family: "Tenor Sans", sans-serif; font-size: clamp(.7rem, min(1.2vw, 2.2vh), 1.6rem); letter-spacing: .06em; padding-inline: .5em; }
+
+  .scroll-hint {
+    position: absolute; right: clamp(1rem, 4vw, 3.5rem); bottom: calc(clamp(1.3rem, 2.6vw, 2.3rem) + 2.6vw + 1.2rem);
+    font-family: "Tenor Sans", sans-serif; font-size: clamp(.8rem, .95vw, 1.3rem); letter-spacing: .2em; text-transform: uppercase;
+    color: var(--cream); background: var(--ink); padding: .35em .8em;
+    text-shadow: 1px 1px 0 #000;
+    opacity: 0; animation: slap .5s 1.6s forwards, bob 2.4s 2.2s ease-in-out infinite;
+  }
+
+  @keyframes slap {
+    0%   { opacity: 0; transform: scale(1.35) rotate(-4deg); }
+    60%  { opacity: 1; }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+  @media (prefers-reduced-motion: reduce) { .tag, .scroll-hint { animation-duration: .01s; animation-delay: 0s !important; } }
+
+  html { scroll-behavior: smooth; }
+  .scroll-hint { text-decoration: none; }
+
+  /* ---------- Hamburgermenu ---------- */
+  :root { --mb: clamp(3.2rem, 3.2vw, 4.8rem); }   /* maat van de hamburgerknop */
+  .menu-btn {
+    position: fixed; top: clamp(.8rem, 2.5vh, 1.5rem); right: clamp(.8rem, 2.5vw, 1.5rem); z-index: 20;
+    width: var(--mb); height: var(--mb);
+    border: 0; cursor: pointer;
+    background: var(--pink);
+    box-shadow: .25rem .3rem 0 rgba(20,5,8,.55);
+    rotate: 2deg;
+    display: grid; place-content: center; gap: calc(var(--mb) * .12);
+    transition: rotate .25s, transform .15s;
+  }
+  .menu-btn:hover { transform: scale(1.06); }
+  .menu-btn:active { transform: scale(.96); }
+  .menu-btn span {
+    display: block; width: calc(var(--mb) * .5); height: calc(var(--mb) * .07); background: var(--cream);
+    box-shadow: .08rem .1rem 0 #2a0b10;
+    transition: transform .3s cubic-bezier(.2,1.4,.4,1), opacity .2s;
+  }
+  .menu-open .menu-btn { rotate: -3deg; }
+  .menu-open .menu-btn span:nth-child(1) { transform: translateY(calc(var(--mb) * .19)) rotate(45deg); }
+  .menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-btn span:nth-child(3) { transform: translateY(calc(var(--mb) * -.19)) rotate(-45deg); }
+
+  .menu {
+    position: fixed; top: calc(clamp(.8rem, 2.5vh, 1.5rem) + var(--mb) + .8rem); right: clamp(.8rem, 2.5vw, 1.5rem); z-index: 19;
+    display: flex; flex-direction: column; align-items: flex-end; gap: .45rem;
+    pointer-events: none;
+  }
+  .menu a {
+    font-family: "League Spartan", sans-serif; font-weight: 800;
+    font-size: clamp(1.2rem, 1.7vw, 2.4rem);
+    text-decoration: none;
+    opacity: 0; transform: translateX(1.5rem) rotate(4deg);
+    transition: opacity .2s, transform .3s cubic-bezier(.2,1.4,.4,1);
+  }
+  .menu li { list-style: none; }
+  .menu li:nth-child(1) a { --r: -1.5deg; }
+  .menu li:nth-child(2) a { --r: 1.2deg; }
+  .menu li:nth-child(3) a { --r: -.8deg; }
+  .menu a.tag { animation: none; }
+  .menu a:hover, .menu a:focus-visible { background: var(--green); outline: none; }
+  .menu-open .menu { pointer-events: auto; }
+  .menu-open .menu a { opacity: 1; transform: none; }
+  .menu-open .menu li:nth-child(2) a { transition-delay: .05s; }
+  .menu-open .menu li:nth-child(3) a { transition-delay: .1s; }
+  .menu-open .menu li:nth-child(4) a { transition-delay: .15s; }
+  .menu li:nth-child(4) a { --r: 1.8deg; }
+
+  /* ---------- Praktische info op fotomozaïek ---------- */
+  .info {
+    position: relative;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; align-items: center;
+    padding: clamp(4.5rem, 9vh, 6rem) clamp(1rem, 4vw, 3.5rem) clamp(2rem, 6vh, 4rem);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .mosaic {
+    position: absolute; inset: 0; z-index: -2;
+    display: grid; gap: 6px; background: var(--ink);
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas:
+      "p1 p1 p4 p7"
+      "p3 p3 p4 p7"
+      "p6 p8 p8 p5";
+  }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+  .mosaic .p1 { grid-area: p1; } .mosaic .p3 { grid-area: p3; } .mosaic .p4 { grid-area: p4; object-position: 50% 30%; }
+  .mosaic .p5 { grid-area: p5; } .mosaic .p6 { grid-area: p6; object-position: 30% 50%; }
+  .mosaic .p7 { grid-area: p7; } .mosaic .p8 { grid-area: p8; }
+  .info::before {             /* donkere, warme waas zodat de tekst leesbaar blijft */
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(28,12,14,.5), rgba(28,12,14,.2) 85%),
+      linear-gradient(135deg, rgba(229,25,111,.18), rgba(47,93,55,.18));
+  }
+
+  .info__inner { max-width: min(92rem, 100%); margin: 0 auto; width: 100%; }
+  .info__head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: clamp(2.4rem, 5vh, 3.6rem); }
+  .info__head h2 { font-size: clamp(2rem, 4.5vw, 6rem); --r: -1.5deg; }
+  .info__head .rsvp { font-size: clamp(.8rem, 1.3vw, 1.05rem); --r: 2deg; }
+
+  .cards {
+    display: grid; gap: clamp(2.6rem, 4vw, 3.6rem) clamp(1.1rem, 2vw, 1.8rem);
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+  /* Speelse blokken: gekleurde knipsels, licht scheef, rechtgetrokken bij hover */
+  .card {
+    --bg: var(--ink); --fg: var(--cream); --tilt: 0deg;
+    position: relative;
+    background: var(--bg);
+    color: var(--fg);
+    padding: clamp(2.3rem, 3.4vw, 3.4rem) clamp(1.1rem, 1.8vw, 1.6rem) clamp(1.3rem, 2vw, 1.8rem);
+    line-height: 1.55;
+    font-size: clamp(1rem, 1.1vw, 1.4rem);
+    box-shadow: .5rem .55rem 0 rgba(20,5,8,.6);
+    rotate: var(--tilt);
+    transition: rotate .35s cubic-bezier(.2,1.6,.4,1), transform .35s cubic-bezier(.2,1.6,.4,1), box-shadow .35s;
+  }
+  .card:hover { rotate: 0deg; transform: translateY(-4px); box-shadow: .7rem .8rem 0 rgba(20,5,8,.6); }
+  .c-pink   { --bg: var(--pink);  --fg: var(--cream); --tilt: -1.2deg;
+              background-image: radial-gradient(rgba(255,255,255,.16) 1.6px, transparent 1.8px); background-size: 15px 15px; }
+  .c-green  { --bg: var(--green); --fg: var(--cream); --tilt: 1deg;
+              background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 9px, transparent 9px 18px); }
+  .c-paper  { --bg: #fbf3dc; --fg: #2a1612; --tilt: -.8deg;
+              background-image: repeating-linear-gradient(transparent 0 1.55em, rgba(60,90,160,.16) 1.55em calc(1.55em + 1px)); }
+  .c-ink    { --bg: var(--ink); --fg: var(--cream); --tilt: .5deg; }
+  .c-salmon { --bg: #f0906c; --fg: #2a1612; --tilt: 1.4deg;
+              background-image: radial-gradient(rgba(59,22,18,.12) 1.6px, transparent 1.8px); background-size: 15px 15px; }
+
+  /* label als los knipsel schuin over de bovenrand van het blok */
+  .card h3 {
+    position: absolute; z-index: 2;
+    top: -.8em; left: -.45em;
+    font-size: clamp(1.35rem, 2.2vw, 2.4rem);
+    margin: 0; padding: .05em .4em .1em;
+    --r: -4deg;
+    box-shadow: .18em .2em 0 rgba(20,5,8,.55);
+  }
+  .card:nth-child(even) h3 { --r: 3deg; }
+  .card h3.tag { opacity: 1; animation: none; }
+  .card p + p { margin-top: .6rem; }
+  .card strong { font-weight: 400; }
+  .card .todo { opacity: .6; font-style: italic; }
+  .card--wide { grid-column: span 2; }
+
+  .when { display: grid; gap: .9rem; }
+  .when .day { font-family: "League Spartan", sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1; }
+  .when .time { display: block; margin-top: .2rem; }
+  .card .year { position: absolute; right: .9rem; bottom: .6rem; font-family: "League Spartan", sans-serif; font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.6rem); opacity: .22; }
+
+  .fee { width: 100%; border-collapse: collapse; margin-top: .8rem; font-variant-numeric: tabular-nums; }
+  .fee th, .fee td { padding: .45rem .6rem; text-align: right; border-bottom: 1px dashed rgba(244,239,182,.25); }
+  .fee th:first-child, .fee td:first-child { text-align: left; }
+  .fee thead th { font-size: .8em; letter-spacing: .1em; text-transform: uppercase; color: #ff6fb0; }
+  .fee tbody tr { transition: background .2s; }
+  .fee tbody tr:hover { background: rgba(229,25,111,.35); }
+  .fee tr.d66 { cursor: help; }
+
+  @media (max-width: 1100px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    .card--wide { grid-column: auto; }
+    .mosaic {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      grid-template-areas: "p1 p1" "p4 p7" "p3 p6" "p8 p5";
+    }
+  }
+
+  /* ---------- Uitnodiging ---------- */
+  .invite {
+    --sq: clamp(1rem, 2vw, 1.8rem);
+    position: relative;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; align-items: center;
+    padding: clamp(5rem, 10vh, 7rem) calc(var(--sq) * 2 + clamp(1rem, 4vw, 3.5rem)) clamp(4rem, 8vh, 6rem);
+    background: linear-gradient(172deg, #f6a88b 0%, #f08d6c 45%, #e6643f 100%);
+    color: var(--ink);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* geblokte randen links en rechts, zoals op de poster */
+  .invite::before, .invite::after {
+    content: ""; position: absolute; top: -2rem; bottom: -2rem; width: calc(var(--sq) * 2); z-index: -1;
+    background: conic-gradient(#3b1612 25%, transparent 0 50%, #3b1612 0 75%, transparent 0) 0 0 / calc(var(--sq) * 2) calc(var(--sq) * 2);
+    opacity: .85;
+    filter: url(#warp);
+  }
+  .invite::before { left: 0; }
+  .invite::after { right: 0; }
+
+  .invite__inner {
+    max-width: 78rem; margin: 0 auto; width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas: "letter prints" "people people";
+    align-items: center;
+  }
+
+  /* Brief op crèmekleurig briefpapier, elegant cursief zoals een handgeschreven kaart */
+  .letter {
+    grid-area: letter;
+    position: relative; z-index: 3;
+    background: #fbf5e6;
+    padding: clamp(2.4rem, 4vw, 3.4rem) clamp(1.6rem, 3.5vw, 3rem) clamp(2rem, 3.5vw, 2.8rem);
+    rotate: -1.2deg;
+    box-shadow:
+      inset 0 0 0 .7rem #fbf5e6,
+      inset 0 0 0 calc(.7rem + 1px) rgba(120,80,40,.4),
+      inset 0 0 0 calc(.7rem + 4px) #fbf5e6,
+      inset 0 0 0 calc(.7rem + 5px) rgba(120,80,40,.25),
+      .6rem .7rem 0 rgba(59,22,18,.4), 0 1.5rem 3rem rgba(59,22,18,.25);
+    font-family: "Cormorant Garamond", Garamond, Georgia, serif;
+    font-style: italic; font-weight: 400;
+    font-size: clamp(1.15rem, 1.45vw, 1.45rem);
+    line-height: 1.55;
+    color: #2b2440;   /* inktkleur */
+  }
+  .letter::before {   /* plakband */
+    content: ""; position: absolute; top: -.9rem; left: 50%; translate: -50% 0; rotate: 2deg;
+    width: 7rem; height: 1.8rem; background: rgba(255,255,255,.55); box-shadow: 0 1px 3px rgba(0,0,0,.15);
+  }
+  .letter h2 { position: absolute; top: -1.4rem; left: -1rem; font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-style: normal; --r: -3deg; opacity: 1; animation: none; }
+  .letter p + p { margin-top: .7em; }
+  .letter .festival { font-weight: 600; color: #a3164e; }
+  .letter .todo { color: #8a7d6a; }
+  .letter .rsvp-line { margin-top: 1em; }
+  .letter .rsvp-line .script { font-size: 1.9em; line-height: 1; margin-right: .2em; color: #a3164e; }
+  .letter .script { font-family: "Pinyon Script", "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 400; }
+  .letter .sign { margin-top: 1.1em; text-align: right; }
+  .letter .sign .script { display: block; font-size: 1.6em; line-height: 1.15; }
+  .letter .sign .names { font-size: 2.1em; }
+
+  /* Fête-bord groot, als achtergrondfoto achter/naast de brief; landhuis klein erop */
+  .invite__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: "letter prints";
+    align-items: center;
+    position: relative;
+  }
+  .letter { margin-bottom: clamp(2rem, 6vh, 5rem); }
+  .prints {
+    grid-area: prints;
+    position: relative;
+    height: clamp(30rem, 78vh, 62rem);
+    margin-left: clamp(-16rem, -12vw, -4rem);    /* ver onder de brief door */
+    margin-right: clamp(-3rem, -2vw, 0rem);
+  }
+  .print {
+    position: absolute; background: #fffdf6; padding: .7rem;
+    box-shadow: .45rem .55rem 0 rgba(59,22,18,.35), 0 1rem 2rem rgba(59,22,18,.25);
+    transition: rotate .4s cubic-bezier(.2,1.5,.4,1), scale .4s cubic-bezier(.2,1.5,.4,1);
+  }
+  .print img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .print--sign  { inset: 0; rotate: -1.5deg; z-index: 1; padding: clamp(.7rem, 1vw, 1.1rem); }
+  .print--sign img { object-position: 35% 62%; }
+  .print--house { top: -1.5rem; right: -1rem; width: 34%; height: 30%; rotate: 5deg; z-index: 2; }
+  .print--house:hover { rotate: 0deg; scale: 1.05; z-index: 4; }
+
+  /* Personen: onder de brief, schuin, deels over elkaar en over de grote foto */
+  .people {
+    position: absolute; z-index: 4;
+    left: 47%; bottom: clamp(-3.5rem, -5vh, -1rem);   /* rechts van de brief, onderaan over de grote foto */
+    display: flex; align-items: flex-end;
+  }
+  .people .print { position: relative; width: clamp(10rem, 15vw, 19rem); padding: .55rem .55rem 1.4rem; }
+  .people .print img { aspect-ratio: 1; height: auto; }
+  .people .print:nth-child(1) { rotate: -7deg; }
+  .people .print:nth-child(2) { rotate: 5deg; margin-left: clamp(-5rem, -4vw, -2rem); translate: 0 -1.2rem; }
+  .people .print:hover { rotate: 0deg; scale: 1.06; z-index: 5; }
+
+  @media (max-width: 900px) {
+    .invite__inner { grid-template-columns: 1fr; grid-template-areas: "letter" "prints" "people"; }
+    .letter { margin-top: 0; }
+    .prints { margin: -2rem 0 0; height: clamp(24rem, 110vw, 34rem); }
+    .people { position: relative; left: auto; bottom: auto; justify-self: center; margin: -4rem 0 0; }
+  }
+
+  .checker--alt { rotate: 1.4deg; }
+
+  /* ---------- Overgang: geblokt lint zoals aan de zijkanten van de poster ---------- */
+  .checker {
+    --sq: clamp(1.3rem, 2.6vw, 2.3rem);
+    --c1: #3b1612;   /* donkerbruin */
+    --c2: #f0906c;   /* zalm */
+    position: relative; z-index: 5;
+    height: calc(var(--sq) * 2);
+    width: 112vw; margin: calc(var(--sq) * -1) 0 calc(var(--sq) * -1) -6vw;
+    rotate: -1.6deg;
+    background:
+      linear-gradient(90deg, rgba(255,110,60,.35), rgba(255,170,120,0) 30%, rgba(229,25,111,.25) 70%, rgba(255,110,60,.35)),
+      conic-gradient(var(--c1) 25%, var(--c2) 0 50%, var(--c1) 0 75%, var(--c2) 0)
+        0 0 / calc(var(--sq) * 2) calc(var(--sq) * 2);
+    filter: url(#warp) drop-shadow(0 .35rem 0 rgba(20,5,8,.55));
+    animation: checker-run 6s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes checker-run {
+    to { background-position: 0 0, calc(var(--sq) * 2) 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .checker { animation: none; } }
+
+  /* ---------- Gastenboek: prikbord met post-its ---------- */
+  .checker--third { rotate: -1deg; }
+  .guestbook {
+    position: relative; isolation: isolate; overflow: hidden;
+    background: #0d0a12;
+  }
+  /* foto 1 (landhuis bij nacht) schermvullend als achtergrond */
+  .gb-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 40%;
+    z-index: -1;
+  }
+  .guestbook::before {   /* lichte waas onderin zodat het formulier en de briefjes uitkomen */
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 35%, transparent 40%, rgba(5,3,10,.55) 100%);
+  }
+  .gb-board { position: relative; min-height: 100vh; min-height: 100svh; }
+  .gb-panel {
+    position: absolute; z-index: 1000;
+    left: clamp(1.5rem, 4vw, 4.5rem); top: clamp(4.5rem, 9vh, 6.5rem);
+    width: clamp(17rem, 23vw, 27rem);
+    --rh: clamp(7.5rem, 10vw, 12rem);            /* diameter van de wc-rol */
+  }
+  .gb-panel h2 { font-size: clamp(2rem, 4.2vw, 5.5rem); --r: -2deg; opacity: 1; animation: none; }
+  .gb-panel .rsvp { display: inline-block; margin-top: .5rem; font-size: clamp(.8rem, 1.05vw, 1.3rem); --r: 1.5deg; opacity: 1; animation: none; }
+
+  /* Formulier = rol wc-papier op een houder; het formulier staat op het afhangende stuk */
+  .gb-roll {
+    position: relative; height: var(--rh);
+    margin: 1.6rem 1.4rem 0 .4rem;
+  }
+  .gb-roll span { position: absolute; display: block; }
+  .roll-rod {                                     /* koperen stang, steekt links uit */
+    top: 50%; translate: 0 -50%; left: -1.4rem; width: 2.2rem; height: min(calc(var(--rh) * .1), 1rem);
+    background: linear-gradient(180deg, #f7e09a, #c9a14a 55%, #8a6a24); border-radius: 99px; z-index: 0;
+  }
+  .roll-rod--r { left: auto; right: -1.6rem; width: calc(var(--rh) * .28 + 1.6rem); z-index: 3; }
+  .roll-body {
+    inset: 0 calc(var(--rh) * .27) 0 0; z-index: 1;
+    border-radius: calc(var(--rh) * .27) 0 0 calc(var(--rh) * .27) / 50% 0 0 50%;
+    background: linear-gradient(180deg, #e58fab 0%, #fbd6e0 22%, #f9c3d3 52%, #e79ab2 82%, #c06f8a 100%);
+  }
+  .roll-body::after {                             /* reliëf op de rol */
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: radial-gradient(circle, rgba(255,255,255,.35) 0 1.3px, transparent 1.8px) 0 0 / 11px 11px;
+  }
+  .roll-end {                                     /* zijkant: papierringen + kartonnen koker */
+    top: 0; right: 0; width: calc(var(--rh) * .54); height: 100%; z-index: 2;
+    border-radius: 50%;
+    background:
+      radial-gradient(ellipse at center, #2a120c 0 13%, #c49a6c 14% 23%, #8f6440 24% 26%, transparent 27%),
+      repeating-radial-gradient(ellipse at center, #fbd8e2 0 2.5px, #e9a0b8 2.5px 3.5px);
+    box-shadow: inset -3px 0 6px rgba(0,0,0,.22), 1px 0 0 rgba(120,40,70,.3);
+  }
+
+  .gb-sheet {                                     /* het afhangende stuk (draagt de schaduw) */
+    position: relative; z-index: 2;
+    margin: calc(var(--rh) * -.42) calc(1.4rem + var(--rh) * .29) 0 calc(.4rem + var(--rh) * .03);
+    filter: drop-shadow(0 .5rem .5rem rgba(20,5,10,.45));
+    transform-origin: 50% 0;
+    animation: sway 7s ease-in-out infinite;
+  }
+  .gb-sheet:focus-within { animation-play-state: paused; }
+  @keyframes sway { 0%, 100% { rotate: -.7deg; } 50% { rotate: .9deg; } }
+  @media (prefers-reduced-motion: reduce) { .gb-sheet { animation: none; } }
+
+  .gb-form {
+    position: relative;
+    padding: 2.6rem 1.3rem 2.2rem;
+    background-color: #f9c3d3;
+    background-image:
+      linear-gradient(180deg, rgba(150,50,80,.28), rgba(150,50,80,0) 1.8rem),          /* kromming bij de rol */
+      radial-gradient(circle, rgba(255,255,255,.45) 0 1.6px, transparent 2.2px),
+      radial-gradient(circle, rgba(150,40,80,.13) 0 1.6px, transparent 2.2px);
+    background-size: 100% 100%, 14px 14px, 14px 14px;
+    background-position: 0 0, 0 0, 7px 7px;
+    clip-path: var(--tear, none);
+    color: #5a2a40;
+    display: grid; gap: .8rem;
+    font-size: clamp(.85rem, .9vw, 1.1rem);
+  }
+  .gb-form .perf {                                /* perforatielijnen tussen de vellen */
+    position: absolute; left: 0; right: 0; height: 3px; pointer-events: none;
+    background: radial-gradient(circle, rgba(150,50,80,.5) 0 1.1px, transparent 1.5px) 0 0 / 7px 3px repeat-x;
+  }
+  .gb-form label { display: grid; gap: .2rem; letter-spacing: .06em; text-transform: uppercase; font-size: .8em; }
+  .gb-form input, .gb-form textarea {
+    font: inherit; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-size: 1.7em; text-transform: none; letter-spacing: 0;
+    color: #3a2340; background: transparent; border: 0; border-bottom: 2px dashed rgba(120,40,70,.45);
+    padding: .1rem .2rem; resize: vertical;
+  }
+  .gb-form textarea { line-height: 1.15; min-height: 4.4em; }
+  .gb-form input:focus, .gb-form textarea:focus { outline: none; border-bottom-color: var(--pink); }
+  .gb-form button {
+    justify-self: end; border: 0; cursor: pointer;
+    font-family: "League Spartan", sans-serif; font-weight: 800; font-size: 1.4em;
+    opacity: 1; animation: none; --r: 2deg;
+  }
+  .gb-form button:hover { background: var(--pink); }
+
+  /* Briefjes van roze Frans wc-papier: gescheurde boven- en onderrand, reliëfpatroon */
+  .postit {
+    --w: 18rem;
+    position: absolute; left: 0; top: 0;
+    width: var(--w);
+    rotate: var(--rot, 0deg);
+    filter: drop-shadow(0 .5rem .45rem rgba(30,10,0,.45));   /* schaduw volgt de gescheurde vorm */
+    transition: rotate .3s cubic-bezier(.2,1.5,.4,1), scale .3s cubic-bezier(.2,1.5,.4,1);
+  }
+  .postit .sheet {
+    min-height: calc(var(--w) * 1.05);
+    padding: 2rem 1.5rem 1.8rem;
+    background-color: var(--c);
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,.45) 0 1.6px, transparent 2.2px),
+      radial-gradient(circle, rgba(90,60,80,.12) 0 1.6px, transparent 2.2px),
+      linear-gradient(180deg, rgba(255,255,255,.18), rgba(90,60,80,.05));
+    background-size: 14px 14px, 14px 14px, 100% 100%;
+    background-position: 0 0, 7px 7px, 0 0;
+    clip-path: var(--tear);
+    color: #3a2340;
+    font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    font-size: clamp(1.55rem, 1.85vw, 2.3rem); line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .postit .from { display: block; margin-top: .5em; text-align: right; font-weight: 700; }
+  .postit:hover { rotate: 0deg; scale: 1.06; z-index: 999 !important; }
+  .postit.pending { opacity: 0; }
+  .postit.stick { animation: stick .55s var(--delay, 0s) cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes stick {
+    0%   { opacity: 0; transform: translateY(-1.5rem) scale(1.35) rotate(8deg); }
+    60%  { opacity: 1; }
+    100% { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 700px) {
+    .gb-board { min-height: 100svh; }
+    .gb-panel { position: relative; left: auto; top: auto; width: auto; margin: 0 1.2rem; padding-top: 5rem; }
+  }
+
+  /* ---------- Muziekknop naast het menu ---------- */
+  .music-btn {
+    position: fixed; z-index: 20;
+    top: clamp(.8rem, 2.5vh, 1.5rem);
+    right: calc(clamp(.8rem, 2.5vw, 1.5rem) + var(--mb) + .7rem);
+    width: var(--mb); height: var(--mb);
+    border: 0; cursor: pointer; padding: 0;
+    background: var(--green); color: var(--cream);
+    box-shadow: .25rem .3rem 0 rgba(20,5,8,.55);
+    rotate: -3deg;
+    display: grid; place-items: center;
+    transition: transform .15s, background .2s;
+  }
+  .music-btn:hover { transform: scale(1.06); }
+  .music-btn:active { transform: scale(.96); }
+  .music-btn svg { width: 58%; height: 58%; filter: drop-shadow(.06rem .08rem 0 #2a0b10); }
+  .music-btn .eq { display: none; gap: calc(var(--mb) * .07); align-items: flex-end; height: 50%; }
+  .music-btn .eq i { display: block; width: calc(var(--mb) * .1); background: var(--cream); box-shadow: .05rem .06rem 0 #2a0b10; animation: eq .9s ease-in-out infinite; }
+  .music-btn .eq i:nth-child(2) { animation-delay: -.3s; animation-duration: .7s; }
+  .music-btn .eq i:nth-child(3) { animation-delay: -.6s; animation-duration: 1.1s; }
+  .music-btn.is-playing { background: var(--pink); rotate: 2deg; }
+  .music-btn.is-playing svg { display: none; }
+  .music-btn.is-playing .eq { display: flex; }
+  @keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .music-btn .eq i { animation: none; height: 70%; } }
+
+  .music-toast {
+    position: fixed; z-index: 21;
+    top: calc(clamp(.8rem, 2.5vh, 1.5rem) + var(--mb) + .8rem);
+    right: clamp(.8rem, 2.5vw, 1.5rem);
+    max-width: min(22rem, 80vw);
+    font-family: "Tenor Sans", sans-serif; font-size: .9rem; line-height: 1.4;
+    color: var(--cream); background: var(--ink);
+    padding: .6rem .8rem; box-shadow: .25rem .3rem 0 rgba(20,5,8,.55);
+    opacity: 0; translate: 0 -.4rem; pointer-events: none;
+    transition: opacity .25s, translate .25s;
+  }
+  .music-toast.show { opacity: 1; translate: 0 0; }
+  .music-toast code { color: #ff8fc4; font-size: .85em; }
+
+  .debug-note {
+    position: fixed; right: .6rem; bottom: .6rem; font: 12px/1.3 monospace;
+    background: rgba(0,0,0,.6); padding: .4rem .6rem; border-radius: 4px; display: none;
+  }
+  body.debug .debug-note { display: block; }
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <img class="hero__img" src="assets/9.jpeg" alt="Discobollen onder het dak van een kleurrijke circustent">
+  <canvas class="hero__wash" aria-hidden="true"></canvas>
+  <canvas class="hero__fx" aria-hidden="true"></canvas>
+
+  <div class="hero__text">
+    <h1 class="stack" aria-label="I got ants in my pants and I need to dance">
+      <span class="tag pink title t1" style="--r:-1.5deg;--d:.15s">I got ants in</span>
+      <span class="tag pink title t1" style="--r:1deg;--x:1.2em;--d:.3s">my pants</span>
+      <span class="tag pink title t1" style="--r:-.6deg;--x:.4em;--d:.45s">and I need to</span>
+      <span class="tag pink title t2" style="--r:1.4deg;--x:2.2em;--d:.65s">Dance</span>
+    </h1>
+  </div>
+  <div class="hero__info row">
+      <div class="stack">
+        <span class="tag green label" style="--r:-2deg;--d:.9s">Fête · Festival · Live musique</span>
+        <span class="tag black italic" style="--r:-3deg;--x:2em;--d:1s">tous les âges</span>
+      </div>
+      <div class="stack">
+        <span class="tag pink date" style="--r:1.5deg;--d:1.15s">30 avril &amp;</span>
+        <span class="tag pink date" style="--r:-1deg;--d:1.25s">01 mai 2027</span>
+        <span class="tag black rsvp" style="--r:-1.5deg;--x:.6em;--d:1.35s">RSVP avant 1 janvier</span>
+      </div>
+    </div>
+
+  <a class="scroll-hint" href="#uitnodiging">Lees verder ↓</a>
+</section>
+
+<!-- Geblokt lint als overgang; het SVG-filter geeft de golvende "gekopieerde poster"-vervorming -->
+<div class="checker" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="warp" x="-5%" y="-40%" width="110%" height="180%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.03" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<section class="invite" id="uitnodiging">
+  <div class="invite__inner">
+    <article class="letter">
+      <h2 class="tag pink title">Uitnodiging</h2>
+      <p>Hierbij de uitnodiging voor het tweedaagse mini-festival <span class="festival">I Have Got Ants In My Pants And I Need To Dance</span>, ter ere van onze verjaardagen.</p>
+      <p>We kijken er naar uit om jullie te omhelzen in de Franse lentezon en onze band te vieren met muziek, workshops en dansjes op een hele bijzondere plek. De line-up begint vorm te krijgen. Maar er is nog ruimte in het programma. <span class="todo">(namen volgen)</span> Wil jij nog een bijdrage leveren of ken je iemand? Laat het ons weten.</p>
+      <p class="rsvp-line"><span class="script">Meld je aan!</span> Graag vóór 1 januari 2027.</p>
+      <p class="sign"><span class="script">Liefs,</span><span class="script names">Ine, Arthur en Valentijn</span></p>
+    </article>
+
+    <div class="prints">
+      <figure class="print print--house"><img src="assets/10.jpeg" alt="Het landhuis met een tafel op het gras"></figure>
+      <figure class="print print--sign"><img src="assets/12.jpeg" alt="Handgeschilderd bord 'Fête' met een pijl naar rechts"></figure>
+    </div>
+
+    <div class="people">
+      <figure class="print"><img src="assets/cut/duo.jpg" alt="Twee lachende feestgangers maken een selfie"></figure>
+      <figure class="print"><img src="assets/11.jpeg" alt="Twee verklede feestgangers in de rode tent"></figure>
+    </div>
+  </div>
+</section>
+
+<div class="checker checker--alt" aria-hidden="true"></div>
+
+<!-- Muziek: zet het bestand in assets/audio/ants-in-my-pants.mp3 -->
+<button class="music-btn" type="button" aria-label="Muziek afspelen" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v11.55A4 4 0 1 0 11 18V8h7V3H9z"/></svg>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<audio class="music" src="assets/audio/ants-in-my-pants.mp3" preload="none" loop></audio>
+<div class="music-toast" role="status" aria-live="polite"></div>
+
+<!-- Hamburgermenu -->
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+  <span></span><span></span><span></span>
+</button>
+<nav class="menu" id="menu" aria-label="Hoofdmenu">
+  <ul style="display:contents">
+    <li><a class="tag pink" href="#top">Home</a></li>
+    <li><a class="tag pink" href="#uitnodiging">Uitnodiging</a></li>
+    <li><a class="tag pink" href="#info">Praktische info</a></li>
+    <li><a class="tag pink" href="#gastenboek">Gastenboek</a></li>
+  </ul>
+</nav>
+
+<section class="info" id="info">
+  <div class="mosaic" aria-hidden="true">
+    <img class="p1" src="assets/1.jpeg" alt="" loading="lazy">
+    <img class="p3" src="assets/3.jpeg" alt="" loading="lazy">
+    <img class="p4" src="assets/4.jpeg" alt="" loading="lazy">
+    <img class="p5" src="assets/5.jpeg" alt="" loading="lazy">
+    <img class="p6" src="assets/6.jpeg" alt="" loading="lazy">
+    <img class="p7" src="assets/7.jpeg" alt="" loading="lazy">
+    <img class="p8" src="assets/8.jpeg" alt="" loading="lazy">
+  </div>
+
+  <div class="info__inner">
+    <div class="info__head">
+      <h2 class="tag pink title">Praktische info</h2>
+      <span class="tag black rsvp">Meld je aan vóór 1 januari 2027!</span>
+    </div>
+
+    <div class="cards">
+      <article class="card c-pink">
+        <span class="year" aria-hidden="true">2027</span>
+        <h3 class="tag black label">Data &amp; aanvang</h3>
+        <div class="when">
+          <p><span class="day">Vr 30 april</span><span class="time">vanaf 16:00 tot laat</span></p>
+          <p><span class="day">Za 1 mei</span><span class="time">vanaf 14:00 tot laat</span></p>
+        </div>
+      </article>
+
+      <article class="card c-green">
+        <h3 class="tag pink label">Adres</h3>
+        <p><strong>Grimaudy</strong><br>87140 Roussac<br>Frankrijk</p>
+      </article>
+
+      <article class="card c-paper">
+        <h3 class="tag green label">Eten &amp; drinken</h3>
+        <p>Wij verzorgen diner en drankjes op vrijdag en zaterdag, en ontbijt voor de kampeerders.</p>
+        <p>Lunch is niet verzorgd.</p>
+      </article>
+
+      <article class="card card--wide c-ink">
+        <h3 class="tag pink label">Bijdrage</h3>
+        <p>Geef ons een festivalcadeau! Doe een bijdrage aan het festival die je kunt missen. Hieronder een richtlijn:</p>
+        <table class="fee">
+          <thead><tr><th></th><th>Alleen</th><th>Samen</th><th>Gezin</th></tr></thead>
+          <tbody>
+            <tr><td>Solidair</td><td>€ 20</td><td>€ 40</td><td>€ 50</td></tr>
+            <tr><td>Jan Modaal</td><td>€ 40</td><td>€ 80</td><td>€ 100</td></tr>
+            <tr class="d66"><td>D66-tarief</td><td>€ 80</td><td>€ 160</td><td>€ 200</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card c-salmon">
+        <h3 class="tag green label">Logeren</h3>
+        <p>Je bent welkom om op het terrein te kamperen t/m zondag. Je kunt je kampement opzetten vanaf <span class="todo">(tijd volgt)</span>. We zorgen voor simpele faciliteiten.</p>
+        <p>Je kunt ook in de buurt een logement zoeken. <span class="todo">(tips volgen)</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="checker checker--third" aria-hidden="true"></div>
+
+<section class="guestbook" id="gastenboek">
+  <img class="gb-bg" src="assets/1.jpeg" alt="" aria-hidden="true">
+  <div class="gb-board">
+    <div class="gb-panel">
+      <h2 class="tag pink title">Gastenboek</h2>
+      <div class="gb-roll" aria-hidden="true">
+        <span class="roll-rod"></span><span class="roll-body"></span><span class="roll-end"></span><span class="roll-rod roll-rod--r"></span>
+      </div>
+      <div class="gb-sheet">
+        <form class="gb-form">
+          <span class="perf" style="top: 9.5rem"></span>
+          <span class="perf" style="top: 19rem"></span>
+          <label>Je naam <input name="name" maxlength="40" required autocomplete="name"></label>
+          <label>Je bericht <textarea name="msg" maxlength="240" rows="3" required></textarea></label>
+          <button class="tag green" type="submit">Plak</button>
+        </form>
+      </div>
+    </div>
+    <!-- post-its worden hier door het script geplaatst -->
+  </div>
+</section>
+
+
+<img id="d66-head" src="assets/cut/robs-hoofd.webp" alt="" hidden>
+<div class="debug-note">debug: druk op <b>D</b> om uit te zetten</div>
+
+<script>
+(() => {
+  // ---------- Config ----------
+  const IMG_W = 640, IMG_H = 443;           // afmetingen van assets/9.jpeg
+  const FOCUS = { x: 0.55, y: 0.55 };        // = --focus-x / --focus-y in CSS
+  // Discobollen in beeldpixels (opgemeten in de originele foto)
+  const BALLS = [
+    { x: 381,   y: 277, r: 55,   beams: 70, twinkleRate: 11, flashEvery: [2, 4.5] }, // grote bol
+    { x: 227,   y: 274, r: 31,   beams: 38, twinkleRate: 6.5, flashEvery: [3.2, 7.5] },     // links
+    { x: 319.5, y: 213, r: 21.5, beams: 26, twinkleRate: 4.5, flashEvery: [4.2, 9] },   // klein, boven
+  ];
+  const COLORS = [
+    [255, 246, 232], [255, 246, 232], [255, 240, 220], // vooral warm wit
+    [111, 242, 208],                                    // teal (zoals de tentverlichting)
+    [255, 122, 200],                                    // roze
+    [255, 179, 92],                                     // amber
+  ];
+  // Gekleurde podiumspots die op de beat aan/uit gaan
+  const BPM = 120;
+  const WASH_LIGHTS = [                       // positie + straal in beeldpixels
+    { x: 90,  y: 70,  r: 260 },   // linksboven
+    { x: 330, y: 110, r: 220 },   // midden boven
+    { x: 570, y: 40,  r: 240 },   // rechtsboven (tentmast)
+    { x: 615, y: 260, r: 230 },   // rechts
+    { x: 470, y: 420, r: 220 },   // rechtsonder (rand)
+    { x: 160, y: 420, r: 220 },   // linksonder (rand)
+    { x: 35,  y: 290, r: 230 },   // links
+  ];
+  const WASH_COLORS = [
+    [255, 30, 150],  // magenta
+    [0, 230, 190],   // teal
+    [255, 150, 20],  // amber
+    [140, 60, 255],  // violet
+    [255, 40, 40],   // rood
+    [40, 130, 255],  // blauw
+  ];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Setup ----------
+  const canvas = document.querySelector('.hero__fx');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, dpr = 1, scale = 1, offX = 0, offY = 0, diag = 0;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    W = rect.width; H = rect.height; diag = Math.hypot(W, H);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    // Zelfde rekensom als object-fit: cover + object-position
+    scale = Math.max(W / IMG_W, H / IMG_H);
+    offX = (W - IMG_W * scale) * FOCUS.x;
+    offY = (H - IMG_H * scale) * FOCUS.y;
+  }
+  const toScreen = (b) => ({ x: offX + b.x * scale, y: offY + b.y * scale, r: b.r * scale });
+
+  // Kleurenspots: zachte vlakken, dus een canvas op lage resolutie is genoeg
+  const wash = document.querySelector('.hero__wash');
+  const wctx = wash.getContext('2d');
+  const WASH_RES = 0.35;
+  function resizeWash() {
+    wash.width = Math.max(1, Math.round(W * WASH_RES));
+    wash.height = Math.max(1, Math.round(H * WASH_RES));
+  }
+  addEventListener('resize', resizeWash);
+  addEventListener('resize', resize);
+  resize(); resizeWash();
+
+  // ---------- Sprites (vooraf gerenderd, sneller dan per frame gradients) ----------
+  function makeSprite(size, draw) {
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    draw(c.getContext('2d'), size); return c;
+  }
+  const spotSprites = COLORS.map(([r, g, b]) => makeSprite(64, (g2, s) => {
+    const grd = g2.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+    grd.addColorStop(0,   `rgba(255,255,255,1)`);
+    grd.addColorStop(0.25,`rgba(${r},${g},${b},.9)`);
+    grd.addColorStop(0.6, `rgba(${r},${g},${b},.25)`);
+    grd.addColorStop(1,   `rgba(${r},${g},${b},0)`);
+    g2.fillStyle = grd; g2.fillRect(0, 0, s, s);
+  }));
+  const glowSprite = makeSprite(128, (g2, s) => {
+    const grd = g2.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.15, 'rgba(255,250,240,.75)');
+    grd.addColorStop(0.45, 'rgba(255,220,200,.18)');
+    grd.addColorStop(1, 'rgba(255,200,200,0)');
+    g2.fillStyle = grd; g2.fillRect(0, 0, s, s);
+  });
+  // Lens-flare ster: lange horizontale streep + kortere verticale + diagonalen
+  const flareSprite = makeSprite(512, (g2, s) => {
+    const c = s / 2;
+    g2.globalCompositeOperation = 'lighter';
+    const streak = (len, thick, angle, alpha) => {
+      g2.save(); g2.translate(c, c); g2.rotate(angle);
+      const grd = g2.createLinearGradient(-len, 0, len, 0);
+      grd.addColorStop(0, 'rgba(255,240,255,0)');
+      grd.addColorStop(0.5, `rgba(255,255,255,${alpha})`);
+      grd.addColorStop(1, 'rgba(255,240,255,0)');
+      g2.fillStyle = grd;
+      g2.beginPath(); g2.ellipse(0, 0, len, thick, 0, 0, Math.PI * 2); g2.fill();
+      g2.restore();
+    };
+    streak(c, 3.2, 0, .95);
+    streak(c * .55, 2.4, Math.PI / 2, .8);
+    streak(c * .32, 1.6, Math.PI / 4, .5);
+    streak(c * .32, 1.6, -Math.PI / 4, .5);
+    const grd = g2.createRadialGradient(c, c, 0, c, c, c * .35);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.12, 'rgba(255,248,235,.85)');
+    grd.addColorStop(0.4, 'rgba(255,190,220,.25)');
+    grd.addColorStop(1, 'rgba(255,190,220,0)');
+    g2.fillStyle = grd; g2.fillRect(0, 0, s, s);
+  });
+
+  // ---------- Model per bol ----------
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+
+  for (const b of BALLS) {
+    // Spiegeltegeltjes: lat/lon-raster op een bol
+    b.tiles = [];
+    const rows = 14, dLat = Math.PI / rows;
+    for (let i = 0; i < rows; i++) {
+      const lat = -Math.PI / 2 + (i + 0.5) * dLat;
+      const n = Math.max(4, Math.round(2 * Math.PI * Math.cos(lat) / dLat));
+      for (let j = 0; j < n; j++) b.tiles.push({ lat, lon: (j / n) * Math.PI * 2, dLat, dLon: (Math.PI * 2) / n });
+    }
+    // Lichtstralen: willekeurige richtingen op de bol (gereflecteerde spot)
+    b.dirs = Array.from({ length: b.beams }, () => ({
+      lat: Math.asin(rand(-0.85, 0.85)),
+      lon: rand(0, Math.PI * 2),
+      color: (Math.random() * COLORS.length) | 0,
+      phase: rand(0, Math.PI * 2),
+      freq: rand(1, 3.2),
+      size: rand(0.7, 1.3),
+    }));
+    b.rot = rand(0, Math.PI * 2);
+    b.speed = rand(0.3, 0.45) * (Math.random() < .5 ? 1 : -1) * (reduceMotion ? 0.3 : 1);
+    b.twinkles = [];   // korte glinsteringen van een tegeltje
+    b.flash = null;    // "licht in je oog"-moment
+    b.nextFlash = rand(1, b.flashEvery[1]);
+  }
+
+  // ---------- Kleurenspots op de beat ----------
+  const washSprites = WASH_COLORS.map(([r, g, b]) => makeSprite(128, (g2, s) => {
+    const grd = g2.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+    grd.addColorStop(0,   `rgba(${r},${g},${b},1)`);
+    grd.addColorStop(0.45,`rgba(${r},${g},${b},.55)`);
+    grd.addColorStop(1,   `rgba(${r},${g},${b},0)`);
+    g2.fillStyle = grd; g2.fillRect(0, 0, s, s);
+  }));
+  const lights = WASH_LIGHTS.map((l) => ({ ...l, color: 0, born: -99, attack: .03, decay: 4, peak: 0 }));
+  const fire = (i, color, t, { attack = 0.03, decay = 4, peak = 1 } = {}) =>
+    Object.assign(lights[i], { color, born: t, attack, decay, peak });
+  const lightLevel = (l, t) => {
+    const age = t - l.born;
+    if (age < 0) return 0;
+    return l.peak * (age < l.attack ? age / l.attack : Math.exp(-(age - l.attack) * l.decay));
+  };
+
+  // Elke maat (4 tellen) een ander lichtpatroon, met per maat 2 kleuren
+  const PATTERNS = {
+    chase(step, t, [c1, c2]) {          // spots lopen rond, op elke achtste noot
+      fire((this.start + step) % lights.length, step % 2 ? c2 : c1, t, { decay: 3 });
+    },
+    alternate(step, t, [c1, c2]) {      // even/oneven spots wisselen per tel
+      if (step % 2) return;
+      const beat = step / 2;
+      lights.forEach((_, i) => { if (i % 2 === beat % 2) fire(i, beat % 2 ? c2 : c1, t, { decay: 3.2 }); });
+    },
+    hits(step, t, [c1, c2]) {           // alles tegelijk op tel 1 en 3
+      if (step === 0 || step === 4) lights.forEach((_, i) => fire(i, step ? c2 : c1, t, { decay: 2.2 }));
+    },
+    hold(step, t, [c1, c2]) {           // twee spots faden in en blijven de maat aan
+      if (step === 0) { const a = this.start % lights.length, b = (a + 3) % lights.length;
+        fire(a, c1, t, { attack: .35, decay: .5 }); fire(b, c2, t, { attack: .35, decay: .5 }); }
+    },
+    rest() {},                          // even alleen de discobollen
+  };
+  const PATTERN_WEIGHTS = reduceMotion ? [['hold', 1]] : [['chase', 3], ['alternate', 3], ['hits', 2], ['hold', 2], ['rest', 1]];
+  const pickPattern = () => {
+    let x = Math.random() * PATTERN_WEIGHTS.reduce((s, [, w]) => s + w, 0);
+    for (const [name, w] of PATTERN_WEIGHTS) if ((x -= w) < 0) return name;
+    return 'hold';
+  };
+  const beat = { clock: 0, step: -1, pattern: 'hits', colors: [0, 1], start: 0, lastBeat: -99 };
+  function updateBeat(dt, t) {
+    beat.clock += dt;
+    const eighth = 60 / BPM / 2;
+    const step = Math.floor(beat.clock / eighth) % 8;   // 8 achtsten per maat
+    if (step === beat.step) return;
+    beat.step = step;
+    if (step === 0) {                                   // nieuwe maat
+      beat.pattern = pickPattern();
+      const c1 = (Math.random() * WASH_COLORS.length) | 0;
+      beat.colors = [c1, (c1 + 1 + ((Math.random() * (WASH_COLORS.length - 1)) | 0)) % WASH_COLORS.length];
+      beat.start = (Math.random() * lights.length) | 0;
+    }
+    if (step % 2 === 0) beat.lastBeat = t;              // voor de "kick"-puls van de discostralen
+    PATTERNS[beat.pattern].call(beat, step, t, beat.colors);
+  }
+
+  // Projectie van een punt op de bol (lat, lon) naar 2D + diepte (z>0 = naar kijker)
+  function project(lat, lon, rot) {
+    const th = lon + rot, cl = Math.cos(lat);
+    return { x: cl * Math.sin(th), y: -Math.sin(lat), z: cl * Math.cos(th) };
+  }
+
+  function drawTile(c, tile, rot, alpha, shrink = 0.82) {
+    const hl = tile.dLat * shrink / 2, hn = tile.dLon * shrink / 2;
+    const pts = [
+      project(tile.lat - hl, tile.lon - hn, rot), project(tile.lat - hl, tile.lon + hn, rot),
+      project(tile.lat + hl, tile.lon + hn, rot), project(tile.lat + hl, tile.lon - hn, rot),
+    ];
+    ctx.beginPath();
+    pts.forEach((p, i) => { const x = c.x + p.x * c.r, y = c.y + p.y * c.r; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.closePath();
+    ctx.fillStyle = `rgba(255,252,245,${alpha})`;
+    ctx.fill();
+  }
+
+  // ---------- Render loop ----------
+  let last = performance.now(), debug = false;
+  addEventListener('keydown', (e) => { if (e.key === 'd' || e.key === 'D') { debug = !debug; document.body.classList.toggle('debug', debug); } });
+
+  // Niet tekenen als de hero uit beeld is gescrold (scheelt CPU/batterij)
+  let heroVisible = true;
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(document.querySelector('.hero'));
+
+  function frame(now) {
+    if (!heroVisible) { last = now; requestAnimationFrame(frame); return; }
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    const t = now / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    let screenFlash = 0;
+
+    // Kleurenspots
+    updateBeat(dt, t);
+    wctx.setTransform(1, 0, 0, 1, 0, 0);
+    wctx.clearRect(0, 0, wash.width, wash.height);
+    wctx.globalCompositeOperation = 'lighter';
+    for (const l of lights) {
+      const lv = lightLevel(l, t);
+      if (lv < 0.01) continue;
+      const c = toScreen(l), k = WASH_RES;
+      wctx.globalAlpha = Math.min(1, lv * 0.95);
+      wctx.drawImage(washSprites[l.color], (c.x - c.r) * k, (c.y - c.r) * k, c.r * 2 * k, c.r * 2 * k);
+    }
+    wctx.globalAlpha = 1;
+    // een vleugje van hetzelfde licht ook als gloed (screen-laag)
+    ctx.globalAlpha = 0.22;
+    ctx.drawImage(wash, 0, 0, W, H);
+    ctx.globalAlpha = 1;
+    const kick = Math.exp(-(t - beat.lastBeat) * 7);   // 1 op de tel, zakt snel weg
+
+    for (const b of BALLS) {
+      b.rot += b.speed * dt;
+      const c = toScreen(b);
+      const reach = diag * 0.75;
+
+      // 1) Stralen + lichtvlekjes op het tentdoek
+      for (const d of b.dirs) {
+        const p = project(d.lat, d.lon, b.rot);
+        const len2d = Math.hypot(p.x, p.y);
+        const flick = (0.55 + 0.45 * Math.sin(t * d.freq + d.phase)) * (0.85 + 0.35 * kick);
+        const [cr, cg, cb] = COLORS[d.color];
+        const ux = p.x / (len2d || 1), uy = p.y / (len2d || 1);
+
+        if (p.z > 0) {
+          // Straal richting kijker: zichtbare lichtbundel in de "rook"
+          const L = reach * len2d * (0.5 + 0.5 * p.z);
+          const w0 = c.r * 0.05, w1 = L * 0.022 * d.size;
+          const nx = -uy, ny = ux;
+          const sx = c.x + ux * c.r * 0.9, sy = c.y + uy * c.r * 0.9;
+          const ex = c.x + ux * L, ey = c.y + uy * L;
+          const a = 0.16 * flick * (0.3 + p.z);
+          const grd = ctx.createLinearGradient(sx, sy, ex, ey);
+          grd.addColorStop(0, `rgba(${cr},${cg},${cb},${a})`);
+          grd.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+          ctx.fillStyle = grd;
+          ctx.beginPath();
+          ctx.moveTo(sx + nx * w0, sy + ny * w0);
+          ctx.lineTo(ex + nx * w1, ey + ny * w1);
+          ctx.lineTo(ex - nx * w1, ey - ny * w1);
+          ctx.lineTo(sx - nx * w0, sy - ny * w0);
+          ctx.closePath(); ctx.fill();
+        } else {
+          // Straal weg van kijker: raakt het tentdoek → lichtvlekje dat meedraait
+          const dist = reach * 0.9 * len2d;
+          if (dist < c.r * 1.25) continue; // achter de bol zelf
+          const x = c.x + ux * dist, y = c.y + uy * dist;
+          const fadeEdge = Math.min(1, -p.z * 4);              // zacht opkomen/verdwijnen bij de rand
+          const s = (8 + 20 * len2d) * d.size * (scale / 2.2) + 3;
+          ctx.save();
+          ctx.translate(x, y); ctx.rotate(Math.atan2(uy, ux));
+          ctx.globalAlpha = Math.min(1, 1.1 * flick * fadeEdge);
+          ctx.drawImage(spotSprites[d.color], -s * (1 + len2d * 0.8), -s, s * 2 * (1 + len2d * 0.8), s * 2);
+          ctx.restore();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // 2) Glinsterende tegeltjes op de bol
+      if (Math.random() < b.twinkleRate * dt) {
+        const tile = pick(b.tiles);
+        if (project(tile.lat, tile.lon, b.rot).z > 0.15)
+          b.twinkles.push({ tile, born: t, life: rand(0.1, 0.28) });
+      }
+      b.twinkles = b.twinkles.filter((tw) => t - tw.born < tw.life);
+      for (const tw of b.twinkles) {
+        const k = (t - tw.born) / tw.life, e = Math.sin(k * Math.PI);
+        const p = project(tw.tile.lat, tw.tile.lon, b.rot);
+        if (p.z <= 0) continue;
+        drawTile(c, tw.tile, b.rot, 0.9 * e);
+        const gs = c.r * 0.55 * e;
+        ctx.globalAlpha = 0.7 * e;
+        ctx.drawImage(glowSprite, c.x + p.x * c.r - gs, c.y + p.y * c.r - gs, gs * 2, gs * 2);
+        ctx.globalAlpha = 1;
+      }
+
+      // 3) Af en toe: een tegeltje kaatst de spot recht in je oog
+      b.nextFlash -= dt;
+      if (!b.flash && b.nextFlash <= 0 && !reduceMotion) {
+        const front = b.tiles.filter((tl) => {
+          const p = project(tl.lat, tl.lon, b.rot); return p.z > 0.75 && Math.abs(tl.lat) < 0.7;
+        });
+        if (front.length) b.flash = { tile: pick(front), born: t, life: rand(0.65, 1.1) };
+        b.nextFlash = rand(...b.flashEvery);
+      }
+      if (b.flash) {
+        const f = b.flash, age = t - f.born;
+        if (age > f.life) { b.flash = null; }
+        else {
+          const e = age < 0.07 ? age / 0.07 : Math.exp(-(age - 0.07) * 5.5);
+          const p = project(f.tile.lat, f.tile.lon, b.rot);
+          const fx = c.x + p.x * c.r, fy = c.y + p.y * c.r;
+          drawTile(c, f.tile, b.rot, Math.min(1, e * 1.4), 0.9);
+          const fs = Math.max(c.r * 7, 220) * (0.55 + 0.45 * e);
+          ctx.globalAlpha = e;
+          ctx.drawImage(flareSprite, fx - fs, fy - fs, fs * 2, fs * 2);
+          // lens-"ghosts" op de lijn van de flare naar het midden van het scherm
+          const mx = W / 2 - fx, my = H / 2 - fy;
+          [[0.6, 0.18, 1], [1.25, 0.1, 4], [1.6, 0.14, 3]].forEach(([k, sz, ci]) => {
+            const gs = c.r * 2 * sz * 6 * (0.6 + 0.4 * e);
+            ctx.globalAlpha = 0.18 * e;
+            ctx.drawImage(spotSprites[ci], fx + mx * k - gs, fy + my * k - gs, gs * 2, gs * 2);
+          });
+          ctx.globalAlpha = 1;
+          screenFlash = Math.max(screenFlash, e * (b.r / 55));
+        }
+      }
+
+      if (debug) {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = '#0f0'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalCompositeOperation = 'lighter';
+      }
+    }
+
+    // Heel kort het hele beeld iets oplichten bij een "oog-flits"
+    if (screenFlash > 0.01) {
+      ctx.fillStyle = `rgba(255,240,225,${0.12 * screenFlash})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// ---------- Gastenboek ----------
+// Opslag zit achter GuestbookAPI: nu een demo met voorbeeldberichten + localStorage,
+// later te vervangen door echte API-calls (list/add met dezelfde vorm).
+const GuestbookAPI = (() => {
+  const KEY = 'ants-gastenboek-demo';
+  const SAMPLE = [
+    { name: 'Sanne & Joost', msg: 'Wij zijn erbij! De dansschoenen staan al klaar 💃🕺' },
+    { name: 'Ruben', msg: 'Ik neem mijn tent én mijn gitaar mee. Iemand zin in een kampvuur?' },
+    { name: 'Lotte', msg: 'Gefeliciteerd alle drie! Kan niet wachten op de Franse lentezon ☀️' },
+    { name: 'Femke', msg: 'Mag ik een workshop zuurdesem bakken geven? 🍞' },
+    { name: 'Daan', msg: 'Ants in my pants: check. Zin: enorm.' },
+    { name: 'Familie de Vries', msg: 'Wij komen met z’n vieren, de kinderen dansen het hardst!' },
+    { name: 'Pieter', msg: 'D66-tarief, uiteraard. 😉' },
+    { name: 'Noor', msg: 'Wie neemt de discobal mee? Ik zorg voor de glitters ✨' },
+    { name: 'Mila', msg: 'Tot op de dansvloer! x' },
+    { name: 'Bram', msg: 'Ik kan helaas maar één dag, maar dan dans ik dubbel zo hard.' },
+  ];
+  const own = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+  return {
+    async list() { return [...SAMPLE, ...own()]; },
+    async add(entry) {
+      const all = own(); all.push(entry);
+      try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {}
+      return entry;
+    },
+  };
+})();
+
+(() => {
+  const board = document.querySelector('.gb-board');
+  const panel = document.querySelector('.gb-panel');
+  const form = document.querySelector('.gb-form');
+  if (!board) return;
+
+  // pastelkleuren wc-papier
+  const COLORS = [
+    ['roze', '#f9c3d3'], ['lichtblauw', '#c6e2f7'], ['mint', '#c8efd9'], ['citroen', '#fbf0a9'],
+    ['lila', '#ddd0f5'], ['perzik', '#fdd3b5'], ['crème', '#fbf6ea'],
+  ];
+  // gescheurde rand: per vel een eigen kartelpatroon boven en onder
+  function tearPath(top = true) {
+    const pts = [], depth = 9;
+    if (!top) pts.push('0% 0%', '100% 0%');
+    else for (let x = 0; x <= 100; x += 2 + Math.random() * 3) pts.push(`${Math.min(100, x).toFixed(1)}% ${(Math.random() * depth).toFixed(1)}px`);
+    if (top) pts.push(`100% ${(Math.random() * depth).toFixed(1)}px`);
+    const bottom = [];
+    for (let x = 100; x >= 0; x -= 2 + Math.random() * 3) bottom.push(`${Math.max(0, x).toFixed(1)}% calc(100% - ${(Math.random() * depth).toFixed(1)}px)`);
+    bottom.push(`0% calc(100% - ${(Math.random() * depth).toFixed(1)}px)`);
+    return `polygon(${pts.concat(bottom).join(', ')})`;
+  }
+
+  form.style.setProperty('--tear', tearPath(false));   // afhangend stuk: alleen onderaan gescheurd
+
+  const notes = [];      // { el, fx, fy } — positie als fractie van het bord, zodat resizen niet alles husselt
+  let zTop = 10;
+
+  const noteWidth = () => {
+    const W = board.clientWidth;
+    return W < 700 ? Math.round(Math.min(300, W - 2 * 18 - 30)) : Math.round(Math.min(360, Math.max(225, W * 0.18)));
+  };
+  const rectOf = (el) => {
+    const b = board.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
+  };
+  const overlap = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+  const grow = (r, g) => ({ x: r.x - g, y: r.y - g, w: r.w + 2 * g, h: r.h + 2 * g });
+
+  // Op smalle schermen groeit het bord mee met het aantal briefjes (één kolom)
+  function ensureHeight(count) {
+    if (board.clientWidth >= 700) { board.style.minHeight = ''; return; }
+    const w = noteWidth();
+    board.style.minHeight = (panel.offsetTop + panel.offsetHeight + count * (w * 1.25 + 30) + 60) + 'px';
+  }
+
+  // Zoek een plek: liefst helemaal vrij, anders de plek met de minste overlap.
+  function findSpot(w, h) {
+    const W = board.clientWidth, H = board.clientHeight, pad = 26;
+    // titel en formulier blijven vrij (de titel steekt breder uit dan het formulier)
+    const obstacles = [panel, ...panel.children].map((el) => grow(rectOf(el), 14));
+    const others = notes.map((n) => grow({ x: n.x, y: n.y, w: n.w, h: n.h }, 10));
+    let best = null, bestScore = Infinity;
+    for (let i = 0; i < 400; i++) {
+      const x = pad + Math.random() * Math.max(1, W - w - 2 * pad);
+      const y = pad + Math.random() * Math.max(1, H - h - 2 * pad);
+      const r = { x, y, w, h };
+      const score = obstacles.reduce((s, o) => s + overlap(r, o), 0) * 1000 + others.reduce((s, o) => s + overlap(r, o), 0);
+      if (score < bestScore) { best = r; bestScore = score; if (score === 0) break; }
+    }
+    return best;
+  }
+
+  function makeNote(entry) {
+    const el = document.createElement('figure');
+    el.className = 'postit';
+    el.style.setProperty('--c', entry.color || COLORS[(Math.random() * COLORS.length) | 0][1]);
+    el.style.setProperty('--rot', `${(Math.random() * 12 - 6).toFixed(1)}deg`);
+    const sheet = document.createElement('div'); sheet.className = 'sheet';
+    sheet.style.setProperty('--tear', tearPath());
+    const p = document.createElement('blockquote'); p.textContent = entry.msg;
+    const f = document.createElement('figcaption'); f.className = 'from'; f.textContent = `— ${entry.name}`;
+    sheet.append(p, f);
+    el.append(sheet);
+    return el;
+  }
+
+  // Zet een (bestaand) briefje op een vrije plek en onthoud die
+  function position(el) {
+    const w = noteWidth();
+    el.style.setProperty('--w', `${w}px`);
+    const h = el.offsetHeight;
+    const spot = findSpot(w, h);
+    const W = board.clientWidth, H = board.clientHeight;
+    const n = { el, x: spot.x, y: spot.y, w, h, fx: spot.x / Math.max(1, W - w), fy: spot.y / Math.max(1, H - h) };
+    el.style.left = `${spot.x}px`; el.style.top = `${spot.y}px`;
+    notes.push(n);
+    return n;
+  }
+
+  function place(entry, { animate = false, delay = 0 } = {}) {
+    const el = makeNote(entry);
+    el.style.visibility = 'hidden';
+    board.appendChild(el);
+    const n = position(el);
+    el.style.zIndex = ++zTop;
+    el.style.visibility = '';
+    if (animate) {
+      el.style.setProperty('--delay', `${delay}s`);
+      el.classList.add(board.classList.contains('is-live') ? 'stick' : 'pending');
+    }
+    return n;
+  }
+
+  // Bij resize: zelfde relatieve plek houden, maat aanpassen
+  let rt = 0, narrow = board.clientWidth < 700;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      ensureHeight(notes.length);
+      // wissel tussen smal (2 kolommen) en breed: alles opnieuw verdelen
+      if ((board.clientWidth < 700) !== narrow) {
+        narrow = board.clientWidth < 700;
+        const els = notes.map((n) => n.el); notes.length = 0;
+        els.forEach(position);
+        return;
+      }
+      const W = board.clientWidth, H = board.clientHeight, w = noteWidth();
+      for (const n of notes) {
+        n.el.style.setProperty('--w', `${w}px`);
+        n.w = w; n.h = n.el.offsetHeight;
+        n.x = n.fx * Math.max(1, W - w); n.y = n.fy * Math.max(1, H - n.h);
+        n.el.style.left = `${n.x}px`; n.el.style.top = `${n.y}px`;
+      }
+    }, 150);
+  });
+
+  // Berichten laden; ze "plakken" pas als je het bord in beeld scrolt
+  GuestbookAPI.list().then((entries) => {
+    ensureHeight(entries.length);
+    entries.forEach((e, i) => place(e, { animate: true, delay: i * 0.09 }));
+    new IntersectionObserver(([e], obs) => {
+      if (e.isIntersecting) {
+        board.classList.add('is-live'); obs.disconnect();
+        board.querySelectorAll('.postit.pending').forEach((el) => { el.classList.remove('pending'); el.classList.add('stick'); });
+      }
+    }, { threshold: 0.25 }).observe(board);
+  });
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const data = new FormData(form);
+    const entry = {
+      name: String(data.get('name') || '').trim(),
+      msg: String(data.get('msg') || '').trim(),
+      color: COLORS[(Math.random() * COLORS.length) | 0][1],   // willekeurige kleur
+      ts: Date.now(),
+    };
+    if (!entry.name || !entry.msg) return;
+    await GuestbookAPI.add(entry);
+    board.classList.add('is-live');
+    ensureHeight(notes.length + 1);
+    place(entry, { animate: true });
+    form.reset();
+  });
+})();
+
+// ---------- Muziekknop ----------
+(() => {
+  const btn = document.querySelector('.music-btn');
+  const audio = document.querySelector('audio.music');
+  const toast = document.querySelector('.music-toast');
+  if (!btn || !audio) return;
+  audio.volume = 0.8;
+  let toastTimer = 0;
+  const say = (html) => {
+    toast.innerHTML = html; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+  };
+  const setState = (playing) => {
+    btn.classList.toggle('is-playing', playing);
+    btn.setAttribute('aria-pressed', String(playing));
+    btn.setAttribute('aria-label', playing ? 'Muziek pauzeren' : 'Muziek afspelen');
+  };
+  btn.addEventListener('click', async () => {
+    if (!audio.paused) { audio.pause(); return; }
+    try {
+      await audio.play();
+    } catch (err) {
+      setState(false);
+      say('Nog geen muziek gevonden. Zet het mp3-bestand in <code>assets/audio/ants-in-my-pants.mp3</code>.');
+    }
+  });
+  audio.addEventListener('play', () => setState(true));
+  audio.addEventListener('pause', () => setState(false));
+  audio.addEventListener('error', () => {
+    setState(false);
+    say('Nog geen muziek gevonden. Zet het mp3-bestand in <code>assets/audio/ants-in-my-pants.mp3</code>.');
+  });
+})();
+
+// ---------- Hamburgermenu ----------
+(() => {
+  const btn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('menu');
+  const setOpen = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    menu.querySelectorAll('a').forEach((a) => (a.tabIndex = open ? 0 : -1));
+  };
+  setOpen(false);
+  btn.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  addEventListener('click', (e) => { if (!e.target.closest('.menu, .menu-btn')) setOpen(false); });
+})();
+
+// ---------- Vloeiend scrollen naar ankers (eigen easing, werkt in elke browser) ----------
+(() => {
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let anim = null;
+  function smoothTo(y) {
+    if (anim) cancelAnimationFrame(anim);
+    const from = scrollY, dist = y - from;
+    const dur = Math.min(1400, 500 + Math.abs(dist) * 0.45);
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      scrollTo({ top: from + dist * ease(k), behavior: 'instant' });
+      anim = k < 1 ? requestAnimationFrame(step) : null;
+    };
+    anim = requestAnimationFrame(step);
+  }
+  // stoppen zodra de gebruiker zelf gaat scrollen
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => { if (anim) { cancelAnimationFrame(anim); anim = null; } }, { passive: true }));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const target = a.getAttribute('href') === '#top' ? document.body : document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    smoothTo(target === document.body ? 0 : target.getBoundingClientRect().top + scrollY);
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+})();
+
+// ---------- D66-tarief: gast-mier laten opdraven ----------
+addEventListener('DOMContentLoaded', () => {
+  const row = document.querySelector('tr.d66');
+  if (!row) return;
+  const target = () => {
+    const r = row.getBoundingClientRect(), L = Math.max(112, Math.min(175, innerWidth * 0.106));   // 25% groter
+    // past hij rechts naast de rij? dan daar, kijkend naar links; anders eronder, kijkend omhoog
+    if (r.right + L * 1.1 < innerWidth) return { x: r.right + L * 0.55, y: r.top + r.height / 2, angle: Math.PI };
+    return { x: r.right - L * 0.7, y: r.bottom + L * 0.6, angle: -Math.PI / 2 };
+  };
+  let on = false;
+  const show = () => { on = true; window.__antGuest?.enter(target); };
+  const hide = () => { on = false; window.__antGuest?.leave(); };
+  row.addEventListener('mouseenter', show);
+  row.addEventListener('mouseleave', hide);
+  // op touchscreens (geen hover) werkt een tik als aan/uit
+  row.addEventListener('click', () => { if (matchMedia('(hover: none)').matches) (on ? hide() : show()); });
+});
+
+// ---------- Mieren ----------
+// Verschijnen zodra je voorbij het landingsscherm bent, lopen weg als je terug naar boven gaat.
+(() => {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'ants';
+  canvas.setAttribute('aria-hidden', 'true');
+  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15 });
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  let W = 0, H = 0, dpr = 1;
+  const resize = () => {
+    W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  };
+  addEventListener('resize', resize); resize();
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  const targetCount = () => Math.round(Math.min(40, Math.max(10, (W * H) / 45000)));
+
+  // Cursor / vinger
+  let pointer = null, touchTimer = 0;
+  addEventListener('mousemove', (e) => { pointer = { x: e.clientX, y: e.clientY }; });
+  document.addEventListener('mouseleave', () => { pointer = null; });
+  const touch = (e) => { const t = e.touches[0]; if (t) { pointer = { x: t.clientX, y: t.clientY }; clearTimeout(touchTimer); } };
+  addEventListener('touchstart', touch, { passive: true });
+  addEventListener('touchmove', touch, { passive: true });
+  addEventListener('touchend', () => { touchTimer = setTimeout(() => (pointer = null), 400); });
+
+  const FLEE_R = 140;
+  const ants = [];
+  window.__ants = ants; // handig voor debuggen in de console
+
+  // ---------- Gast-mier met fotohoofd (D66-tarief) ----------
+  // het hoofd staat als <img> in de HTML (laadt betrouwbaarder dan new Image() met een relatief pad)
+  const guestHead = document.getElementById('d66-head');
+  let guest = null;
+  window.__antGuest = {
+    // getTarget() geeft {x, y, angle}: waar de mier moet gaan staan en welke kant hij op kijkt
+    enter(getTarget) {
+      if (guest && guest.mode === 'guest') { guest.getTarget = getTarget; return; }
+      const t = getTarget();
+      guest = makeAnt(W + 120, t.y, Math.PI, { L: Math.max(112, Math.min(175, W * 0.106)) });   // 25% groter
+      Object.assign(guest, { isGuest: true, mode: 'guest', getTarget });
+      ants.push(guest);
+    },
+    leave() { if (guest) { guest.mode = 'exit'; guest = null; } },
+  };
+
+  function updateGuest(a, dt) {
+    let targetSpeed;
+    if (a.mode === 'guest') {
+      const t = a.getTarget();
+      const dx = t.x - a.x, dy = t.y - a.y, d = Math.hypot(dx, dy);
+      if (d < 40) {
+        // laatste stukje: rustig op zijn plek schuifelen en zich naar de rij draaien
+        const k = Math.min(1, dt * 3);
+        a.x += dx * k; a.y += dy * k;
+        a.gait += (d * k) / (a.L * 0.2);
+        turnToward(a, t.angle, 3, dt);
+        a.twitch += dt * 10;                  // nieuwsgierig voelsprieten bewegen
+        a.speed = 0;
+        a.twitch += dt * 3;
+        return;
+      }
+      if (d > 6) {
+        const want = Math.atan2(dy, dx);
+        turnToward(a, want, 6, dt);
+        // alleen vaart maken als hij ongeveer de goede kant op kijkt (voorkomt rondjes draaien)
+        const aligned = Math.max(0, Math.cos(want - a.angle));
+        targetSpeed = Math.min(260, d * 3) * aligned * aligned;
+      } else {
+        targetSpeed = 0;
+        turnToward(a, t.angle, 3, dt);       // draait zich naar de tabelrij
+        a.twitch += dt * 10;                  // nieuwsgierig voelsprieten bewegen
+      }
+    } else {                                  // exit: snel naar rechts het beeld uit
+      turnToward(a, 0, 6, dt);
+      targetSpeed = 320;
+    }
+    a.speed += (targetSpeed - a.speed) * Math.min(1, dt * 5);
+    const step = a.speed * dt;
+    a.x += Math.cos(a.angle) * step; a.y += Math.sin(a.angle) * step;
+    a.gait += step / (a.L * 0.2);
+    a.twitch += dt * 3;
+  }
+
+  function makeAnt(x, y, angle, opts = {}) {
+    const L = opts.L ?? rand(16, 24);
+    return {
+      x, y, angle, L,
+      speed: 0, cruise: rand(32, 62), turn: 0,
+      gait: rand(0, 6.28), twitch: rand(0, 6.28),
+      mode: 'wander',          // wander | pause | follow | flee | exit
+      ahead: null,              // bij een treintje: de mier waar je achteraan loopt
+      trail: [], trailAcc: 0,   // eigen spoor (voor wie erachter loopt)
+      pauseT: 0, fleeT: 0, meetCool: rand(1, 4), leaving: false,
+      tone: rand(0, 1),
+    };
+  }
+
+  // Spawnen net buiten beeld, kijkend naar binnen
+  function edgeSpawn() {
+    const side = (Math.random() * 4) | 0, m = 30;
+    const p = side === 0 ? { x: rand(0, W), y: -m, a: Math.PI / 2 }
+            : side === 1 ? { x: W + m, y: rand(0, H), a: Math.PI }
+            : side === 2 ? { x: rand(0, W), y: H + m, a: -Math.PI / 2 }
+            :              { x: -m, y: rand(0, H), a: 0 };
+    p.a += rand(-0.6, 0.6);
+    return p;
+  }
+  function spawnSingle() {
+    const p = edgeSpawn();
+    ants.push(makeAnt(p.x, p.y, p.a));
+  }
+  function spawnTrain(n) {
+    const p = edgeSpawn(), L = rand(17, 22);
+    let prev = makeAnt(p.x, p.y, p.a, { L });
+    prev.cruise = rand(38, 50); prev.isLeader = true;
+    ants.push(prev);
+    for (let i = 1; i < n; i++) {
+      const sp = L * 1.5 * i;
+      const a = makeAnt(p.x - Math.cos(p.a) * sp, p.y - Math.sin(p.a) * sp, p.a, { L: L * rand(0.92, 1.08) });
+      a.mode = 'follow'; a.ahead = prev;
+      ants.push(a); prev = a;
+    }
+  }
+
+  let active = false, spawnClock = 0;
+  const updateActive = () => {
+    const now = scrollY > innerHeight * 0.85;
+    if (now && !active) spawnClock = 0;
+    if (!now && active) ants.forEach((a) => { a.mode = 'exit'; a.ahead = null; });
+    active = now;
+  };
+  addEventListener('scroll', updateActive, { passive: true }); updateActive();
+
+  function turnToward(a, desired, rate, dt) {
+    const d = wrap(desired - a.angle);
+    a.angle += Math.max(-rate * dt, Math.min(rate * dt, d));
+  }
+
+  function update(a, dt) {
+    if (a.isGuest) return updateGuest(a, dt);
+    const margin = 50;
+    // 1) Cursor in de buurt? Wegwezen.
+    if (pointer && a.mode !== 'exit') {
+      const dx = a.x - pointer.x, dy = a.y - pointer.y, d = Math.hypot(dx, dy);
+      if (d < FLEE_R) {
+        if (a.mode !== 'flee') { a.mode = 'flee'; a.ahead = null; a.isLeader = false; }
+        a.fleeT = rand(0.5, 0.9);
+        a.fleeSpeed = 140 + 160 * (1 - d / FLEE_R);
+        turnToward(a, Math.atan2(dy, dx) + rand(-0.4, 0.4), 11, dt);
+      }
+    }
+
+    let targetSpeed = a.cruise;
+    switch (a.mode) {
+      case 'flee': {
+        a.fleeT -= dt;
+        targetSpeed = a.fleeSpeed;
+        a.angle += rand(-3, 3) * dt;                          // paniekerig zigzaggen
+        if (a.fleeT <= 0) { a.mode = 'wander'; a.cruise = rand(45, 70); setTimeout(() => (a.cruise = rand(32, 62)), 1500); }
+        break;
+      }
+      case 'pause': {
+        a.pauseT -= dt; targetSpeed = 0; a.twitch += dt * 18;
+        if (a.pauseT <= 0) { a.mode = a.ahead ? 'follow' : 'wander'; a.turn = rand(-2, 2); }
+        break;
+      }
+      case 'follow': {
+        const b = a.ahead;
+        if (!b || !ants.includes(b) || b.mode === 'flee' || b.mode === 'exit') { a.mode = 'wander'; a.ahead = null; a.isLeader = true; a.cruise = rand(38, 50); break; }
+        const spacing = a.L * 1.5;
+        // Volg het spoor van je voorganger: zoek het spoorpunt het dichtst bij jezelf
+        // en mik op een punt iets verder vooruit op dat spoor (zoals een geurspoor).
+        let tx = b.x, ty = b.y;
+        const tr = b.trail;
+        if (tr.length > 1) {
+          let best = 0, bestD = Infinity;
+          for (let i = 0; i < tr.length; i++) {
+            const d = (tr[i].x - a.x) ** 2 + (tr[i].y - a.y) ** 2;
+            if (d < bestD) { bestD = d; best = i; }
+          }
+          const look = Math.ceil((a.L * 1.5) / 3);           // ~1,5 lichaamslengte vooruit
+          const p = tr[Math.min(tr.length - 1, best + look)];
+          tx = p.x; ty = p.y;
+        }
+        // zacht bijsturen (gedempt) in plaats van met een vaste draaisnelheid
+        const diff = wrap(Math.atan2(ty - a.y, tx - a.x) - a.angle);
+        a.angle += diff * Math.min(1, dt * 3);
+        const gap = Math.hypot(b.x - a.x, b.y - a.y) - spacing;
+        targetSpeed = Math.max(0, Math.min(110, b.speed + gap * 3));
+        break;
+      }
+      case 'exit': {
+        // kortste weg naar de rand
+        // afstand tot boven, rechts, onder, links → richting
+        const dists = [[a.y, -Math.PI / 2], [W - a.x, 0], [H - a.y, Math.PI / 2], [a.x, Math.PI]];
+        dists.sort((p, q) => p[0] - q[0]);
+        turnToward(a, dists[0][1], 4, dt);
+        targetSpeed = 110;
+        break;
+      }
+      default: { // wander
+        const calm = a.isLeader ? 0.5 : 1;
+        a.turn += rand(-1, 1) * 9 * calm * dt;
+        a.turn *= Math.exp(-2.5 * dt);
+        if (Math.random() < 0.12 * dt) a.turn += rand(-3, 3) * calm;      // plots afslaan
+        a.angle += Math.max(-2.8, Math.min(2.8, a.turn)) * dt;
+        if (Math.random() < 0.6 * dt) a.cruise = rand(28, 65);            // tempo wisselen
+        if (Math.random() < (a.isLeader ? 0.04 : 0.1) * dt) { a.mode = 'pause'; a.pauseT = rand(0.3, 1.4); }
+      }
+    }
+
+    // 2) Binnen het scherm blijven (behalve wie vertrekt)
+    if (a.mode !== 'exit' && a.mode !== 'follow' && !a.leaving) {   // volgers laten dit aan hun leider over
+      const inside = a.x > margin && a.x < W - margin && a.y > margin && a.y < H - margin;
+      if (!inside) {
+        if (a.mode === 'wander' && !a.isLeader && !ants.some((x) => x.ahead === a) && Math.random() < 0.25 * dt) a.leaving = true; // af en toe loopt er een het beeld uit
+        else if (a.x > -10 && a.x < W + 10 && a.y > -10 && a.y < H + 10) turnToward(a, Math.atan2(H / 2 - a.y, W / 2 - a.x), 2.5, dt);
+        else turnToward(a, Math.atan2(H / 2 - a.y, W / 2 - a.x), 6, dt); // nog buiten beeld: naar binnen
+      }
+    }
+
+    // 3) Bewegen
+    a.speed += (targetSpeed - a.speed) * Math.min(1, dt * (a.mode === 'flee' ? 10 : 4));
+    const step = a.speed * dt;
+    a.x += Math.cos(a.angle) * step; a.y += Math.sin(a.angle) * step;
+    a.gait += step / (a.L * 0.2);
+    a.twitch += dt * (3 + a.speed * 0.05);
+    a.meetCool -= dt;
+
+    a.trailAcc += step;
+    if (a.trailAcc >= 3) { a.trailAcc = 0; a.trail.push({ x: a.x, y: a.y }); if (a.trail.length > 40) a.trail.shift(); }
+  }
+
+  // Twee mieren die elkaar tegenkomen: even stilstaan en voelsprieten tegen elkaar
+  function meetings() {
+    for (let i = 0; i < ants.length; i++) {
+      const a = ants[i]; if (a.isGuest || a.mode !== 'wander' || a.meetCool > 0) continue;
+      for (let j = i + 1; j < ants.length; j++) {
+        const b = ants[j]; if (b.isGuest || b.mode === 'flee' || b.mode === 'exit' || b.meetCool > 0) continue;
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+        if (d > (a.L + b.L) * 0.55 || d < 1) continue;
+        const facing = Math.cos(a.angle - b.angle) < -0.3;
+        if (!facing) continue;
+        for (const m of [a, b]) { if (m.mode !== 'follow') { m.mode = 'pause'; m.pauseT = rand(0.4, 0.8); } m.meetCool = rand(4, 8); }
+        // soms sluit een losse mier achteraan een treintje aan
+        if (!a.ahead && b.mode === 'follow' && !ants.some((x) => x.ahead === a) && Math.random() < 0.5) {
+          let tail = b, guard = 0;
+          while (guard++ < 50 && ants.some((x) => x.ahead === tail)) tail = ants.find((x) => x.ahead === tail);
+          if (tail !== a) { a.ahead = tail; a.isLeader = false; a.pauseT = 0.2; }
+        }
+        break;
+      }
+    }
+  }
+
+  // Bovenaanzicht van een mier, getekend met paden. Lokale x-as = kijkrichting.
+  function drawAnt(a) {
+    const L = a.L;
+    ctx.save();
+    ctx.translate(a.x, a.y); ctx.rotate(a.angle);
+    const body = `rgb(${30 + a.tone * 28},${14 + a.tone * 8},${10})`;
+    ctx.strokeStyle = body; ctx.fillStyle = body;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+    // Poten: driepotig looppatroon (L1+R2+L3 tegen R1+L2+R3)
+    ctx.lineWidth = Math.max(1, L * 0.045);
+    const legs = [ // aanhechting x, knie, voet (zijwaarts y positief)
+      { ax: 0.04, kx: 0.16, ky: 0.2, fx: 0.32, fy: 0.3 },
+      { ax: -0.02, kx: 0.0, ky: 0.24, fx: 0.02, fy: 0.38 },
+      { ax: -0.08, kx: -0.16, ky: 0.2, fx: -0.36, fy: 0.32 },
+    ];
+    for (let side = -1; side <= 1; side += 2) {
+      legs.forEach((lg, i) => {
+        const group = (i % 2 === 0) === (side === 1) ? 0 : Math.PI;
+        const swing = Math.sin(a.gait + group) * 0.1;
+        const lift = Math.max(0, Math.cos(a.gait + group)) * 0.03;
+        ctx.beginPath();
+        ctx.moveTo(lg.ax * L, 0);
+        ctx.lineTo((lg.kx + swing * 0.5) * L, side * (lg.ky + lift) * L);
+        ctx.lineTo((lg.fx + swing) * L, side * (lg.fy - lift) * L);
+        ctx.stroke();
+      });
+    }
+
+    // Voelsprieten (geknikt, trillend)
+    ctx.lineWidth = Math.max(0.8, L * 0.03);
+    for (let side = -1; side <= 1; side += 2) {
+      const tw = Math.sin(a.twitch + side) * 0.05;
+      ctx.beginPath();
+      ctx.moveTo(0.28 * L, side * 0.04 * L);
+      ctx.lineTo(0.4 * L, side * (0.13 + tw) * L);
+      ctx.lineTo((0.56 + tw) * L, side * (0.1 - tw * 0.5) * L);
+      ctx.stroke();
+    }
+
+    // Lichaam: achterlijf, steeltje, borststuk, kop
+    const wobble = Math.sin(a.gait * 2) * 0.012 * L;
+    ctx.beginPath(); ctx.ellipse(-0.4 * L, wobble, 0.24 * L, 0.16 * L, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-0.15 * L, 0, 0.05 * L, 0.04 * L, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0.0, 0, 0.14 * L, 0.075 * L, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0.21 * L, 0, 0.1 * L, 0.095 * L, 0, 0, Math.PI * 2); ctx.fill();
+    // glans
+    ctx.fillStyle = 'rgba(255,230,210,.16)';
+    ctx.beginPath(); ctx.ellipse(-0.43 * L, -0.05 * L + wobble, 0.1 * L, 0.05 * L, -0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0.22 * L, -0.03 * L, 0.04 * L, 0.03 * L, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+
+    if (active) {
+      spawnClock -= dt;
+      const live = ants.filter((a) => a.mode !== 'exit').length;
+      if (spawnClock <= 0 && live < targetCount()) {
+        const room = targetCount() - live;
+        if (room >= 4 && Math.random() < 0.4) spawnTrain(Math.min(room, (rand(4, 9)) | 0));
+        else spawnSingle();
+        spawnClock = live < targetCount() * 0.5 ? rand(0.1, 0.35) : rand(0.8, 2.5);
+      }
+    }
+
+    if (!active) ants.forEach((a) => { if (a.mode !== 'exit') { a.mode = 'exit'; a.ahead = null; } });
+    for (const a of ants) update(a, dt);
+    meetings();
+    // opruimen wie buiten beeld is en weg wilde
+    for (let i = ants.length - 1; i >= 0; i--) {
+      const a = ants[i], m = 60 + a.L, out = a.x < -m || a.x > W + m || a.y < -m || a.y > H + m;
+      if (out && (a.mode === 'exit' || a.leaving)) ants.splice(i, 1);
+    }
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    // zachte schaduw onder de mieren, voor wat diepte op de foto's
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 1.5; ctx.shadowOffsetY = 2;
+    for (const a of ants) drawAnt(a);
+    for (const a of ants) {
+      if (!a.isGuest || !guestHead || !guestHead.naturalWidth) continue;
+      // precies over de kop van de mier (kop zit op 0,21 L voor het midden), rechtop zodat het gezicht leesbaar blijft
+      const hx = a.x + Math.cos(a.angle) * a.L * 0.22, hy = a.y + Math.sin(a.angle) * a.L * 0.22;
+      // robs-hoofd.webp is 975×1300 met veel transparante rand; het gezicht zit in dit kader:
+      const FACE = { x: 215, y: 60, w: 595, h: 860 };
+      const sx = guestHead.naturalWidth / 975, sy = guestHead.naturalHeight / 1300;
+      const hh = a.L * 0.47, hw = hh * (FACE.w / FACE.h), bob = Math.sin(a.gait * 2) * a.L * 0.01;
+      ctx.drawImage(guestHead, FACE.x * sx, FACE.y * sy, FACE.w * sx, FACE.h * sy, hx - hw / 2, hy - hh / 2 + bob, hw, hh);
+    }
+    ctx.shadowColor = 'transparent';
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
