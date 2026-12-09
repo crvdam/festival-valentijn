@@ -12,3 +12,5 @@ assets/audio/*.mp3
 
 # Eventuele tooling later
 node_modules/
+
+.env

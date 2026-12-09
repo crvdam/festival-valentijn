@@ -6,7 +6,7 @@
 <title>I Got Ants In My Pants And I Need To Dance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Tenor+Sans&family=EB+Garamond:ital@1&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Pinyon+Script&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Tenor+Sans&family=EB+Garamond:ital@1&family=Playwrite+FR+Moderne:wght@400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --cream: #f4efb6;
@@ -295,106 +295,140 @@
     position: relative;
     min-height: 100vh; min-height: 100svh;
     display: grid; align-items: center;
-    padding: clamp(5rem, 10vh, 7rem) calc(var(--sq) * 2 + clamp(1rem, 4vw, 3.5rem)) clamp(4rem, 8vh, 6rem);
-    background: linear-gradient(172deg, #f6a88b 0%, #f08d6c 45%, #e6643f 100%);
+    padding: clamp(5rem, 9vh, 7rem) calc(var(--sq) * 2 + clamp(1rem, 3vw, 3rem)) clamp(6rem, 12vh, 9rem);
+    /* jaren 90-zuurstokverloop; .invite__verloop laat het langzaam verkleuren */
+    background:
+      radial-gradient(circle at 12% 88%, #7b2cff 0%, rgba(123,44,255,0) 42%),
+      radial-gradient(circle at 88% 10%, #7b2cff 0%, rgba(123,44,255,0) 34%),
+      linear-gradient(135deg, #ff2e93 0%, #ff7a1a 30%, #ffd21f 48%, #1fd6c1 72%, #2a8cff 100%);
     color: var(--ink);
     overflow: hidden;
     isolation: isolate;
   }
   /* geblokte randen links en rechts, zoals op de poster */
   .invite::before, .invite::after {
-    content: ""; position: absolute; top: 0; bottom: 0; width: calc(var(--sq) * 2.3); z-index: -1;
+    content: ""; position: absolute; top: 0; bottom: 0; width: calc(var(--sq) * 2.3); z-index: -2;
     background: var(--lint-zij) 0 0 / 100% calc(var(--sq) * 24) repeat-y;
-    opacity: .85;
   }
+  /* Twee andere verlopen die om de beurt in- en uitfaden. Alleen de doorzichtigheid verandert, dat kost de telefoon
+     bijna niets. Ze liggen in kleur dicht bij elkaar, zodat het tussenin nooit grauw wordt. Pauzeert buiten beeld. */
+  .invite__verloop, .invite__verloop::before, .invite__verloop::after { position: absolute; inset: 0; pointer-events: none; }
+  .invite__verloop { z-index: -3; }
+  .invite__verloop::before, .invite__verloop::after { content: ""; opacity: 0; animation: verkleur 32s ease-in-out infinite paused; }
+  .invite__verloop::before {
+    background:
+      radial-gradient(circle at 85% 85%, #2a8cff 0%, rgba(42,140,255,0) 45%),
+      linear-gradient(135deg, #8a2cff 0%, #ff2e93 32%, #ff6a2a 52%, #ffc21f 72%, #17d3d0 100%);
+  }
+  .invite__verloop::after {
+    background:
+      radial-gradient(circle at 10% 85%, #ff2e93 0%, rgba(255,46,147,0) 42%),
+      linear-gradient(135deg, #ff7a1a 0%, #ffd21f 26%, #3fe0a0 48%, #2a8cff 72%, #8a2cff 100%);
+    animation-delay: -16s;
+  }
+  .invite.in-beeld .invite__verloop::before, .invite.in-beeld .invite__verloop::after { animation-play-state: running; }
+  @keyframes verkleur { 0%, 50%, 100% { opacity: 0; } 25% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .invite__verloop::before, .invite__verloop::after { animation: none; } }
+  /* Postermieren: kruipen achter de brief en de foto's vandaan. --x/--y = midden, --r = kijkrichting (0 = omhoog) */
+  .invite__mieren { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .invite__mieren img { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; translate: -50% -50%; rotate: var(--r); }
+  .pm1 { --x: 13%; --y: 52%; --r: -82deg; --w: 25vw; }
+  .pm2 { --x: 25%; --y: 75%; --r: 170deg; --w: 24vw; }
+  .pm3 { --x: 22%; --y: 23%; --r: -14deg; --w: 22vw; }
+  .pm4 { --x: 88%; --y: 60%; --r: 84deg;  --w: 23vw; }
+  .pm5 { --x: 83%; --y: 80%; --r: 152deg; --w: 22vw; }
   .invite::before { left: calc(var(--sq) * -.15); }
   .invite::after { right: calc(var(--sq) * -.15); }
 
   .invite__inner {
-    max-width: 78rem; margin: 0 auto; width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    grid-template-areas: "letter prints" "people people";
-    align-items: center;
+    position: relative;
+    max-width: 118rem; margin: 0 auto; width: 100%;
+    display: grid; align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-areas: "letter prints";
   }
 
-  /* Brief op crèmekleurig briefpapier, elegant cursief zoals een handgeschreven kaart */
+  /* Brief: met de hand geschreven op dik geschept papier */
   .letter {
     grid-area: letter;
-    position: relative; z-index: 3;
-    background: #fbf5e6;
-    padding: clamp(2.4rem, 4vw, 3.4rem) clamp(1.6rem, 3.5vw, 3rem) clamp(2rem, 3.5vw, 2.8rem);
+    position: relative; z-index: 3; isolation: isolate;
+    margin-bottom: clamp(1rem, 4vh, 4rem);
+    padding: clamp(2.4rem, 3.4vw, 4.2rem) clamp(1.8rem, 3.2vw, 4rem) clamp(2.2rem, 3vw, 3.6rem);
     rotate: -1.2deg;
-    box-shadow:
-      inset 0 0 0 .7rem #fbf5e6,
-      inset 0 0 0 calc(.7rem + 1px) rgba(120,80,40,.4),
-      inset 0 0 0 calc(.7rem + 4px) #fbf5e6,
-      inset 0 0 0 calc(.7rem + 5px) rgba(120,80,40,.25),
-      .6rem .7rem 0 rgba(59,22,18,.4), 0 1.5rem 3rem rgba(59,22,18,.25);
-    font-family: "Cormorant Garamond", Garamond, Georgia, serif;
-    font-style: italic; font-weight: 400;
-    font-size: clamp(1.15rem, 1.45vw, 1.45rem);
-    line-height: 1.55;
-    color: #2b2440;   /* inktkleur */
+    box-shadow: .3rem .5rem .9rem rgba(28,6,30,.45), 1rem 1.8rem 3.5rem rgba(28,6,30,.45);
+    font-family: "Playwrite FR Moderne", "Segoe Script", "Bradley Hand", cursive;
+    font-weight: 400;
+    font-size: clamp(.95rem, 1.12vw, 1.5rem);
+    line-height: 1.95;
+    color: #232a5e;   /* vulpeninkt */
+    text-shadow: 0 1px 0 rgba(255,255,255,.75);   /* de pen drukt iets in het papier */
   }
-  .letter::before {   /* plakband */
-    content: ""; position: absolute; top: -.9rem; left: 50%; translate: -50% 0; rotate: 2deg;
-    width: 7rem; height: 1.8rem; background: rgba(255,255,255,.55); box-shadow: 0 1px 3px rgba(0,0,0,.15);
+  /* dikte van het papier: een donkerder vel dat rechts en onder net uitsteekt */
+  .letter::before, .letter::after { content: ""; position: absolute; clip-path: polygon(0.0% 0.0px,4.2% 3.3px,8.3% 1.0px,12.5% 0.8px,16.7% 2.6px,20.8% 1.9px,25.0% 1.2px,29.2% 2.7px,33.3% 2.7px,37.5% 2.0px,41.7% 2.5px,45.8% 2.3px,50.0% 2.9px,54.2% 0.9px,58.3% 1.3px,62.5% 2.5px,66.7% 2.5px,70.8% 0.2px,75.0% 2.5px,79.2% 1.7px,83.3% 3.3px,87.5% 2.9px,91.7% 0.4px,95.8% 1.8px,calc(100% - 3.3px) 0.0%,calc(100% - 2.5px) 4.2%,calc(100% - 2.3px) 8.3%,calc(100% - 2.1px) 12.5%,calc(100% - 3.3px) 16.7%,calc(100% - 3.3px) 20.8%,calc(100% - 1.3px) 25.0%,calc(100% - 1.2px) 29.2%,calc(100% - 3.0px) 33.3%,calc(100% - 1.2px) 37.5%,calc(100% - 0.5px) 41.7%,calc(100% - 1.1px) 45.8%,calc(100% - 1.5px) 50.0%,calc(100% - 1.1px) 54.2%,calc(100% - 3.4px) 58.3%,calc(100% - 2.0px) 62.5%,calc(100% - 2.6px) 66.7%,calc(100% - 3.2px) 70.8%,calc(100% - 0.2px) 75.0%,calc(100% - 1.0px) 79.2%,calc(100% - 2.0px) 83.3%,calc(100% - 1.8px) 87.5%,calc(100% - 1.5px) 91.7%,calc(100% - 0.7px) 95.8%,100.0% calc(100% - 3.3px),95.8% calc(100% - 0.2px),91.7% calc(100% - 1.3px),87.5% calc(100% - 1.2px),83.3% calc(100% - 2.4px),79.2% calc(100% - 3.3px),75.0% calc(100% - 1.9px),70.8% calc(100% - 0.6px),66.7% calc(100% - 1.5px),62.5% calc(100% - 1.0px),58.3% calc(100% - 1.3px),54.2% calc(100% - 1.5px),50.0% calc(100% - 1.2px),45.8% calc(100% - 1.9px),41.7% calc(100% - 2.2px),37.5% calc(100% - 0.8px),33.3% calc(100% - 3.3px),29.2% calc(100% - 1.6px),25.0% calc(100% - 3.1px),20.8% calc(100% - 2.3px),16.7% calc(100% - 2.3px),12.5% calc(100% - 1.9px),8.3% calc(100% - 1.8px),4.2% calc(100% - 2.5px),3.4px 100.0%,1.4px 95.8%,2.5px 91.7%,0.9px 87.5%,2.1px 83.3%,1.3px 79.2%,1.2px 75.0%,1.4px 70.8%,2.9px 66.7%,3.2px 62.5%,0.4px 58.3%,2.9px 54.2%,0.3px 50.0%,1.5px 45.8%,0.6px 41.7%,0.3px 37.5%,3.6px 33.3%,0.8px 29.2%,2.3px 25.0%,0.5px 20.8%,1.6px 16.7%,2.1px 12.5%,0.5px 8.3%,3.3px 4.2%); }
+  .letter::before { inset: 2px -5px -7px 2px; z-index: -3; background: linear-gradient(135deg, #f1ece0 40%, #c4bba8); }
+  .letter::after {
+    inset: 0; z-index: -2;
+    background: #fcfaf5 url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3e%3cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3e%3cfeTurbulence type='fractalNoise' baseFrequency='.05 .06' numOctaves='5' seed='11' stitchTiles='stitch'/%3e%3cfeDiffuseLighting lighting-color='%23fffefa' surfaceScale='.36' diffuseConstant='1.15'%3e%3cfeDistantLight azimuth='225' elevation='60'/%3e%3c/feDiffuseLighting%3e%3c/filter%3e%3crect width='500' height='500' filter='url(%23p)'/%3e%3c/svg%3e");
+    box-shadow: inset 2px 2px 2px #fff, inset -2px -3px 5px rgba(90,80,65,.2);
   }
-  .letter h2 { position: absolute; top: -1.4rem; left: -1rem; font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-style: normal; --r: -3deg; opacity: 1; animation: none; }
-  .letter p + p { margin-top: .7em; }
-  .letter .festival { font-weight: 600; color: #a3164e; }
-  .letter .todo { color: #8a7d6a; }
-  .letter .rsvp-line { margin-top: 1em; }
-  .letter .rsvp-line .script { font-size: 1.9em; line-height: 1; margin-right: .2em; color: #a3164e; }
-  .letter .script { font-family: "Pinyon Script", "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 400; }
-  .letter .sign { margin-top: 1.1em; text-align: right; }
-  .letter .sign .script { display: block; font-size: 1.6em; line-height: 1.15; }
-  .letter .sign .names { font-size: 2.1em; }
+  /* ingedrukte plaatrand, zoals bij een geëtste kaart */
+  .letter__rand {
+    position: absolute; inset: clamp(.8rem, 1.3vw, 1.5rem); z-index: -1; border-radius: 3px; pointer-events: none;
+    box-shadow: inset 1px 1px 2px rgba(90,80,65,.3), inset -1px -1px 1px #fff, 1px 1px 1px #fff;
+  }
+  .letter p + p { margin-top: .55em; }
+  .letter .festival, .letter .roep { color: #b5124f; }
+  .letter .todo { color: #85775f; }
+  .letter .roep { font-size: 1.45em; line-height: 1.4; margin-right: .25em; }
+  .letter__slot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1em; }
+  .letter__zegel { flex: none; width: clamp(4.6rem, 6.4vw, 8rem); aspect-ratio: 1; background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3e%3cg transform='translate(1.5 1.7)' fill='%236f675a' stroke='%236f675a' opacity='.36'%3e%3ccircle cx='60' cy='60' r='54' fill='none' stroke-width='3'/%3e%3ccircle cx='60' cy='60' r='48' fill='none' stroke-width='1.2'/%3e%3cg fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M56 55L42 46L30 28M56 60L38 60L24 64M56 64L43 76L36 94M64 55L78 46L90 28M64 60L82 60L96 64M64 64L77 76L84 94M56 36L50 26L42 22M64 36L70 26L78 22'/%3e%3c/g%3e%3cg stroke='none'%3e%3cellipse cx='60' cy='84' rx='11' ry='16'/%3e%3cellipse cx='60' cy='60' rx='5.5' ry='10'/%3e%3cellipse cx='60' cy='41' rx='7.5' ry='8'/%3e%3c/g%3e%3c/g%3e%3cg transform='translate(-1.3 -1.4)' fill='%23fff' stroke='%23fff' opacity='0.95'%3e%3ccircle cx='60' cy='60' r='54' fill='none' stroke-width='3'/%3e%3ccircle cx='60' cy='60' r='48' fill='none' stroke-width='1.2'/%3e%3cg fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M56 55L42 46L30 28M56 60L38 60L24 64M56 64L43 76L36 94M64 55L78 46L90 28M64 60L82 60L96 64M64 64L77 76L84 94M56 36L50 26L42 22M64 36L70 26L78 22'/%3e%3c/g%3e%3cg stroke='none'%3e%3cellipse cx='60' cy='84' rx='11' ry='16'/%3e%3cellipse cx='60' cy='60' rx='5.5' ry='10'/%3e%3cellipse cx='60' cy='41' rx='7.5' ry='8'/%3e%3c/g%3e%3c/g%3e%3cg transform='translate(0 0)' fill='%23faf7f0' stroke='%23faf7f0' opacity='1'%3e%3ccircle cx='60' cy='60' r='54' fill='none' stroke-width='3'/%3e%3ccircle cx='60' cy='60' r='48' fill='none' stroke-width='1.2'/%3e%3cg fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M56 55L42 46L30 28M56 60L38 60L24 64M56 64L43 76L36 94M64 55L78 46L90 28M64 60L82 60L96 64M64 64L77 76L84 94M56 36L50 26L42 22M64 36L70 26L78 22'/%3e%3c/g%3e%3cg stroke='none'%3e%3cellipse cx='60' cy='84' rx='11' ry='16'/%3e%3cellipse cx='60' cy='60' rx='5.5' ry='10'/%3e%3cellipse cx='60' cy='41' rx='7.5' ry='8'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e") center / contain no-repeat; rotate: -8deg; }
+  .letter .sign { text-align: right; }
+  .letter .sign .names { display: block; font-size: 1.35em; line-height: 1.7; }
 
-  /* Fête-bord groot, als achtergrondfoto achter/naast de brief; landhuis klein erop */
-  .invite__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    grid-template-areas: "letter prints";
-    align-items: center;
-    position: relative;
-  }
-  .letter { margin-bottom: clamp(2rem, 6vh, 5rem); }
+  /* Fête-bord groot, als achtergrondfoto achter/naast de brief; landhuis erop */
   .prints {
     grid-area: prints;
     position: relative;
-    height: clamp(30rem, 78vh, 62rem);
-    margin-left: clamp(-16rem, -12vw, -4rem);    /* ver onder de brief door */
-    margin-right: clamp(-3rem, -2vw, 0rem);
+    height: clamp(32rem, min(81vh, 62vw), 74rem);
+    margin-left: clamp(-13rem, -9vw, -3rem);    /* schuift onder de brief door */
+    margin-right: clamp(-3rem, -1.5vw, 0rem);
   }
   .print {
     position: absolute; background: #fffdf6; padding: .7rem;
-    box-shadow: .45rem .55rem 0 rgba(59,22,18,.35), 0 1rem 2rem rgba(59,22,18,.25);
+    box-shadow: .6rem .7rem 0 var(--schaduw, #1c0c0e), 0 1rem 2rem rgba(28,6,30,.35);
     transition: rotate .4s cubic-bezier(.2,1.5,.4,1), scale .4s cubic-bezier(.2,1.5,.4,1);
   }
   .print img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .print--sign  { inset: 0; rotate: -1.5deg; z-index: 1; padding: clamp(.7rem, 1vw, 1.1rem); }
-  .print--sign img { object-position: 35% 62%; }
-  .print--house { top: -1.5rem; right: -1rem; width: 34%; height: 30%; rotate: 5deg; z-index: 2; }
+  .print--sign  { inset: 0; rotate: 1.2deg; z-index: 1; padding: clamp(.7rem, 1vw, 1.1rem); }
+  .print--sign img { object-position: 35% 70%; }   /* pijl blijft vrij tussen het landhuis en de personen */
+  .print--house { --schaduw: #ffee33; top: -1.2rem; right: -1.2rem; width: 42%; height: 42%; rotate: 4deg; z-index: 2; }
+  .print--house img { object-position: 60% 32%; }
   .print--house:hover { rotate: 0deg; scale: 1.05; z-index: 4; }
 
-  /* Personen: onder de brief, schuin, deels over elkaar en over de grote foto */
+  /* Personen: onderaan, schuin, deels over elkaar en over de grote foto */
   .people {
     position: absolute; z-index: 4;
-    left: 47%; bottom: clamp(-3.5rem, -5vh, -1rem);   /* rechts van de brief, onderaan over de grote foto */
+    left: 45%; bottom: clamp(-6rem, -9vh, -3rem);
     display: flex; align-items: flex-end;
   }
-  .people .print { position: relative; width: clamp(10rem, 15vw, 19rem); padding: .55rem .55rem 1.4rem; }
+  .people .print { position: relative; width: clamp(11rem, 18vw, 25rem); padding: .6rem .6rem 1.6rem; }
   .people .print img { aspect-ratio: 1; height: auto; }
-  .people .print:nth-child(1) { rotate: -7deg; }
-  .people .print:nth-child(2) { rotate: 5deg; margin-left: clamp(-5rem, -4vw, -2rem); translate: 0 -1.2rem; }
+  .people .print:nth-child(1) { --schaduw: #2ff3e0; rotate: -7deg; }
+  .people .print:nth-child(2) { --schaduw: #ff2e93; rotate: 5deg; margin-left: clamp(-5rem, -3.5vw, -2rem); translate: 0 -1.2rem; }
   .people .print:hover { rotate: 0deg; scale: 1.06; z-index: 5; }
 
   @media (max-width: 900px) {
-    .invite__inner { grid-template-columns: 1fr; grid-template-areas: "letter" "prints" "people"; }
-    .letter { margin-top: 0; }
-    .prints { margin: -2rem 0 0; height: clamp(24rem, 110vw, 34rem); }
-    .people { position: relative; left: auto; bottom: auto; justify-self: center; margin: -4rem 0 0; }
+    .invite__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "letter" "prints" "people"; }
+    .letter { margin: 0 -.4rem; font-size: 1.02rem; }
+    .prints { margin: -1.2rem -1rem 0; height: clamp(26rem, 125vw, 48rem); }
+    .print--house { top: 2.4rem; right: -.6rem; width: 46%; height: 35%; }
+    .people { position: relative; left: auto; bottom: auto; justify-self: center; margin: -6.5rem 0 0; }
+    .people .print { width: clamp(10.5rem, 47vw, 22rem); }
+    .pm1 { --x: 28%; --y: 27%; --r: -78deg; --w: 62vw; }
+    .pm2 { --x: 30%; --y: 70%; --r: -104deg; --w: 60vw; }
+    .pm3 { --x: 34%; --y: 7.6%; --r: -12deg; --w: 56vw; }
+    .pm4 { --x: 71%; --y: 46%; --r: 80deg;  --w: 62vw; }
+    .pm5 { --x: 70%; --y: 92.5%; --r: 164deg; --w: 54vw; }
   }
 
   .checker--alt { rotate: 1.4deg; }
@@ -436,6 +470,7 @@
     left: clamp(1.5rem, 4vw, 4.5rem); top: clamp(4.5rem, 9vh, 6.5rem);
     width: clamp(17rem, 23vw, 27rem);
     --rh: clamp(7.5rem, 10vw, 12rem);            /* diameter van de wc-rol */
+    --rb: clamp(14rem, 16vw, 19rem);             /* breedte van de wc-rol */
   }
   .gb-panel h2 { font-size: clamp(2rem, 4.2vw, 5.5rem); --r: -2deg; opacity: 1; animation: none; }
   .gb-panel .rsvp { display: inline-block; margin-top: .5rem; font-size: clamp(.8rem, 1.05vw, 1.3rem); --r: 1.5deg; opacity: 1; animation: none; }
@@ -443,7 +478,8 @@
   /* Formulier = rol wc-papier op een houder; het formulier staat op het afhangende stuk */
   .gb-roll {
     position: relative; height: var(--rh);
-    margin: 1.6rem 1.4rem 0 .4rem;
+    width: calc(var(--rb) + var(--rh) * .27);   /* + de zijkant met de koker */
+    margin: 1.6rem 0 0 .4rem;
   }
   .gb-roll span { position: absolute; display: block; }
   .roll-rod {                                     /* koperen stang, steekt links uit */
@@ -454,11 +490,13 @@
   .roll-body {
     inset: 0 calc(var(--rh) * .27) 0 0; z-index: 1;
     border-radius: calc(var(--rh) * .27) 0 0 calc(var(--rh) * .27) / 50% 0 0 50%;
-    background: linear-gradient(180deg, #e58fab 0%, #fbd6e0 22%, #f9c3d3 52%, #e79ab2 82%, #c06f8a 100%);
+    background: linear-gradient(180deg, #e58fab 0%, #fbd6e0 22%, #f9c3d3 44%, #f9c3d3 54%, #e79ab2 82%, #c06f8a 100%);
   }
   .roll-body::after {                             /* reliëf op de rol */
     content: ""; position: absolute; inset: 0; border-radius: inherit;
-    background: radial-gradient(circle, rgba(255,255,255,.35) 0 1.3px, transparent 1.8px) 0 0 / 11px 11px;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.45) 0 1.6px, transparent 2.2px) 0 0 / 14px 14px,
+      radial-gradient(circle, rgba(150,40,80,.13) 0 1.6px, transparent 2.2px) 7px 7px / 14px 14px;
   }
   .roll-end {                                     /* zijkant: papierringen + kartonnen koker */
     top: 0; right: 0; width: calc(var(--rh) * .54); height: 100%; z-index: 2;
@@ -471,44 +509,46 @@
 
   .gb-sheet {                                     /* het afhangende stuk (draagt de schaduw) */
     position: relative; z-index: 2;
-    margin: calc(var(--rh) * -.42) calc(1.4rem + var(--rh) * .29) 0 calc(.4rem + var(--rh) * .03);
+    /* van het uiterste punt van de linkerbolling tot dat van de rechterbolling (de zijkant met de koker) */
+    width: calc(var(--rb) - var(--rh) * .27);
+    margin: calc(var(--rh) * -.5) 0 0 .4rem;
     transform-origin: 50% 0;
     animation: sway 7s ease-in-out infinite paused;
   }
   .gb-sheet::before {                             /* schaduw; goedkoper dan een drop-shadow-filter */
-    content: ""; position: absolute; inset: 0 4px 12px; z-index: -1;
+    content: ""; position: absolute; inset: calc(var(--rh) * .4) 4px 12px; z-index: -1;
     box-shadow: 0 .5rem .8rem rgba(20,5,10,.5);
   }
   .in-beeld .gb-sheet:not(:focus-within) { animation-play-state: running; }   /* alleen schommelen als je het ziet */
-  @keyframes sway { 0%, 100% { rotate: -.7deg; } 50% { rotate: .9deg; } }
+  @keyframes sway { 0%, 100% { transform: skewX(-.6deg); } 50% { transform: skewX(.8deg); } }   /* bovenrand blijft vast aan de rol */
   @media (prefers-reduced-motion: reduce) { .gb-sheet { animation: none; } }
 
   .gb-form {
     position: relative;
-    padding: 2.6rem 1.3rem 2.2rem;
+    padding: calc(var(--rh) * .5 + 1.2rem) .85rem 2.2rem;   /* tekst begint onder de rol */
+    grid-template-columns: minmax(0, 1fr);
     background-color: #f9c3d3;
     background-image:
-      linear-gradient(180deg, rgba(150,50,80,.28), rgba(150,50,80,0) 1.8rem),          /* kromming bij de rol */
       radial-gradient(circle, rgba(255,255,255,.45) 0 1.6px, transparent 2.2px),
       radial-gradient(circle, rgba(150,40,80,.13) 0 1.6px, transparent 2.2px);
-    background-size: 100% 100%, 14px 14px, 14px 14px;
-    background-position: 0 0, 0 0, 7px 7px;
+    background-size: 14px 14px;
+    background-position: 0 0, 7px 7px;
     clip-path: var(--tear, none);
     color: #5a2a40;
     display: grid; gap: .8rem;
     font-size: clamp(.85rem, .9vw, 1.1rem);
   }
   .gb-form .perf {                                /* perforatielijnen tussen de vellen */
-    position: absolute; left: 0; right: 0; height: 3px; pointer-events: none;
+    position: absolute; left: 0; right: 0; top: calc(var(--rh) * .5 + .4rem); height: 3px; pointer-events: none;
     background: radial-gradient(circle, rgba(150,50,80,.5) 0 1.1px, transparent 1.5px) 0 0 / 7px 3px repeat-x;
   }
-  .gb-form label { display: grid; gap: .2rem; letter-spacing: .06em; text-transform: uppercase; font-size: .8em; }
+  .gb-form label { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .2rem; letter-spacing: .06em; text-transform: uppercase; font-size: .8em; }
   .gb-form input, .gb-form textarea {
     font: inherit; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-size: 1.7em; text-transform: none; letter-spacing: 0;
     color: #3a2340; background: transparent; border: 0; border-bottom: 2px dashed rgba(120,40,70,.45);
-    padding: .1rem .2rem; resize: vertical;
+    padding: .1rem .2rem; resize: vertical; width: 100%; min-width: 0;
   }
-  .gb-form textarea { line-height: 1.15; min-height: 4.4em; }
+  .gb-form textarea { line-height: 1.15; min-height: 5.6em; }
   .gb-form input:focus, .gb-form textarea:focus { outline: none; border-bottom-color: var(--pink); }
   .gb-form button {
     justify-self: end; border: 0; cursor: pointer;
@@ -678,14 +718,25 @@
 <!-- Geblokt lint als overgang -->
 <div class="checker" aria-hidden="true"></div>
 
-<section class="invite" id="uitnodiging">
+<section class="invite" id="uitnodiging" aria-label="Uitnodiging">
+  <div class="invite__verloop" aria-hidden="true"></div>
+  <div class="invite__mieren" aria-hidden="true">
+    <img class="pm1" src="assets/cut/postermier.webp" width="818" height="900" alt="">
+    <img class="pm2" src="assets/cut/postermier.webp" width="818" height="900" alt="">
+    <img class="pm3" src="assets/cut/postermier.webp" width="818" height="900" alt="">
+    <img class="pm4" src="assets/cut/postermier.webp" width="818" height="900" alt="">
+    <img class="pm5" src="assets/cut/postermier.webp" width="818" height="900" alt="">
+  </div>
   <div class="invite__inner">
     <article class="letter">
-      <h2 class="tag pink title">Uitnodiging</h2>
-      <p>Hierbij de uitnodiging voor het tweedaagse mini-festival <span class="festival">I Have Got Ants In My Pants And I Need To Dance</span>, ter ere van onze verjaardagen.</p>
+      <span class="letter__rand" aria-hidden="true"></span>
+      <p>Hierbij de uitnodiging voor het tweedaagse mini-festival <span class="festival">I Got Ants In My Pants And I Need To Dance</span>, ter ere van onze verjaardagen.</p>
       <p>We kijken er naar uit om jullie te omhelzen in de Franse lentezon en onze band te vieren met muziek, workshops en dansjes op een hele bijzondere plek. De line-up begint vorm te krijgen. Maar er is nog ruimte in het programma. <span class="todo">(namen volgen)</span> Wil jij nog een bijdrage leveren of ken je iemand? Laat het ons weten.</p>
-      <p class="rsvp-line"><span class="script">Meld je aan!</span> Graag vóór 1 januari 2027.</p>
-      <p class="sign"><span class="script">Liefs,</span><span class="script names">Ine, Arthur en Valentijn</span></p>
+      <p><span class="roep">Meld je aan!</span> Graag vóór 1 januari 2027.</p>
+      <div class="letter__slot">
+        <span class="letter__zegel" aria-hidden="true"></span>
+        <p class="sign">Liefs, <span class="names">Ine, Arthur en Valentijn</span></p>
+      </div>
     </article>
 
     <div class="prints">
@@ -798,12 +849,11 @@
       </div>
       <div class="gb-sheet">
         <form class="gb-form">
-          <span class="perf" style="top: 9.5rem"></span>
-          <span class="perf" style="top: 19rem"></span>
+          <span class="perf"></span>
           <label>Je naam <input name="name" maxlength="40" required autocomplete="name"></label>
           <label>Je bericht <textarea name="msg" maxlength="240" rows="3" required></textarea></label>
           <input class="gb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="tag green" type="submit">Plak</button>
+          <button class="tag green" type="submit">Scheur</button>
         </form>
       </div>
       <p class="gb-status" role="status"></p>
@@ -1419,7 +1469,7 @@ const GuestbookAPI = (() => {
     // met veel berichten plakken ze sneller achter elkaar, zodat je nooit lang hoeft te wachten
     const tempo = Math.min(0.09, 2 / Math.max(1, entries.length));
     entries.forEach((e, i) => place(e, { animate: true, delay: i * tempo }));
-    if (!entries.length) meld('Nog geen briefjes. Plak jij de eerste?');
+    if (!entries.length) meld('Nog geen briefjes. Scheur jij het eerste af?');
   }).catch(() => meld('De briefjes konden niet geladen worden. Ververs de pagina om het opnieuw te proberen.'));
 
   const knop = form.querySelector('button');
@@ -1434,7 +1484,7 @@ const GuestbookAPI = (() => {
       color: COLORS[(Math.random() * COLORS.length) | 0][1],   // willekeurige kleur
     };
     if (!entry.name || !entry.msg) return;
-    knop.disabled = true; meld('Even plakken…');
+    knop.disabled = true; meld('Even scheuren…');
     try {
       const bewaard = await GuestbookAPI.add(entry);
       board.classList.add('is-live');
@@ -1562,6 +1612,9 @@ const GuestbookAPI = (() => {
   // na draaien van het scherm niet buiten beeld raken
   addEventListener('resize', () => { if (!box.hidden && box.style.left) moveTo(box.offsetLeft, box.offsetTop); });
 })();
+
+// ---------- Uitnodiging: verkleuren alleen als je het ziet ----------
+new IntersectionObserver(([e]) => e.target.classList.toggle('in-beeld', e.isIntersecting)).observe(document.querySelector('.invite'));
 
 // ---------- Hamburgermenu ----------
 (() => {
