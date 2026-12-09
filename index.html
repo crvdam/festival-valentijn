@@ -20,6 +20,11 @@
     --focus-y: 55%;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* golvend blokpatroon van de linten (horizontaal en de zijkanten van de uitnodiging) */
+  :root {
+    --lint: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -5 480 54' preserveAspectRatio='none'%3e%3cdefs%3e%3cpath id='b' d='M-18.7 0.3L-10 0.5L-3 -0.9L4.9 -1.7L12.8 -1.3L19.8 -1.7L28.3 -1.2L37.3 0.3L44.6 0.4L52.2 -0.1L60.1 0.4L66.6 0.1L73.8 -0.4L82.8 0.9L91 1.7L99.2 1.3L108.4 1.6L116.2 1.2L123.2 -0.5L131.7 -0.8L140.1 -0.4L148 -0.8L157.4 -0.5L166.3 0.2L173.3 -0.8L181 -1.5L188.7 -1.1L195.3 -1.4L203.3 -1.1L212.3 0.6L219.9 1.2L227.6 0.8L235.9 1.2L242.7 0.8L249.8 -0.2L258.7 0.6L267.1 1.3L275.4 0.8L284.9 1.1L293.2 0.9L300.2 -0.8L308.4 -1.4L316.6 -1.1L324.1 -1.5L333.1 -1L342.1 0.2L349.2 -0.3L356.7 -0.9L364.4 -0.4L370.8 -0.7L378.4 -0.7L387.4 0.9L395.3 1.6L403.3 1.3L412 1.6L419.2 1.2L426.3 -0.2L435.1 -0.1L443.5 0.5L451.8 0L461.3 0.3L470 0.5L477 -0.9L484.9 -1.7L492.8 -1.3L499.8 -1.7L498.9 40.5L490.4 39.2L483 39.6L476.8 40.2L469 39.7L460.9 39.8L453.5 39.9L444.6 38.5L435.8 38L428.8 38.9L421.1 39L412.8 39.6L405.3 41.1L396.8 40.9L387 40.2L378.7 40.6L370.8 40.4L362.3 40L355.1 41.3L348.2 41.8L339.5 41L331.2 40.9L323.7 40.3L315.1 38.7L307.4 38.7L301.1 39.4L293.5 39.1L285.4 39.5L277.9 40.1L269 39.1L259.7 38.5L252.1 39.3L244.4 39.4L235.9 39.9L228.5 41.5L220.4 41.7L210.8 40.9L202.4 41.1L194.6 40.6L186.1 39.7L178.9 40.5L172.5 41.1L164.3 40.4L156.1 40.3L148.6 40L139.9 38.4L131.7 38.1L125.1 38.9L117.6 38.8L109.3 39.4L101.8 40.5L93.1 40L83.4 39.3L75.3 40L67.5 39.9L58.9 40.1L51.7 41.6L44.2 42L35 41.2L26.6 41.1L18.9 40.5L10.4 39.2L3 39.6L-3.2 40.2L-11 39.7L-19.1 39.8z'/%3e%3c/defs%3e%3cuse href='%23b' y='5' fill='%23140508' fill-opacity='.55'/%3e%3cuse href='%23b' fill='%23f0906c'/%3e%3cpath fill='%233b1612' d='M-18.7 0.3L-11 0.6L-5.7 -0.3L0.8 -1.6L0.1 5.2L0.6 11.9L1.1 19.4L-7 18.2L-13.1 18.2L-19.2 18.7L-19.2 12L-18.9 6.4zM1.1 19.4L8.3 20.3L13.7 20L20.6 19.8L19.2 26.5L18.8 33L18.9 40.5L11.4 39.3L5.5 39.2L0 40.1L0.5 32.8L0.9 26.6zM19.8 -1.7L27.2 -1.4L34.1 -0.2L41.1 0.6L41.1 7.6L39.7 12.6L38.1 19.4L32.5 20.2L27.6 20.3L20.6 19.8L21.5 13.3L21 6.8zM38.1 19.4L45.3 19.8L51.9 20.9L58.8 21.5L60.1 29.2L60 34.4L58.9 40.1L52.6 41.4L47.3 42.1L39.7 41.6L39.3 34.6L38.4 27.6zM60.1 0.4L65.8 0.2L70.8 -0.4L78.2 0.1L78.3 7.9L79.4 14.9L80.4 21.9L72.9 21.6L65.9 21.3L58.8 21.5L57.7 12.9L58.4 6.5zM80.4 21.9L86.5 20.8L92 19.7L99.6 19.6L99.2 26L100.1 32.7L101.8 40.5L94.3 40.1L86.9 39.4L79.1 39.6L78.8 32.2L79.7 27.3zM99.2 1.3L107.3 1.5L113.5 1.6L119.5 0.4L119.8 6.9L120 12.4L120.4 19.3L112.6 19.4L106.8 19.8L99.6 19.6L100.1 13.9L99.8 8.5zM120.4 19.3L128.9 20.1L135.1 20.3L141.4 19.3L141.2 26.1L140.8 31.6L139.9 38.4L132.6 38L127.6 38.7L121.6 39L122 33L121.2 26.8zM140.1 -0.4L147 -0.8L153.8 -0.8L162.1 0L161.6 6.1L160.7 11.5L160.2 18.7L154.3 18.8L148.3 18.6L141.4 19.3L141.4 12.5L141.2 6.7zM160.2 18.7L166.3 18.2L172.8 18.8L180.5 20.3L180.5 27.6L179.7 33.4L178.9 40.5L173.4 41.2L167.5 40.7L160 40.2L160.2 32.5L160.3 26.2zM181 -1.5L187.8 -1.1L192.9 -1.2L199.1 -1.5L199.8 7.3L200.7 14.3L200.2 20.9L192.8 20.5L187.1 20.8L180.5 20.3L179.6 12.1L179.6 5.1zM200.2 20.9L206.8 21.2L211.5 20.5L217.9 19.8L217.9 27.6L219.3 34.6L220.4 41.7L212 40.9L205.3 41L198.6 41L198 33.2L198.6 27zM219.9 1.2L226.6 0.8L232.9 1L239.5 1.2L238.5 7.3L237.9 13L238.7 21L231.8 21.2L225.5 20.5L217.9 19.8L219.4 13.6L220.3 8.6zM238.7 21L246.7 21L253.8 21.5L260.9 21.2L260.8 26.9L259.9 31.6L259.7 38.5L253 39.2L247.4 39.4L240 39.4L241 34.2L240.5 28.9zM258.7 0.6L266.1 1.3L272.1 1L280.1 0.8L280.3 7.5L280.6 13L280.6 19.1L273.2 19L267.1 19.7L260.9 21.2L259.7 14.1L258.9 7.6zM280.6 19.1L287.1 18.9L293 18.4L301.1 19L301.2 26.3L301.4 32.7L301.1 39.4L294.6 39.2L288.3 39.2L281.7 39.9L280.5 31.8L280.2 25.4zM300.2 -0.8L307.3 -1.5L313.7 -1.2L320.3 -1.2L321.5 6.6L321.8 12.5L321.1 19.1L314.6 19.9L309 20L301.1 19L300.8 12L300.2 6zM321.1 19.1L328.2 19.2L333.6 19.5L339.1 19L339.4 27.1L339.7 33.7L339.5 41L332.2 40.8L326.6 40.7L319.4 39.4L319.9 32.3L320.3 26.1zM342.1 0.2L348.3 -0.1L353.7 -0.8L360.7 -0.7L358.9 5.6L358.5 12.5L359.5 21.2L352.3 19.9L345.6 18.8L339.1 19L340.2 11.7L341.6 6.5zM359.5 21.2L366.1 21.2L372.5 21.2L380.1 21.8L378.8 27.4L377.9 32.9L378.7 40.6L371.8 40.5L365.4 40L358.5 40.5L359.5 34.1L360.1 28.7zM378.4 -0.7L386.3 0.7L392.5 1.6L399.1 1.4L399.8 9L399.6 14.2L398.5 19.8L391.4 20.3L386.3 21.4L380.1 21.8L379.8 15L378.7 7.7zM398.5 19.8L406.1 20.5L412.1 20.5L419.4 20.1L420.9 27.9L421.8 33.6L421.1 39L413.8 39.4L408.1 40.6L401.3 41.3L399.6 33.9L398.3 26.9zM419.2 1.2L425.3 -0.1L431.6 -0.3L439.5 0.4L440.1 7.2L440.6 13.1L441.3 20.2L434.7 21L427.9 20.5L419.4 20.1L418.9 12.8L419.1 7.4zM441.3 20.2L447.8 18.8L454.1 18.6L460.8 18.7L460.7 25.5L460.5 31.8L460.9 39.8L454.4 40L448.1 39.1L440 38L440.8 31.3L441.4 26.4zM461.3 0.3L469 0.6L474.3 -0.3L480.8 -1.6L480.1 5.2L480.6 11.9L481.1 19.4L473 18.2L466.9 18.2L460.8 18.7L460.8 12L461.1 6.4zM481.1 19.4L488.3 20.3L493.7 20L500.6 19.8L499.2 26.5L498.8 33L498.9 40.5L491.4 39.3L485.5 39.2L480 40.1L480.5 32.8L480.9 26.6z'/%3e%3c/svg%3e");
+    --lint-zij: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 480' preserveAspectRatio='none'%3e%3cpath fill='%233b1612' d='M3.3 -18.7L3.6 -11L2.7 -5.7L1.4 0.8L8.2 0.1L14.9 0.6L22.4 1.1L21.2 -7L21.2 -13.1L21.7 -19.2L15 -19.2L9.4 -18.9zM22.4 1.1L23.3 8.3L23 13.7L22.8 20.6L29.5 19.2L36 18.8L43.5 18.9L42.3 11.4L42.2 5.5L43.1 0L35.8 0.5L29.6 0.9zM1.3 19.8L1.6 27.2L2.8 34.1L3.6 41.1L10.6 41.1L15.6 39.7L22.4 38.1L23.2 32.5L23.3 27.6L22.8 20.6L16.3 21.5L9.8 21zM22.4 38.1L22.8 45.3L23.9 51.9L24.5 58.8L32.2 60.1L37.4 60L43.1 58.9L44.4 52.6L45.1 47.3L44.6 39.7L37.6 39.3L30.6 38.4zM3.4 60.1L3.2 65.8L2.6 70.8L3.1 78.2L10.9 78.3L17.9 79.4L24.9 80.4L24.6 72.9L24.3 65.9L24.5 58.8L15.9 57.7L9.5 58.4zM24.9 80.4L23.8 86.5L22.7 92L22.6 99.6L29 99.2L35.7 100.1L43.5 101.8L43.1 94.3L42.4 86.9L42.6 79.1L35.2 78.8L30.3 79.7zM4.3 99.2L4.5 107.3L4.6 113.5L3.4 119.5L9.9 119.8L15.4 120L22.3 120.4L22.4 112.6L22.8 106.8L22.6 99.6L16.9 100.1L11.5 99.8zM22.3 120.4L23.1 128.9L23.3 135.1L22.3 141.4L29.1 141.2L34.6 140.8L41.4 139.9L41 132.6L41.7 127.6L42 121.6L36 122L29.8 121.2zM2.6 140.1L2.2 147L2.2 153.8L3 162.1L9.1 161.6L14.5 160.7L21.7 160.2L21.8 154.3L21.6 148.3L22.3 141.4L15.5 141.4L9.7 141.2zM21.7 160.2L21.2 166.3L21.8 172.8L23.3 180.5L30.6 180.5L36.4 179.7L43.5 178.9L44.2 173.4L43.7 167.5L43.2 160L35.5 160.2L29.2 160.3zM1.5 181L1.9 187.8L1.8 192.9L1.5 199.1L10.3 199.8L17.3 200.7L23.9 200.2L23.5 192.8L23.8 187.1L23.3 180.5L15.1 179.6L8.1 179.6zM23.9 200.2L24.2 206.8L23.5 211.5L22.8 217.9L30.6 217.9L37.6 219.3L44.7 220.4L43.9 212L44 205.3L44 198.6L36.2 198L30 198.6zM4.2 219.9L3.8 226.6L4 232.9L4.2 239.5L10.3 238.5L16 237.9L24 238.7L24.2 231.8L23.5 225.5L22.8 217.9L16.6 219.4L11.6 220.3zM24 238.7L24 246.7L24.5 253.8L24.2 260.9L29.9 260.8L34.6 259.9L41.5 259.7L42.2 253L42.4 247.4L42.4 240L37.2 241L31.9 240.5zM3.6 258.7L4.3 266.1L4 272.1L3.8 280.1L10.5 280.3L16 280.6L22.1 280.6L22 273.2L22.7 267.1L24.2 260.9L17.1 259.7L10.6 258.9zM22.1 280.6L21.9 287.1L21.4 293L22 301.1L29.3 301.2L35.7 301.4L42.4 301.1L42.2 294.6L42.2 288.3L42.9 281.7L34.8 280.5L28.4 280.2zM2.2 300.2L1.5 307.3L1.8 313.7L1.8 320.3L9.6 321.5L15.5 321.8L22.1 321.1L22.9 314.6L23 309L22 301.1L15 300.8L9 300.2zM22.1 321.1L22.2 328.2L22.5 333.6L22 339.1L30.1 339.4L36.7 339.7L44 339.5L43.8 332.2L43.7 326.6L42.4 319.4L35.3 319.9L29.1 320.3zM3.2 342.1L2.9 348.3L2.2 353.7L2.3 360.7L8.6 358.9L15.5 358.5L24.2 359.5L22.9 352.3L21.8 345.6L22 339.1L14.7 340.2L9.5 341.6zM24.2 359.5L24.2 366.1L24.2 372.5L24.8 380.1L30.4 378.8L35.9 377.9L43.6 378.7L43.5 371.8L43 365.4L43.5 358.5L37.1 359.5L31.7 360.1zM2.3 378.4L3.7 386.3L4.6 392.5L4.4 399.1L12 399.8L17.2 399.6L22.8 398.5L23.3 391.4L24.4 386.3L24.8 380.1L18 379.8L10.7 378.7zM22.8 398.5L23.5 406.1L23.5 412.1L23.1 419.4L30.9 420.9L36.6 421.8L42 421.1L42.4 413.8L43.6 408.1L44.3 401.3L36.9 399.6L29.9 398.3zM4.2 419.2L2.9 425.3L2.7 431.6L3.4 439.5L10.2 440.1L16.1 440.6L23.2 441.3L24 434.7L23.5 427.9L23.1 419.4L15.8 418.9L10.4 419.1zM23.2 441.3L21.8 447.8L21.6 454.1L21.7 460.8L28.5 460.7L34.8 460.5L42.8 460.9L43 454.4L42.1 448.1L41 440L34.3 440.8L29.4 441.4zM3.3 461.3L3.6 469L2.7 474.3L1.4 480.8L8.2 480.1L14.9 480.6L22.4 481.1L21.2 473L21.2 466.9L21.7 460.8L15 460.8L9.4 461.1zM22.4 481.1L23.3 488.3L23 493.7L22.8 500.6L29.5 499.2L36 498.8L43.5 498.9L42.3 491.4L42.2 485.5L43.1 480L35.8 480.5L29.6 480.9z'/%3e%3c/svg%3e");
+  }
   html { background: #120a0c; overflow-x: hidden; }
   body { overflow-x: clip; }
   body { font-family: "Tenor Sans", system-ui, sans-serif; color: var(--cream); }
@@ -55,6 +60,9 @@
     pointer-events: none;
     z-index: -1;
   }
+  /* Op telefoons: gewone menging in plaats van 'screen'. Ziet er vrijwel gelijk uit, scheelt een schermvullende bewerking per frame */
+  .lite .hero__fx { mix-blend-mode: normal; }
+  .hero.uit-beeld .scroll-hint { animation-play-state: paused; }
   /* Donkere verloop bovenin voor leesbaarheid + vignet */
   .hero::after {
     content: "";
@@ -295,13 +303,12 @@
   }
   /* geblokte randen links en rechts, zoals op de poster */
   .invite::before, .invite::after {
-    content: ""; position: absolute; top: -2rem; bottom: -2rem; width: calc(var(--sq) * 2); z-index: -1;
-    background: conic-gradient(#3b1612 25%, transparent 0 50%, #3b1612 0 75%, transparent 0) 0 0 / calc(var(--sq) * 2) calc(var(--sq) * 2);
+    content: ""; position: absolute; top: 0; bottom: 0; width: calc(var(--sq) * 2.3); z-index: -1;
+    background: var(--lint-zij) 0 0 / 100% calc(var(--sq) * 24) repeat-y;
     opacity: .85;
-    filter: url(#warp);
   }
-  .invite::before { left: 0; }
-  .invite::after { right: 0; }
+  .invite::before { left: calc(var(--sq) * -.15); }
+  .invite::after { right: calc(var(--sq) * -.15); }
 
   .invite__inner {
     max-width: 78rem; margin: 0 auto; width: 100%;
@@ -395,24 +402,17 @@
   /* ---------- Overgang: geblokt lint zoals aan de zijkanten van de poster ---------- */
   .checker {
     --sq: clamp(1.3rem, 2.6vw, 2.3rem);
-    --c1: #3b1612;   /* donkerbruin */
-    --c2: #f0906c;   /* zalm */
     position: relative; z-index: 5;
-    height: calc(var(--sq) * 2);
-    width: 112vw; margin: calc(var(--sq) * -1) 0 calc(var(--sq) * -1) -6vw;
+    height: calc(var(--sq) * 2.7);
+    width: 112vw; margin: calc(var(--sq) * -1.25) 0 calc(var(--sq) * -1.45) -6vw;
     rotate: -1.6deg;
+    /* kleurverloop over een kant-en-klare golvende tegel: geen SVG-filter en geen animatie, dus gratis voor de telefoon */
     background:
-      linear-gradient(90deg, rgba(255,110,60,.35), rgba(255,170,120,0) 30%, rgba(229,25,111,.25) 70%, rgba(255,110,60,.35)),
-      conic-gradient(var(--c1) 25%, var(--c2) 0 50%, var(--c1) 0 75%, var(--c2) 0)
-        0 0 / calc(var(--sq) * 2) calc(var(--sq) * 2);
-    filter: url(#warp) drop-shadow(0 .35rem 0 rgba(20,5,8,.55));
-    animation: checker-run 6s linear infinite;
+      linear-gradient(90deg, rgba(255,110,60,.35), rgba(255,170,120,0) 30%, rgba(229,25,111,.25) 70%, rgba(255,110,60,.35))
+        0 calc(var(--sq) * .3) / 100% calc(var(--sq) * 1.9) no-repeat,
+      var(--lint) 0 0 / calc(var(--sq) * 24) 100% repeat-x;
     pointer-events: none;
   }
-  @keyframes checker-run {
-    to { background-position: 0 0, calc(var(--sq) * 2) 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { .checker { animation: none; } }
 
   /* ---------- Gastenboek: prikbord met post-its ---------- */
   .checker--third { rotate: -1deg; }
@@ -472,11 +472,14 @@
   .gb-sheet {                                     /* het afhangende stuk (draagt de schaduw) */
     position: relative; z-index: 2;
     margin: calc(var(--rh) * -.42) calc(1.4rem + var(--rh) * .29) 0 calc(.4rem + var(--rh) * .03);
-    filter: drop-shadow(0 .5rem .5rem rgba(20,5,10,.45));
     transform-origin: 50% 0;
-    animation: sway 7s ease-in-out infinite;
+    animation: sway 7s ease-in-out infinite paused;
   }
-  .gb-sheet:focus-within { animation-play-state: paused; }
+  .gb-sheet::before {                             /* schaduw; goedkoper dan een drop-shadow-filter */
+    content: ""; position: absolute; inset: 0 4px 12px; z-index: -1;
+    box-shadow: 0 .5rem .8rem rgba(20,5,10,.5);
+  }
+  .in-beeld .gb-sheet:not(:focus-within) { animation-play-state: running; }   /* alleen schommelen als je het ziet */
   @keyframes sway { 0%, 100% { rotate: -.7deg; } 50% { rotate: .9deg; } }
   @media (prefers-reduced-motion: reduce) { .gb-sheet { animation: none; } }
 
@@ -520,8 +523,11 @@
     position: absolute; left: 0; top: 0;
     width: var(--w);
     rotate: var(--rot, 0deg);
-    filter: drop-shadow(0 .5rem .45rem rgba(30,10,0,.45));   /* schaduw volgt de gescheurde vorm */
     transition: rotate .3s cubic-bezier(.2,1.5,.4,1), scale .3s cubic-bezier(.2,1.5,.4,1);
+  }
+  .postit::before {                               /* schaduw achter het vel, valt binnen de gescheurde rand */
+    content: ""; position: absolute; inset: 11px 3px; z-index: -1;
+    box-shadow: 0 .6rem .8rem rgba(30,10,0,.5);
   }
   .postit .sheet {
     min-height: calc(var(--w) * 1.05);
@@ -571,14 +577,14 @@
   .music-btn:active { transform: scale(.96); }
   .music-btn svg { width: 58%; height: 58%; filter: drop-shadow(.06rem .08rem 0 #2a0b10); }
   .music-btn .eq { display: none; gap: calc(var(--mb) * .07); align-items: flex-end; height: 50%; }
-  .music-btn .eq i { display: block; width: calc(var(--mb) * .1); background: var(--cream); box-shadow: .05rem .06rem 0 #2a0b10; animation: eq .9s ease-in-out infinite; }
+  .music-btn .eq i { display: block; width: calc(var(--mb) * .1); height: 100%; transform-origin: bottom; background: var(--cream); box-shadow: .05rem .06rem 0 #2a0b10; animation: eq .9s ease-in-out infinite; }
   .music-btn .eq i:nth-child(2) { animation-delay: -.3s; animation-duration: .7s; }
   .music-btn .eq i:nth-child(3) { animation-delay: -.6s; animation-duration: 1.1s; }
   .music-btn.is-playing { background: var(--pink); rotate: 2deg; }
   .music-btn.is-playing svg { display: none; }
   .music-btn.is-playing .eq { display: flex; }
-  @keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
-  @media (prefers-reduced-motion: reduce) { .music-btn .eq i { animation: none; height: 70%; } }
+  @keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .music-btn .eq i { animation: none; transform: scaleY(.7); } }
 
   .music-toast {
     position: fixed; z-index: 21;
@@ -631,14 +637,8 @@
   <a class="scroll-hint" href="#uitnodiging">Lees verder ↓</a>
 </section>
 
-<!-- Geblokt lint als overgang; het SVG-filter geeft de golvende "gekopieerde poster"-vervorming -->
+<!-- Geblokt lint als overgang -->
 <div class="checker" aria-hidden="true"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="warp" x="-5%" y="-40%" width="110%" height="180%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.03" numOctaves="2" seed="7"/>
-    <feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
 
 <section class="invite" id="uitnodiging">
   <div class="invite__inner">
@@ -687,13 +687,13 @@
 
 <section class="info" id="info">
   <div class="mosaic" aria-hidden="true">
-    <img class="p1" src="assets/1.jpeg" alt="" loading="lazy">
-    <img class="p3" src="assets/3.jpeg" alt="" loading="lazy">
-    <img class="p4" src="assets/4.jpeg" alt="" loading="lazy">
-    <img class="p5" src="assets/5.jpeg" alt="" loading="lazy">
-    <img class="p6" src="assets/6.jpeg" alt="" loading="lazy">
-    <img class="p7" src="assets/7.jpeg" alt="" loading="lazy">
-    <img class="p8" src="assets/8.jpeg" alt="" loading="lazy">
+    <img class="p1" src="assets/1.jpeg" alt="" loading="lazy" decoding="async">
+    <img class="p3" src="assets/3.jpeg" alt="" loading="lazy" decoding="async">
+    <img class="p4" src="assets/4.jpeg" alt="" loading="lazy" decoding="async">
+    <img class="p5" src="assets/5.jpeg" alt="" loading="lazy" decoding="async">
+    <img class="p6" src="assets/6.jpeg" alt="" loading="lazy" decoding="async">
+    <img class="p7" src="assets/7.jpeg" alt="" loading="lazy" decoding="async">
+    <img class="p8" src="assets/8.jpeg" alt="" loading="lazy" decoding="async">
   </div>
 
   <div class="info__inner">
@@ -774,6 +774,32 @@
 <div class="debug-note">debug: druk op <b>D</b> om uit te zetten</div>
 
 <script>
+// ---------- Prestaties ----------
+// Telefoons en tablets krijgen een lichtere versie van de animaties.
+const LITE = matchMedia('(pointer: coarse), (max-width: 767px)').matches;
+document.documentElement.classList.toggle('lite', LITE);
+
+// Animatielus met een maximum aantal beelden per seconde, die echt stopt als hij niet nodig is.
+// Houdt het apparaat het niet bij, dan schakelt hij zelf terug naar 30 beelden per seconde:
+// rustig 30 oogt vloeiender dan haperend 40.
+function makeLoop(draw, fps = 60) {
+  let id = 0, prev = 0, drawn = 0, slow = 0, minGap = 1000 / fps - 4;
+  const tick = (now) => {
+    id = requestAnimationFrame(tick);
+    const gap = now - prev; prev = now;
+    slow = gap > 22 && gap < 100 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (slow > 40) minGap = 29;
+    if (now - drawn < minGap) return;
+    const dt = Math.min(Math.max(0, now - drawn) / 1000, 0.05);
+    drawn = now;
+    draw(dt, now / 1000);
+  };
+  return {
+    start() { if (!id) { prev = drawn = performance.now(); id = requestAnimationFrame(tick); } },
+    stop() { cancelAnimationFrame(id); id = 0; },
+  };
+}
+
 (() => {
   // ---------- Config ----------
   const IMG_W = 640, IMG_H = 443;           // afmetingen van assets/9.jpeg
@@ -816,29 +842,28 @@
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, dpr = 1, scale = 1, offX = 0, offY = 0, diag = 0;
 
+  // Kleurenspots: zachte vlakken, dus een canvas op lage resolutie is genoeg
+  const wash = document.querySelector('.hero__wash');
+  const wctx = wash.getContext('2d');
+  const WASH_RES = LITE ? 0.2 : 0.35;
+
   function resize() {
     const rect = canvas.getBoundingClientRect();
+    // Op telefoons vuurt 'resize' ook als de adresbalk in- of uitschuift; dan is er niets te doen
+    if (rect.width === W && rect.height === H) return;
     W = rect.width; H = rect.height; diag = Math.hypot(W, H);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = LITE ? 1 : Math.min(window.devicePixelRatio || 1, 2);   // zacht licht: op een telefoon is 1 scherp genoeg
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    wash.width = Math.max(1, Math.round(W * WASH_RES));
+    wash.height = Math.max(1, Math.round(H * WASH_RES));
     // Zelfde rekensom als object-fit: cover + object-position
     scale = Math.max(W / IMG_W, H / IMG_H);
     offX = (W - IMG_W * scale) * FOCUS.x;
     offY = (H - IMG_H * scale) * FOCUS.y;
   }
   const toScreen = (b) => ({ x: offX + b.x * scale, y: offY + b.y * scale, r: b.r * scale });
-
-  // Kleurenspots: zachte vlakken, dus een canvas op lage resolutie is genoeg
-  const wash = document.querySelector('.hero__wash');
-  const wctx = wash.getContext('2d');
-  const WASH_RES = 0.35;
-  function resizeWash() {
-    wash.width = Math.max(1, Math.round(W * WASH_RES));
-    wash.height = Math.max(1, Math.round(H * WASH_RES));
-  }
-  addEventListener('resize', resizeWash);
   addEventListener('resize', resize);
-  resize(); resizeWash();
+  resize();
 
   // ---------- Sprites (vooraf gerenderd, sneller dan per frame gradients) ----------
   function makeSprite(size, draw) {
@@ -853,6 +878,18 @@
     grd.addColorStop(1,   `rgba(${r},${g},${b},0)`);
     g2.fillStyle = grd; g2.fillRect(0, 0, s, s);
   }));
+  // Lichtstraal: smal bij de bol, breed en doorzichtig aan het eind
+  const BEAM_W = 256, BEAM_H = 64;
+  const beamSprites = COLORS.map(([r, g, b]) => {
+    const c = document.createElement('canvas'); c.width = BEAM_W; c.height = BEAM_H;
+    const g2 = c.getContext('2d');
+    const grd = g2.createLinearGradient(0, 0, BEAM_W, 0);
+    grd.addColorStop(0, `rgba(${r},${g},${b},1)`);
+    grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    g2.fillStyle = grd;
+    g2.beginPath(); g2.moveTo(0, BEAM_H * .35); g2.lineTo(BEAM_W, 0); g2.lineTo(BEAM_W, BEAM_H); g2.lineTo(0, BEAM_H * .65); g2.closePath(); g2.fill();
+    return c;
+  });
   const glowSprite = makeSprite(128, (g2, s) => {
     const grd = g2.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
     grd.addColorStop(0, 'rgba(255,255,255,1)');
@@ -901,14 +938,15 @@
       for (let j = 0; j < n; j++) b.tiles.push({ lat, lon: (j / n) * Math.PI * 2, dLat, dLon: (Math.PI * 2) / n });
     }
     // Lichtstralen: willekeurige richtingen op de bol (gereflecteerde spot)
-    b.dirs = Array.from({ length: b.beams }, () => ({
-      lat: Math.asin(rand(-0.85, 0.85)),
+    b.dirs = Array.from({ length: Math.round(b.beams * (LITE ? 0.6 : 1)) }, () => ({
+      sinLat: rand(-0.85, 0.85),
       lon: rand(0, Math.PI * 2),
       color: (Math.random() * COLORS.length) | 0,
       phase: rand(0, Math.PI * 2),
       freq: rand(1, 3.2),
       size: rand(0.7, 1.3),
     }));
+    for (const d of b.dirs) d.cosLat = Math.sqrt(1 - d.sinLat * d.sinLat);
     b.rot = rand(0, Math.PI * 2);
     b.speed = rand(0.3, 0.45) * (Math.random() < .5 ? 1 : -1) * (reduceMotion ? 0.3 : 1);
     b.twinkles = [];   // korte glinsteringen van een tegeltje
@@ -995,17 +1033,10 @@
   }
 
   // ---------- Render loop ----------
-  let last = performance.now(), debug = false;
+  let debug = false;
   addEventListener('keydown', (e) => { if (e.key === 'd' || e.key === 'D') { debug = !debug; document.body.classList.toggle('debug', debug); } });
 
-  // Niet tekenen als de hero uit beeld is gescrold (scheelt CPU/batterij)
-  let heroVisible = true;
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(document.querySelector('.hero'));
-
-  function frame(now) {
-    if (!heroVisible) { last = now; requestAnimationFrame(frame); return; }
-    const dt = Math.min((now - last) / 1000, 0.05); last = now;
-    const t = now / 1000;
+  function frame(dt, t) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
@@ -1037,46 +1068,36 @@
       const reach = diag * 0.75;
 
       // 1) Stralen + lichtvlekjes op het tentdoek
+      const r0 = c.r * 0.9, pulse = 0.85 + 0.35 * kick;
       for (const d of b.dirs) {
-        const p = project(d.lat, d.lon, b.rot);
-        const len2d = Math.hypot(p.x, p.y);
-        const flick = (0.55 + 0.45 * Math.sin(t * d.freq + d.phase)) * (0.85 + 0.35 * kick);
-        const [cr, cg, cb] = COLORS[d.color];
-        const ux = p.x / (len2d || 1), uy = p.y / (len2d || 1);
+        const px = d.cosLat * Math.sin(d.lon + b.rot), py = -d.sinLat, pz = d.cosLat * Math.cos(d.lon + b.rot);
+        const len2d = Math.sqrt(px * px + py * py) || 1e-6;
+        const flick = (0.55 + 0.45 * Math.sin(t * d.freq + d.phase)) * pulse;
+        const ux = px / len2d, uy = py / len2d;
 
-        if (p.z > 0) {
+        if (pz > 0) {
           // Straal richting kijker: zichtbare lichtbundel in de "rook"
-          const L = reach * len2d * (0.5 + 0.5 * p.z);
-          const w0 = c.r * 0.05, w1 = L * 0.022 * d.size;
-          const nx = -uy, ny = ux;
-          const sx = c.x + ux * c.r * 0.9, sy = c.y + uy * c.r * 0.9;
-          const ex = c.x + ux * L, ey = c.y + uy * L;
-          const a = 0.16 * flick * (0.3 + p.z);
-          const grd = ctx.createLinearGradient(sx, sy, ex, ey);
-          grd.addColorStop(0, `rgba(${cr},${cg},${cb},${a})`);
-          grd.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
-          ctx.fillStyle = grd;
-          ctx.beginPath();
-          ctx.moveTo(sx + nx * w0, sy + ny * w0);
-          ctx.lineTo(ex + nx * w1, ey + ny * w1);
-          ctx.lineTo(ex - nx * w1, ey - ny * w1);
-          ctx.lineTo(sx - nx * w0, sy - ny * w0);
-          ctx.closePath(); ctx.fill();
+          const L = reach * len2d * (0.5 + 0.5 * pz), len = L - r0;
+          const a = 0.16 * flick * (0.3 + pz);
+          if (len < 4 || a < 0.01) continue;
+          const kx = len / BEAM_W, ky = 2 * L * 0.022 * d.size / BEAM_H;
+          ctx.globalAlpha = a;
+          ctx.setTransform(dpr * ux * kx, dpr * uy * kx, -dpr * uy * ky, dpr * ux * ky, dpr * (c.x + ux * r0), dpr * (c.y + uy * r0));
+          ctx.drawImage(beamSprites[d.color], 0, -BEAM_H / 2);
         } else {
           // Straal weg van kijker: raakt het tentdoek → lichtvlekje dat meedraait
           const dist = reach * 0.9 * len2d;
           if (dist < c.r * 1.25) continue; // achter de bol zelf
           const x = c.x + ux * dist, y = c.y + uy * dist;
-          const fadeEdge = Math.min(1, -p.z * 4);              // zacht opkomen/verdwijnen bij de rand
-          const s = (8 + 20 * len2d) * d.size * (scale / 2.2) + 3;
-          ctx.save();
-          ctx.translate(x, y); ctx.rotate(Math.atan2(uy, ux));
-          ctx.globalAlpha = Math.min(1, 1.1 * flick * fadeEdge);
-          ctx.drawImage(spotSprites[d.color], -s * (1 + len2d * 0.8), -s, s * 2 * (1 + len2d * 0.8), s * 2);
-          ctx.restore();
-          ctx.globalAlpha = 1;
+          const s = (8 + 20 * len2d) * d.size * (scale / 2.2) + 3, sw = s * (1 + len2d * 0.8);
+          if (x < -sw || x > W + sw || y < -sw || y > H + sw) continue;   // buiten beeld
+          ctx.globalAlpha = Math.min(1, 1.1 * flick * Math.min(1, -pz * 4)); // zacht opkomen/verdwijnen bij de rand
+          ctx.setTransform(dpr * ux, dpr * uy, -dpr * uy, dpr * ux, dpr * x, dpr * y);
+          ctx.drawImage(spotSprites[d.color], -sw, -s, sw * 2, s * 2);
         }
       }
+      ctx.globalAlpha = 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // 2) Glinsterende tegeltjes op de bol
       if (Math.random() < b.twinkleRate * dt) {
@@ -1141,10 +1162,15 @@
       ctx.fillStyle = `rgba(255,240,225,${0.12 * screenFlash})`;
       ctx.fillRect(0, 0, W, H);
     }
-
-    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+
+  // Alleen draaien zolang de landing in beeld is
+  const loop = makeLoop(frame, LITE ? 30 : 60);
+  const hero = document.querySelector('.hero');
+  new IntersectionObserver(([e]) => {
+    hero.classList.toggle('uit-beeld', !e.isIntersecting);
+    e.isIntersecting ? loop.start() : loop.stop();
+  }).observe(hero);
 })();
 
 // ---------- Gastenboek ----------
@@ -1280,10 +1306,13 @@ const GuestbookAPI = (() => {
   }
 
   // Bij resize: zelfde relatieve plek houden, maat aanpassen
-  let rt = 0, narrow = board.clientWidth < 700;
+  let rt = 0, narrow = board.clientWidth < 700, lastW = board.clientWidth, lastVH = innerHeight;
   addEventListener('resize', () => {
     clearTimeout(rt);
     rt = setTimeout(() => {
+      // telefoon: in- of uitschuivende adresbalk is geen reden om alles opnieuw te leggen
+      if (board.clientWidth === lastW && (LITE || innerHeight === lastVH)) return;
+      lastW = board.clientWidth; lastVH = innerHeight;
       ensureHeight(notes.length);
       // wissel tussen smal (2 kolommen) en breed: alles opnieuw verdelen
       if ((board.clientWidth < 700) !== narrow) {
@@ -1301,6 +1330,9 @@ const GuestbookAPI = (() => {
       }
     }, 150);
   });
+
+  // Het papier op de rol schommelt alleen als het gastenboek in beeld is
+  new IntersectionObserver(([e]) => board.classList.toggle('in-beeld', e.isIntersecting)).observe(board);
 
   // Berichten laden; ze "plakken" pas als je het bord in beeld scrolt
   GuestbookAPI.list().then((entries) => {
@@ -1436,14 +1468,19 @@ addEventListener('DOMContentLoaded', () => {
   const canvas = document.createElement('canvas');
   canvas.className = 'ants';
   canvas.setAttribute('aria-hidden', 'true');
-  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15 });
+  Object.assign(canvas.style, { position: 'fixed', top: '0', left: '0', width: '100%', pointerEvents: 'none', zIndex: 15, display: 'none' });
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
 
   let W = 0, H = 0, dpr = 1;
   const resize = () => {
-    W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+    // Telefoon: schuift de adresbalk weg, dan verandert alleen de hoogte. Het canvas houdt dan de grootste
+    // hoogte, zodat het niet midden onder het scrollen opnieuw aangemaakt wordt.
+    const w = innerWidth, h = LITE && innerWidth === W ? Math.max(H, innerHeight) : innerHeight;
+    if (w === W && h === H) return;
+    W = w; H = h; dpr = Math.min(devicePixelRatio || 1, LITE ? 1.5 : 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.height = H + 'px';
   };
   addEventListener('resize', resize); resize();
 
@@ -1476,6 +1513,7 @@ addEventListener('DOMContentLoaded', () => {
       guest = makeAnt(W + 120, t.y, Math.PI, { L: Math.max(112, Math.min(175, W * 0.106)) });   // 25% groter
       Object.assign(guest, { isGuest: true, mode: 'guest', getTarget });
       ants.push(guest);
+      wake();
     },
     leave() { if (guest) { guest.mode = 'exit'; guest = null; } },
   };
@@ -1560,9 +1598,11 @@ addEventListener('DOMContentLoaded', () => {
   }
 
   let active = false, spawnClock = 0;
+  const loop = makeLoop(frame);
+  function wake() { canvas.style.display = ''; loop.start(); }
   const updateActive = () => {
     const now = scrollY > innerHeight * 0.85;
-    if (now && !active) spawnClock = 0;
+    if (now && !active) { spawnClock = 0; wake(); }
     if (!now && active) ants.forEach((a) => { a.mode = 'exit'; a.ahead = null; });
     active = now;
   };
@@ -1690,62 +1730,102 @@ addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Bovenaanzicht van een mier, getekend met paden. Lokale x-as = kijkrichting.
-  function drawAnt(a) {
-    const L = a.L;
-    ctx.save();
-    ctx.translate(a.x, a.y); ctx.rotate(a.angle);
-    const body = `rgb(${30 + a.tone * 28},${14 + a.tone * 8},${10})`;
-    ctx.strokeStyle = body; ctx.fillStyle = body;
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const LEGS = [ // aanhechting x, knie, voet (zijwaarts y positief)
+    { ax: 0.04, kx: 0.16, ky: 0.2, fx: 0.32, fy: 0.3 },
+    { ax: -0.02, kx: 0.0, ky: 0.24, fx: 0.02, fy: 0.38 },
+    { ax: -0.08, kx: -0.16, ky: 0.2, fx: -0.36, fy: 0.32 },
+  ];
+  const antColor = (tone) => `rgb(${30 + tone * 28},${14 + tone * 8},10)`;
 
+  // Bovenaanzicht van een mier (zonder voelsprieten), getekend met paden. Lokale x-as = kijkrichting.
+  function paintAnt(g, L, gait, color, legW, gloss) {
+    g.strokeStyle = g.fillStyle = color;
+    g.lineCap = g.lineJoin = 'round';
     // Poten: driepotig looppatroon (L1+R2+L3 tegen R1+L2+R3)
-    ctx.lineWidth = Math.max(1, L * 0.045);
-    const legs = [ // aanhechting x, knie, voet (zijwaarts y positief)
-      { ax: 0.04, kx: 0.16, ky: 0.2, fx: 0.32, fy: 0.3 },
-      { ax: -0.02, kx: 0.0, ky: 0.24, fx: 0.02, fy: 0.38 },
-      { ax: -0.08, kx: -0.16, ky: 0.2, fx: -0.36, fy: 0.32 },
-    ];
+    g.lineWidth = legW;
+    g.beginPath();
     for (let side = -1; side <= 1; side += 2) {
-      legs.forEach((lg, i) => {
-        const group = (i % 2 === 0) === (side === 1) ? 0 : Math.PI;
-        const swing = Math.sin(a.gait + group) * 0.1;
-        const lift = Math.max(0, Math.cos(a.gait + group)) * 0.03;
-        ctx.beginPath();
-        ctx.moveTo(lg.ax * L, 0);
-        ctx.lineTo((lg.kx + swing * 0.5) * L, side * (lg.ky + lift) * L);
-        ctx.lineTo((lg.fx + swing) * L, side * (lg.fy - lift) * L);
-        ctx.stroke();
-      });
+      for (let i = 0; i < 3; i++) {
+        const lg = LEGS[i], ph = gait + ((i % 2 === 0) === (side === 1) ? 0 : Math.PI);
+        const swing = Math.sin(ph) * 0.1, lift = Math.max(0, Math.cos(ph)) * 0.03;
+        g.moveTo(lg.ax * L, 0);
+        g.lineTo((lg.kx + swing * 0.5) * L, side * (lg.ky + lift) * L);
+        g.lineTo((lg.fx + swing) * L, side * (lg.fy - lift) * L);
+      }
     }
-
-    // Voelsprieten (geknikt, trillend)
-    ctx.lineWidth = Math.max(0.8, L * 0.03);
-    for (let side = -1; side <= 1; side += 2) {
-      const tw = Math.sin(a.twitch + side) * 0.05;
-      ctx.beginPath();
-      ctx.moveTo(0.28 * L, side * 0.04 * L);
-      ctx.lineTo(0.4 * L, side * (0.13 + tw) * L);
-      ctx.lineTo((0.56 + tw) * L, side * (0.1 - tw * 0.5) * L);
-      ctx.stroke();
-    }
-
+    g.stroke();
     // Lichaam: achterlijf, steeltje, borststuk, kop
-    const wobble = Math.sin(a.gait * 2) * 0.012 * L;
-    ctx.beginPath(); ctx.ellipse(-0.4 * L, wobble, 0.24 * L, 0.16 * L, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(-0.15 * L, 0, 0.05 * L, 0.04 * L, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(0.0, 0, 0.14 * L, 0.075 * L, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(0.21 * L, 0, 0.1 * L, 0.095 * L, 0, 0, Math.PI * 2); ctx.fill();
-    // glans
-    ctx.fillStyle = 'rgba(255,230,210,.16)';
-    ctx.beginPath(); ctx.ellipse(-0.43 * L, -0.05 * L + wobble, 0.1 * L, 0.05 * L, -0.2, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(0.22 * L, -0.03 * L, 0.04 * L, 0.03 * L, 0, 0, Math.PI * 2); ctx.fill();
+    const wobble = Math.sin(gait * 2) * 0.012 * L;
+    const oval = (x, y, rx, ry, rot = 0) => { g.beginPath(); g.ellipse(x * L, y * L + wobble * (x < -0.3), rx * L, ry * L, rot, 0, Math.PI * 2); g.fill(); };
+    oval(-0.4, 0, 0.24, 0.16); oval(-0.15, 0, 0.05, 0.04); oval(0, 0, 0.14, 0.075); oval(0.21, 0, 0.1, 0.095);
+    if (!gloss) return;
+    g.fillStyle = 'rgba(255,230,210,.16)';
+    oval(-0.43, -0.05, 0.1, 0.05, -0.2); oval(0.22, -0.03, 0.04, 0.03);
+  }
+
+  // Voelsprieten (geknikt, trillend)
+  function paintAntennae(g, L, twitch, color, w) {
+    g.strokeStyle = color; g.lineWidth = w;
+    g.beginPath();
+    for (let side = -1; side <= 1; side += 2) {
+      const tw = Math.sin(twitch + side) * 0.05;
+      g.moveTo(0.29 * L, side * 0.04 * L);
+      g.lineTo(0.4 * L, side * (0.13 + tw) * L);
+      g.lineTo((0.56 + tw) * L, side * (0.1 - tw * 0.5) * L);
+    }
+    g.stroke();
+  }
+
+  // Alle loopstanden één keer vooraf getekend: 16 standen × 3 bruintinten + 1 rij schaduw.
+  // Per frame is een mier daarna twee plaatjes plakken in plaats van zo'n 30 vormen tekenen.
+  const STEPS = 16, TONES = 3, SPR_L = 48, SPR = 68;
+  let atlas = null;
+  function makeAtlas() {
+    atlas = document.createElement('canvas');
+    atlas.width = STEPS * SPR; atlas.height = (TONES + 1) * SPR;
+    const g = atlas.getContext('2d');
+    for (let row = 0; row <= TONES; row++) for (let i = 0; i < STEPS; i++) {
+      g.setTransform(1, 0, 0, 1, (i + 0.5) * SPR, (row + 0.5) * SPR);
+      paintAnt(g, SPR_L, (i + 0.5) / STEPS * Math.PI * 2, row === TONES ? '#000' : antColor((row + 0.5) / TONES), SPR_L * 0.05, row < TONES);
+    }
+  }
+
+  function drawAnt(a) {
+    if (a.x < -30 || a.x > W + 30 || a.y < -30 || a.y > H + 30) return;
+    const cs = Math.cos(a.angle) * dpr, sn = Math.sin(a.angle) * dpr, size = SPR * a.L / SPR_L;
+    const turns = a.gait / (Math.PI * 2), col = ((turns - Math.floor(turns)) * STEPS) | 0, row = Math.min(TONES - 1, (a.tone * TONES) | 0);
+    ctx.setTransform(cs, sn, -sn, cs, (a.x + 1) * dpr, (a.y + 1.4) * dpr);
+    ctx.globalAlpha = 0.35;
+    ctx.drawImage(atlas, col * SPR, TONES * SPR, SPR, SPR, -size / 2, -size / 2, size, size);
+    ctx.globalAlpha = 1;
+    ctx.setTransform(cs, sn, -sn, cs, a.x * dpr, a.y * dpr);
+    ctx.drawImage(atlas, col * SPR, row * SPR, SPR, SPR, -size / 2, -size / 2, size, size);
+    paintAntennae(ctx, a.L, a.twitch, antColor(a.tone), 0.8);
+  }
+
+  // De grote mier met fotohoofd is te groot voor de plaatjes en wordt wel met paden getekend
+  // robs-hoofd.webp is 975×1300 met veel transparante rand; het gezicht zit in dit kader:
+  const FACE = { x: 215, y: 60, w: 595, h: 860 };
+  function drawGuest(a) {
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowOffsetX = 1.5; ctx.shadowOffsetY = 2;
+    ctx.translate(a.x, a.y); ctx.rotate(a.angle);
+    paintAntennae(ctx, a.L, a.twitch, antColor(a.tone), a.L * 0.03);
+    paintAnt(ctx, a.L, a.gait, antColor(a.tone), a.L * 0.045, true);
+    ctx.rotate(-a.angle);
+    if (guestHead && guestHead.naturalWidth) {
+      // precies over de kop van de mier, rechtop zodat het gezicht leesbaar blijft
+      const hx = Math.cos(a.angle) * a.L * 0.22, hy = Math.sin(a.angle) * a.L * 0.22;
+      const sx = guestHead.naturalWidth / 975, sy = guestHead.naturalHeight / 1300;
+      const hh = a.L * 0.47, hw = hh * (FACE.w / FACE.h), bob = Math.sin(a.gait * 2) * a.L * 0.01;
+      ctx.drawImage(guestHead, FACE.x * sx, FACE.y * sy, FACE.w * sx, FACE.h * sy, hx - hw / 2, hy - hh / 2 + bob, hw, hh);
+    }
     ctx.restore();
   }
 
-  let last = performance.now();
-  function frame(now) {
-    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  function frame(dt) {
+    if (!atlas) makeAtlas();
 
     if (active) {
       spawnClock -= dt;
@@ -1769,24 +1849,11 @@ addEventListener('DOMContentLoaded', () => {
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    // zachte schaduw onder de mieren, voor wat diepte op de foto's
-    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 1.5; ctx.shadowOffsetY = 2;
-    for (const a of ants) drawAnt(a);
-    for (const a of ants) {
-      if (!a.isGuest || !guestHead || !guestHead.naturalWidth) continue;
-      // precies over de kop van de mier (kop zit op 0,21 L voor het midden), rechtop zodat het gezicht leesbaar blijft
-      const hx = a.x + Math.cos(a.angle) * a.L * 0.22, hy = a.y + Math.sin(a.angle) * a.L * 0.22;
-      // robs-hoofd.webp is 975×1300 met veel transparante rand; het gezicht zit in dit kader:
-      const FACE = { x: 215, y: 60, w: 595, h: 860 };
-      const sx = guestHead.naturalWidth / 975, sy = guestHead.naturalHeight / 1300;
-      const hh = a.L * 0.47, hw = hh * (FACE.w / FACE.h), bob = Math.sin(a.gait * 2) * a.L * 0.01;
-      ctx.drawImage(guestHead, FACE.x * sx, FACE.y * sy, FACE.w * sx, FACE.h * sy, hx - hw / 2, hy - hh / 2 + bob, hw, hh);
-    }
-    ctx.shadowColor = 'transparent';
+    for (const a of ants) a.isGuest ? drawGuest(a) : drawAnt(a);
 
-    requestAnimationFrame(frame);
+    // Niemand meer in beeld en terug op de landing: helemaal stoppen tot je weer naar beneden scrolt
+    if (!active && !ants.length) { loop.stop(); canvas.style.display = 'none'; }
   }
-  requestAnimationFrame(frame);
 })();
 </script>
 </body>
