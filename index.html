@@ -516,6 +516,14 @@
     opacity: 1; animation: none; --r: 2deg;
   }
   .gb-form button:hover { background: var(--pink); }
+  .gb-form button:disabled { opacity: .6; cursor: wait; }
+  .gb-hp { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }   /* lokveld voor spambots */
+  .gb-status { margin: 1rem 1.4rem 0 .4rem; padding: .5rem .7rem; background: var(--ink); color: var(--cream); font-size: .95rem; line-height: 1.4; }
+  .gb-status:empty { display: none; }
+  /* beheermodus (open de site met ?beheer achter het adres) */
+  .gb-beheer { margin: 1rem 1.4rem 0 .4rem; padding: .6rem .7rem; background: var(--ink); color: var(--cream); display: grid; gap: .3rem; font-size: .85rem; }
+  .gb-beheer input { font: inherit; font-size: 1rem; padding: .35rem .5rem; border: 0; }
+  .postit__weg { position: absolute; z-index: 1; top: -.4rem; right: -.4rem; width: 2.4rem; height: 2.4rem; border: 0; background: var(--pink); color: var(--cream); font-size: 1.2rem; line-height: 1; cursor: pointer; box-shadow: .15rem .2rem 0 rgba(20,5,8,.55); }
 
   /* Briefjes van roze Frans wc-papier: gescheurde boven- en onderrand, reliëfpatroon */
   .postit {
@@ -794,9 +802,11 @@
           <span class="perf" style="top: 19rem"></span>
           <label>Je naam <input name="name" maxlength="40" required autocomplete="name"></label>
           <label>Je bericht <textarea name="msg" maxlength="240" rows="3" required></textarea></label>
+          <input class="gb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="tag green" type="submit">Plak</button>
         </form>
       </div>
+      <p class="gb-status" role="status"></p>
     </div>
     <!-- post-its worden hier door het script geplaatst -->
   </div>
@@ -1207,30 +1217,24 @@ function makeLoop(draw, fps = 60) {
 })();
 
 // ---------- Gastenboek ----------
-// Opslag zit achter GuestbookAPI: nu een demo met voorbeeldberichten + localStorage,
-// later te vervangen door echte API-calls (list/add met dezelfde vorm).
+// De berichten staan in Netlify Blobs, achter de functie netlify/functions/gastenboek.mjs.
+// Open je index.html als los bestand, dan is er geen server en worden briefjes niet bewaard.
 const GuestbookAPI = (() => {
-  const KEY = 'ants-gastenboek-demo';
-  const SAMPLE = [
-    { name: 'Sanne & Joost', msg: 'Wij zijn erbij! De dansschoenen staan al klaar 💃🕺' },
-    { name: 'Ruben', msg: 'Ik neem mijn tent én mijn gitaar mee. Iemand zin in een kampvuur?' },
-    { name: 'Lotte', msg: 'Gefeliciteerd alle drie! Kan niet wachten op de Franse lentezon ☀️' },
-    { name: 'Femke', msg: 'Mag ik een workshop zuurdesem bakken geven? 🍞' },
-    { name: 'Daan', msg: 'Ants in my pants: check. Zin: enorm.' },
-    { name: 'Familie de Vries', msg: 'Wij komen met z’n vieren, de kinderen dansen het hardst!' },
-    { name: 'Pieter', msg: 'D66-tarief, uiteraard. 😉' },
-    { name: 'Noor', msg: 'Wie neemt de discobal mee? Ik zorg voor de glitters ✨' },
-    { name: 'Mila', msg: 'Tot op de dansvloer! x' },
-    { name: 'Bram', msg: 'Ik kan helaas maar één dag, maar dan dans ik dubbel zo hard.' },
-  ];
-  const own = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+  const URL_API = '/api/gastenboek';
+  const online = /^https?:$/.test(location.protocol);
+  async function vraag(url, opties) {
+    let antwoord, data;
+    try {
+      antwoord = await fetch(url, { signal: AbortSignal.timeout?.(15000), ...opties });
+      data = await antwoord.json();
+    } catch { throw new Error(antwoord?.status === 429 ? 'Rustig aan! Probeer het over een minuutje weer.' : 'Geen verbinding met het gastenboek. Probeer het zo nog eens.'); }
+    if (!antwoord.ok) throw new Error(data.fout || 'Er ging iets mis.');
+    return data;
+  }
   return {
-    async list() { return [...SAMPLE, ...own()]; },
-    async add(entry) {
-      const all = own(); all.push(entry);
-      try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {}
-      return entry;
-    },
+    list: async () => (online ? vraag(URL_API) : []),
+    add: async (entry) => (online ? vraag(URL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry) }) : entry),
+    remove: (id, wachtwoord) => vraag(`${URL_API}?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: { 'x-beheer': encodeURIComponent(wachtwoord) } }),
   };
 })();
 
@@ -1239,6 +1243,7 @@ const GuestbookAPI = (() => {
   const panel = document.querySelector('.gb-panel');
   const form = document.querySelector('.gb-form');
   if (!board) return;
+  const BEHEER = new URLSearchParams(location.search).has('beheer');
 
   // pastelkleuren wc-papier
   const COLORS = [
@@ -1284,7 +1289,7 @@ const GuestbookAPI = (() => {
   function findSpot(w, h) {
     const W = board.clientWidth, H = board.clientHeight, pad = 26;
     // titel en formulier blijven vrij (de titel steekt breder uit dan het formulier)
-    const obstacles = [panel, ...panel.children].map((el) => grow(rectOf(el), 14));
+    const obstacles = [panel, ...panel.children].filter((el) => el.offsetWidth).map((el) => grow(rectOf(el), 14));
     const others = notes.map((n) => grow({ x: n.x, y: n.y, w: n.w, h: n.h }, 10));
     let best = null, bestScore = Infinity;
     for (let i = 0; i < 400; i++) {
@@ -1308,7 +1313,41 @@ const GuestbookAPI = (() => {
     const f = document.createElement('figcaption'); f.className = 'from'; f.textContent = `— ${entry.name}`;
     sheet.append(p, f);
     el.append(sheet);
+    if (BEHEER && entry.id) {
+      const weg = document.createElement('button');
+      weg.type = 'button'; weg.className = 'postit__weg'; weg.textContent = '✕';
+      weg.setAttribute('aria-label', `Briefje van ${entry.name} weghalen`);
+      weg.addEventListener('click', () => weghalen(el, entry));
+      el.append(weg);
+    }
     return el;
+  }
+
+  // Melding onder het formulier
+  const status = board.querySelector('.gb-status');
+  const meld = (tekst = '') => { status.textContent = tekst; };
+
+  // ---------- Beheermodus: briefjes weghalen ----------
+  let wachtwoord = null;
+  if (BEHEER) {
+    const vak = document.createElement('label');
+    vak.className = 'gb-beheer';
+    vak.append('Beheerwachtwoord');
+    wachtwoord = document.createElement('input');
+    wachtwoord.type = 'password'; wachtwoord.autocomplete = 'current-password';
+    vak.append(wachtwoord);
+    status.before(vak);
+  }
+  async function weghalen(el, entry) {
+    if (!wachtwoord.value) { meld('Vul eerst het beheerwachtwoord in.'); wachtwoord.focus(); return; }
+    if (!confirm(`Het briefje van ${entry.name} definitief weghalen?`)) return;
+    try {
+      await GuestbookAPI.remove(entry.id, wachtwoord.value);
+      el.remove();
+      const i = notes.findIndex((n) => n.el === el);
+      if (i >= 0) notes.splice(i, 1);
+      meld('Briefje weggehaald.');
+    } catch (e) { meld(e.message); }
   }
 
   // Zet een (bestaand) briefje op een vrije plek en onthoud die
@@ -1368,32 +1407,43 @@ const GuestbookAPI = (() => {
   new IntersectionObserver(([e]) => board.classList.toggle('in-beeld', e.isIntersecting)).observe(board);
 
   // Berichten laden; ze "plakken" pas als je het bord in beeld scrolt
-  GuestbookAPI.list().then((entries) => {
-    ensureHeight(entries.length);
-    entries.forEach((e, i) => place(e, { animate: true, delay: i * 0.09 }));
-    new IntersectionObserver(([e], obs) => {
-      if (e.isIntersecting) {
-        board.classList.add('is-live'); obs.disconnect();
-        board.querySelectorAll('.postit.pending').forEach((el) => { el.classList.remove('pending'); el.classList.add('stick'); });
-      }
-    }, { threshold: 0, rootMargin: '0px 0px -20% 0px' }).observe(board);
-  });
+  new IntersectionObserver(([e], obs) => {
+    if (e.isIntersecting) {
+      board.classList.add('is-live'); obs.disconnect();
+      board.querySelectorAll('.postit.pending').forEach((el) => { el.classList.remove('pending'); el.classList.add('stick'); });
+    }
+  }, { threshold: 0, rootMargin: '0px 0px -20% 0px' }).observe(board);
 
+  GuestbookAPI.list().then((entries) => {
+    ensureHeight(notes.length + entries.length);
+    // met veel berichten plakken ze sneller achter elkaar, zodat je nooit lang hoeft te wachten
+    const tempo = Math.min(0.09, 2 / Math.max(1, entries.length));
+    entries.forEach((e, i) => place(e, { animate: true, delay: i * tempo }));
+    if (!entries.length) meld('Nog geen briefjes. Plak jij de eerste?');
+  }).catch(() => meld('De briefjes konden niet geladen worden. Ververs de pagina om het opnieuw te proberen.'));
+
+  const knop = form.querySelector('button');
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
+    if (knop.disabled) return;
     const data = new FormData(form);
     const entry = {
       name: String(data.get('name') || '').trim(),
       msg: String(data.get('msg') || '').trim(),
+      website: String(data.get('website') || ''),
       color: COLORS[(Math.random() * COLORS.length) | 0][1],   // willekeurige kleur
-      ts: Date.now(),
     };
     if (!entry.name || !entry.msg) return;
-    await GuestbookAPI.add(entry);
-    board.classList.add('is-live');
-    ensureHeight(notes.length + 1);
-    place(entry, { animate: true });
-    form.reset();
+    knop.disabled = true; meld('Even plakken…');
+    try {
+      const bewaard = await GuestbookAPI.add(entry);
+      board.classList.add('is-live');
+      ensureHeight(notes.length + 1);
+      place({ ...entry, ...bewaard }, { animate: true });
+      form.reset(); meld();
+    } catch (e) {
+      meld(e.message);   // de tekst blijft staan, zodat niemand opnieuw hoeft te typen
+    } finally { knop.disabled = false; }
   });
 })();
 
