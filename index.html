@@ -598,7 +598,31 @@
     transition: opacity .25s, translate .25s;
   }
   .music-toast.show { opacity: 1; translate: 0 0; }
-  .music-toast code { color: #ff8fc4; font-size: .85em; }
+  .music-toast.show { pointer-events: auto; }
+  .music-toast a { color: #ff8fc4; }
+
+  /* Klein YouTube-spelertje; versleepbaar aan de roze balk. 200×200 is het minimum dat YouTube toestaat */
+  .yt {
+    position: fixed; z-index: 18; right: .8rem;
+    bottom: calc(clamp(1.3rem, 2.6vw, 2.3rem) + 2.6vw + 4rem);   /* net boven "Lees verder" */
+    width: 200px; background: var(--ink);
+    box-shadow: .25rem .3rem 0 rgba(20,5,8,.55);
+  }
+  .yt[hidden] { display: none; }
+  .yt__bar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 2.2rem; padding-left: .6rem;
+    background: var(--pink); color: var(--cream);
+    font-family: "League Spartan", sans-serif; font-weight: 800; font-size: .95rem;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .yt__bar:active { cursor: grabbing; }
+  .yt__close { width: 2.6rem; height: 100%; border: 0; background: none; color: inherit; font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+  .yt__video { height: 200px; }
+  .yt__video iframe { display: block; width: 100%; height: 100%; border: 0; }
+  @media (min-width: 768px) {
+    .yt { width: 340px; right: 1.5rem; }
+  }
 
   .debug-note {
     position: fixed; right: .6rem; bottom: .6rem; font: 12px/1.3 monospace;
@@ -664,12 +688,15 @@
 
 <div class="checker checker--alt" aria-hidden="true"></div>
 
-<!-- Muziek: zet het bestand in assets/audio/ants-in-my-pants.mp3 -->
+<!-- Muziek: opent een klein YouTube-spelertje -->
 <button class="music-btn" type="button" aria-label="Muziek afspelen" aria-pressed="false">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v11.55A4 4 0 1 0 11 18V8h7V3H9z"/></svg>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
 </button>
-<audio class="music" src="assets/audio/ants-in-my-pants.mp3" preload="none" loop></audio>
+<div class="yt" role="region" aria-label="Muziekspeler" hidden>
+  <div class="yt__bar"><span>♪ James Brown</span><button class="yt__close" type="button" aria-label="Muziekspeler sluiten">✕</button></div>
+  <div class="yt__video"></div>
+</div>
 <div class="music-toast" role="status" aria-live="polite"></div>
 
 <!-- Hamburgermenu -->
@@ -1364,38 +1391,90 @@ const GuestbookAPI = (() => {
   });
 })();
 
-// ---------- Muziekknop ----------
+// ---------- Muziekknop: klein YouTube-spelertje ----------
+// YouTube wordt pas geladen als iemand op de noot tikt. Werkt alleen via http(s), niet als los bestand.
 (() => {
+  const VIDEO = 'w4fIEXkPFs8';   // James Brown – I Got Ants In My Pants (Pt.1), officiële upload
   const btn = document.querySelector('.music-btn');
-  const audio = document.querySelector('audio.music');
   const toast = document.querySelector('.music-toast');
-  if (!btn || !audio) return;
-  audio.volume = 0.8;
-  let toastTimer = 0;
-  const say = (html) => {
-    toast.innerHTML = html; toast.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+  const box = document.querySelector('.yt');
+  const bar = box.querySelector('.yt__bar');
+  const slot = box.querySelector('.yt__video');
+  let player = null, ready = false, playing = false, toastTimer = 0;
+
+  const say = (text) => {
+    toast.innerHTML = `${text} <a href="https://www.youtube.com/watch?v=${VIDEO}" target="_blank" rel="noopener">Luister op YouTube</a>`;
+    toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 6000);
   };
-  const setState = (playing) => {
-    btn.classList.toggle('is-playing', playing);
-    btn.setAttribute('aria-pressed', String(playing));
-    btn.setAttribute('aria-label', playing ? 'Muziek pauzeren' : 'Muziek afspelen');
+  const setPlaying = (on) => {
+    playing = on;
+    btn.classList.toggle('is-playing', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? 'Muziek pauzeren' : 'Muziek afspelen');
   };
-  btn.addEventListener('click', async () => {
-    if (!audio.paused) { audio.pause(); return; }
-    try {
-      await audio.play();
-    } catch (err) {
-      setState(false);
-      say('Nog geen muziek gevonden. Zet het mp3-bestand in <code>assets/audio/ants-in-my-pants.mp3</code>.');
-    }
+
+  // YouTube-script één keer laden
+  let api = null;
+  const loadApi = () => api ||= new Promise((ok, fail) => {
+    window.onYouTubeIframeAPIReady = ok;
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.onerror = () => { api = null; fail(); };
+    document.head.appendChild(tag);
   });
-  audio.addEventListener('play', () => setState(true));
-  audio.addEventListener('pause', () => setState(false));
-  audio.addEventListener('error', () => {
-    setState(false);
-    say('Nog geen muziek gevonden. Zet het mp3-bestand in <code>assets/audio/ants-in-my-pants.mp3</code>.');
+
+  function close() {
+    if (player) player.destroy?.();
+    player = null; ready = false;
+    slot.replaceChildren();
+    box.hidden = true;
+    setPlaying(false);
+  }
+  const broken = (text) => { close(); say(text); };
+
+  async function open() {
+    box.hidden = false;
+    const holder = document.createElement('div');
+    slot.replaceChildren(holder);
+    try { await loadApi(); } catch { return broken('YouTube kon niet geladen worden.'); }
+    if (!holder.isConnected) return;   // ondertussen alweer gesloten
+    player = new YT.Player(holder, {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: VIDEO, width: '100%', height: '100%',
+      playerVars: { autoplay: 1, playsinline: 1, loop: 1, playlist: VIDEO, rel: 0, origin: location.origin },
+      events: {
+        onReady: (e) => { ready = true; e.target.playVideo(); },
+        onStateChange: (e) => setPlaying(e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING),
+        onError: () => broken('Het nummer kan hier niet afgespeeld worden.'),
+      },
+    });
+  }
+
+  btn.addEventListener('click', () => {
+    if (!/^https?:$/.test(location.protocol)) return say('De muziekspeler werkt alleen als de site online staat.');
+    if (box.hidden) return open();
+    if (ready) playing ? player.pauseVideo() : player.playVideo();
   });
+  box.querySelector('.yt__close').addEventListener('click', close);
+
+  // Verslepen aan de roze balk
+  const moveTo = (x, y) => {
+    box.style.left = Math.max(0, Math.min(innerWidth - box.offsetWidth, x)) + 'px';
+    box.style.top = Math.max(0, Math.min(innerHeight - box.offsetHeight, y)) + 'px';
+    box.style.right = box.style.bottom = 'auto';
+  };
+  let grab = null;
+  bar.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    const r = box.getBoundingClientRect();
+    grab = { x: e.clientX - r.left, y: e.clientY - r.top };
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener('pointermove', (e) => { if (grab) moveTo(e.clientX - grab.x, e.clientY - grab.y); });
+  for (const ev of ['pointerup', 'pointercancel']) bar.addEventListener(ev, () => { grab = null; });
+  // na draaien van het scherm niet buiten beeld raken
+  addEventListener('resize', () => { if (!box.hidden && box.style.left) moveTo(box.offsetLeft, box.offsetTop); });
 })();
 
 // ---------- Hamburgermenu ----------
