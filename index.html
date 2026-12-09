@@ -1398,7 +1398,7 @@ const GuestbookAPI = (() => {
 })();
 
 // ---------- Muziekknop: klein YouTube-spelertje ----------
-// YouTube wordt pas geladen als iemand op de noot tikt. Werkt alleen via http(s), niet als los bestand.
+// De video wordt pas geladen als iemand op de noot tikt. Werkt alleen via http(s), niet als los bestand.
 (() => {
   const VIDEO = 'w4fIEXkPFs8';   // James Brown – I Got Ants In My Pants (Pt.1), officiële upload
   const btn = document.querySelector('.music-btn');
@@ -1406,10 +1406,10 @@ const GuestbookAPI = (() => {
   const box = document.querySelector('.yt');
   const bar = box.querySelector('.yt__bar');
   const slot = box.querySelector('.yt__video');
-  let player = null, ready = false, playing = false, toastTimer = 0;
+  let player = null, ready = false, playing = false, started = false, toastTimer = 0;
 
-  const say = (text) => {
-    toast.innerHTML = `${text} <a href="https://www.youtube.com/watch?v=${VIDEO}" target="_blank" rel="noopener">Luister op YouTube</a>`;
+  const say = (text, link = true) => {
+    toast.innerHTML = !link ? text : `${text} <a href="https://www.youtube.com/watch?v=${VIDEO}" target="_blank" rel="noopener">Luister op YouTube</a>`;
     toast.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 6000);
   };
@@ -1429,6 +1429,11 @@ const GuestbookAPI = (() => {
     tag.onerror = () => { api = null; fail(); };
     document.head.appendChild(tag);
   });
+  const online = /^https?:$/.test(location.protocol);
+
+  // Telefoons laten geluid alleen toe vlak na een tik. Daarom staat het (kleine) YouTube-script daar
+  // alvast klaar: dan zit er zo min mogelijk tijd tussen de tik op de noot en het afspelen.
+  if (online && LITE) addEventListener('load', () => setTimeout(() => loadApi().catch(() => {}), 1500));
 
   // In- en uitklappen: ingeklapt blijft alleen de roze balk over en speelt de muziek door
   const foldBtn = box.querySelector('.yt__fold');
@@ -1446,7 +1451,7 @@ const GuestbookAPI = (() => {
   function close() {
     fold(false);
     if (player) player.destroy?.();
-    player = null; ready = false;
+    player = null; ready = started = false;
     slot.replaceChildren();
     box.hidden = true;
     setPlaying(false);
@@ -1464,15 +1469,26 @@ const GuestbookAPI = (() => {
       videoId: VIDEO, width: '100%', height: '100%',
       playerVars: { autoplay: 1, playsinline: 1, loop: 1, playlist: VIDEO, rel: 0, origin: location.origin },
       events: {
-        onReady: (e) => { ready = true; e.target.playVideo(); },
-        onStateChange: (e) => setPlaying(e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING),
+        onReady: (e) => {
+          ready = true; e.target.playVideo();
+          // houdt de telefoon het toch tegen, dan even uitleggen wat je moet doen
+          setTimeout(() => {
+            if (player === e.target && e.target.getPlayerState() !== YT.PlayerState.PLAYING && !started) {
+              fold(false); say('Tik nog één keer op ▶ in de speler.', false);
+            }
+          }, 3500);
+        },
+        onStateChange: (e) => {
+          if (e.data === YT.PlayerState.PLAYING) started = true;
+          setPlaying(e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING);
+        },
         onError: () => broken('Het nummer kan hier niet afgespeeld worden.'),
       },
     });
   }
 
   btn.addEventListener('click', () => {
-    if (!/^https?:$/.test(location.protocol)) return say('De muziekspeler werkt alleen als de site online staat.');
+    if (!online) return say('De muziekspeler werkt alleen als de site online staat.');
     if (box.hidden) return open();
     if (ready) playing ? player.pauseVideo() : player.playVideo();
   });
