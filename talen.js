@@ -79,8 +79,8 @@ window.TALEN = {
       '<strong>By car:</strong> A20, exit 24 (Bessines-sur-Gartempe). From there, head for Roussac / Grimaudy (87140).',
       '<strong>En voiture&nbsp;:</strong> A20, sortie 24 (Bessines-sur-Gartempe), puis direction Roussac / Grimaudy (87140).'],
     'reis.carpool': [
-      '<strong>Carpooling:</strong> do you have a spare seat coming from the Netherlands, or are you looking for one? Let us know.',
-      '<strong>Covoiturage&nbsp;:</strong> vous avez une place libre depuis les Pays-Bas, ou vous en cherchez une&nbsp;? Dites-le-nous.'],
+      '<strong>Carpooling:</strong> do you have a spare seat coming from the Netherlands, or are you looking for one? Arrange it together in the <a href="#gastenboek">guestbook</a>.',
+      '<strong>Covoiturage&nbsp;:</strong> vous avez une place libre depuis les Pays-Bas, ou vous en cherchez une&nbsp;? Organisez-vous dans le <a href="#gastenboek">livre d’or</a>.'],
     'reis.trein': [
       '<strong>By train:</strong> La Souterraine station (30 min drive from Grimaudy), Limoges (30 min) or Bellac (15 min).',
       '<strong>En train&nbsp;:</strong> gare de La Souterraine (à 30 min en voiture de Grimaudy), Limoges (30 min) ou Bellac (15 min).'],

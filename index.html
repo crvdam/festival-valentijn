@@ -336,17 +336,20 @@
   }
 
   /* ---------- Uitnodiging ---------- */
+  /* jaren 90-zuurstokverloop voor de uitnodiging en de line-up; .invite__verloop laat het langzaam verkleuren */
+  :root {
+    --zuurstok:
+      radial-gradient(circle at 12% 88%, #7b2cff 0%, rgba(123,44,255,0) 42%),
+      radial-gradient(circle at 88% 10%, #7b2cff 0%, rgba(123,44,255,0) 34%),
+      linear-gradient(135deg, #ff2e93 0%, #ff7a1a 30%, #ffd21f 48%, #1fd6c1 72%, #2a8cff 100%);
+  }
   .invite {
     --sq: clamp(1rem, 2vw, 1.8rem);
     position: relative;
     min-height: 100vh; min-height: 100svh;
     display: grid; align-items: center;
     padding: clamp(5rem, 9vh, 7rem) calc(var(--sq) * 2 + clamp(1rem, 3vw, 3rem)) clamp(6rem, 12vh, 9rem);
-    /* jaren 90-zuurstokverloop; .invite__verloop laat het langzaam verkleuren */
-    background:
-      radial-gradient(circle at 12% 88%, #7b2cff 0%, rgba(123,44,255,0) 42%),
-      radial-gradient(circle at 88% 10%, #7b2cff 0%, rgba(123,44,255,0) 34%),
-      linear-gradient(135deg, #ff2e93 0%, #ff7a1a 30%, #ffd21f 48%, #1fd6c1 72%, #2a8cff 100%);
+    background: var(--zuurstok);
     color: var(--ink);
     overflow: hidden;
     isolation: isolate;
@@ -372,7 +375,7 @@
       linear-gradient(135deg, #ff7a1a 0%, #ffd21f 26%, #3fe0a0 48%, #2a8cff 72%, #8a2cff 100%);
     animation-delay: -16s;
   }
-  .invite.in-beeld .invite__verloop::before, .invite.in-beeld .invite__verloop::after { animation-play-state: running; }
+  .in-beeld > .invite__verloop::before, .in-beeld > .invite__verloop::after { animation-play-state: running; }
   @keyframes verkleur { 0%, 50%, 100% { opacity: 0; } 25% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .invite__verloop::before, .invite__verloop::after { animation: none; } }
   /* Postermieren: kruipen achter de brief en de foto's vandaan. --x/--y = midden, --r = kijkrichting (0 = omhoog) */
@@ -494,25 +497,22 @@
     pointer-events: none;
   }
 
-  /* ---------- Line-up: theaterbord met lampjes voor een circuszon ---------- */
+  /* ---------- Line-up: theaterbord met lampjes ---------- */
   .lineup {
     position: relative; isolation: isolate; overflow: hidden;
     padding: clamp(5.5rem, 8vw, 8rem) clamp(1rem, 4vw, 3.5rem) clamp(5.5rem, 8vw, 9rem);
-    background: repeating-conic-gradient(from 4deg at 50% 62%, #ffc833 0 9deg, #f58a2c 0 18deg);
   }
+  .lineup .invite__verloop { background: var(--zuurstok); rotate: 180deg; }   /* omgekeerd: blauw achter de roze kop, zodat die goed leesbaar is */
   .lineup h2 { font-size: clamp(2rem, 4.5vw, 6rem); --r: -1.5deg; }
   .lampen {
     position: relative; width: fit-content; max-width: 100%; margin: clamp(2rem, 4vw, 3.5rem) auto 0; rotate: 1.2deg;
     padding: clamp(2.4rem, 4.5vw, 5rem) clamp(1.6rem, 6vw, 7rem); background: var(--ink); border: clamp(.5rem, .7vw, .8rem) solid var(--pink);
-    box-shadow: .5rem .6rem 0 rgba(60,20,0,.5);
+    box-shadow: .5rem .6rem 0 rgba(28,6,30,.5);
   }
-  .lampen::before, .lampen::after {                /* een stippelrand wordt vanzelf een rij ronde lampjes */
-    content: ""; position: absolute; inset: clamp(.45rem, .6vw, .7rem); border: clamp(.5rem, .7vw, .8rem) dotted #fff0b0; pointer-events: none;
+  .lampen::before {                               /* een stippelrand wordt vanzelf een rij ronde lampjes */
+    content: ""; position: absolute; inset: clamp(.45rem, .6vw, .7rem); border: clamp(.5rem, .7vw, .8rem) dotted #ffe98a; pointer-events: none;
+    filter: drop-shadow(0 0 .3rem rgba(255,190,40,.8));
   }
-  .lampen::after { border-color: #ffd21f; filter: drop-shadow(0 0 .35rem #ffb300); animation: lampen 1.6s steps(1) infinite paused; }
-  .lineup.in-beeld .lampen::after { animation-play-state: running; }
-  @keyframes lampen { 50% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .lampen::after { animation: none; } }
   .lampen p {
     margin: 0; text-align: center; text-transform: uppercase; text-wrap: balance; color: var(--cream);
     font-family: "Archivo Black", "Arial Black", sans-serif; font-size: clamp(1.5rem, 4vw, 5rem); line-height: 1.1;
@@ -1058,6 +1058,7 @@
 </nav>
 
 <section class="lineup" id="line-up">
+  <div class="invite__verloop" aria-hidden="true"></div>
   <div class="info__inner">
     <h2 class="tag pink title" data-t="lineup.kop">Line-up</h2>
     <div class="lampen"><p data-t="lineup.1">To be announced</p></div>
@@ -1134,7 +1135,7 @@
       <article class="card card--wide c-teal">
         <h3 class="tag pink label" data-t="reis.kop">Reis &amp; carpoolen</h3>
         <p data-t="reis.auto"><strong>Auto:</strong> A20, afslag 24 (Bessines-sur-Gartempe). Vanaf daar rijd je richting Roussac / Grimaudy (87140).</p>
-        <p data-t="reis.carpool"><strong>Carpoolen:</strong> heb je plek over in de auto vanuit Nederland, of zoek je juist een plekje? Laat het ons weten.</p>
+        <p data-t="reis.carpool"><strong>Carpoolen:</strong> heb je plek over in de auto vanuit Nederland, of zoek je juist een plekje? Regel het samen via het <a href="#gastenboek">gastenboek</a>.</p>
         <p data-t="reis.trein"><strong>Trein:</strong> station La Souterraine (30 min rijden vanaf Grimaudy), Limoges (30 min) of Bellac (15 min).</p>
       </article>
     </div>
