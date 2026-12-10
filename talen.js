@@ -25,9 +25,12 @@ window.TALEN = {
       'You are invited to the two-day mini festival <span class="festival">I Got Ants In My Pants And I Need To Dance</span>, in honour of our birthdays.',
       'Nous avons la joie de vous inviter au mini-festival de deux jours <span class="festival">I Got Ants In My Pants And I Need To Dance</span>, à l’occasion de nos anniversaires.'],
     'brief.2': [
-      'We can’t wait to hug you in the French spring sunshine and to celebrate our bond with music, workshops and dancing in a very special place. The line-up is taking shape, with (acoustic) bands and DJs (various genres), as well as activities for the children. But there is still room in the programme. Would you like to contribute something, or do you know someone who would?',
-      'Nous avons hâte de vous serrer dans nos bras sous le soleil du printemps français et de célébrer les liens qui nous unissent, avec de la musique, des ateliers et de la danse, dans un lieu très particulier. Le programme prend forme, avec des groupes (acoustiques) et des DJ (de styles variés), ainsi que des activités pour les enfants. Mais il reste encore de la place. Vous aimeriez proposer quelque chose, ou vous connaissez quelqu’un&nbsp;?'],
+      'We can’t wait to hug you in the French spring sunshine and to celebrate our bond with music, workshops and dancing in a very special place.',
+      'Nous avons hâte de vous serrer dans nos bras sous le soleil du printemps français et de célébrer les liens qui nous unissent, avec de la musique, des ateliers et de la danse, dans un lieu très particulier.'],
     'brief.3': [
+      'The line-up is taking shape, with (acoustic) bands and DJs (various genres), as well as activities for the children. But there is still room in the programme. Would you like to contribute something, or do you know someone who would?',
+      'Le programme prend forme, avec des groupes (acoustiques) et des DJ (de styles variés), ainsi que des activités pour les enfants. Mais il reste encore de la place. Vous aimeriez proposer quelque chose, ou vous connaissez quelqu’un&nbsp;?'],
+    'brief.4': [
       'Let us know and <span class="roep">sign up!</span> Preferably before 1 February 2027.',
       'Dites-le-nous et <span class="roep">inscrivez-vous&nbsp;!</span> De préférence avant le 1er février 2027.'],
     'brief.groet': ['Love, <span class="names">Ine, Arthur and Valentijn</span>', 'Bises, <span class="names">Ine, Arthur et Valentijn</span>'],

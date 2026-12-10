@@ -6,7 +6,7 @@
 <title>I Got Ants In My Pants And I Need To Dance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Archivo:wght@500;700&family=Archivo+Black&family=Playwrite+FR+Moderne:wght@400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Archivo:wght@500;700&family=Archivo+Black&family=Unbounded:wght@400;800&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --cream: #f4efb6;
@@ -180,7 +180,9 @@
   .menu li:nth-child(2) a { --r: 1.2deg; }
   .menu li:nth-child(3) a { --r: -.8deg; }
   .menu a.tag { animation: none; }
+  .menu a.pink { background: var(--cream); color: var(--pink); text-shadow: none; }   /* omgekeerd t.o.v. de titel, zodat ze daar op mobiel van te onderscheiden zijn */
   .menu a:hover, .menu a:focus-visible { background: var(--green); outline: none; }
+  .menu a.pink:hover, .menu a.pink:focus-visible { background: var(--pink); color: var(--cream); }
   .menu-open .menu { pointer-events: auto; }
   .menu-open .menu a { opacity: 1; transform: none; }
   .menu-open .menu li:nth-child(2) a { transition-delay: .05s; }
@@ -398,12 +400,12 @@
     padding: clamp(2.4rem, 3.4vw, 4.2rem) clamp(1.8rem, 3.2vw, 4rem) clamp(2.2rem, 3vw, 3.6rem);
     rotate: -1.2deg;
     box-shadow: .3rem .5rem .9rem rgba(28,6,30,.45), 1rem 1.8rem 3.5rem rgba(28,6,30,.45);
-    font-family: "Playwrite FR Moderne", "Segoe Script", "Bradley Hand", cursive;
-    font-weight: 400;
-    font-size: clamp(.95rem, 1.12vw, 1.5rem);
-    line-height: 1.95;
-    color: #232a5e;   /* vulpeninkt */
-    text-shadow: 0 1px 0 rgba(255,255,255,.75);   /* de pen drukt iets in het papier */
+    font-family: "Unbounded", "Archivo", "Arial", sans-serif;
+    font-weight: 400; letter-spacing: -.02em;
+    font-size: clamp(.95rem, 1.22vw, 1.6rem);
+    line-height: 1.6;
+    color: #232a5e;   /* inkt */
+    text-shadow: 0 1px 0 rgba(255,255,255,.75);   /* de letters zijn iets in het papier gedrukt */
   }
   /* dikte van het papier: een donkerder vel dat rechts en onder net uitsteekt */
   .letter::before, .letter::after { content: ""; position: absolute; clip-path: polygon(0.0% 0.0px,4.2% 3.3px,8.3% 1.0px,12.5% 0.8px,16.7% 2.6px,20.8% 1.9px,25.0% 1.2px,29.2% 2.7px,33.3% 2.7px,37.5% 2.0px,41.7% 2.5px,45.8% 2.3px,50.0% 2.9px,54.2% 0.9px,58.3% 1.3px,62.5% 2.5px,66.7% 2.5px,70.8% 0.2px,75.0% 2.5px,79.2% 1.7px,83.3% 3.3px,87.5% 2.9px,91.7% 0.4px,95.8% 1.8px,calc(100% - 3.3px) 0.0%,calc(100% - 2.5px) 4.2%,calc(100% - 2.3px) 8.3%,calc(100% - 2.1px) 12.5%,calc(100% - 3.3px) 16.7%,calc(100% - 3.3px) 20.8%,calc(100% - 1.3px) 25.0%,calc(100% - 1.2px) 29.2%,calc(100% - 3.0px) 33.3%,calc(100% - 1.2px) 37.5%,calc(100% - 0.5px) 41.7%,calc(100% - 1.1px) 45.8%,calc(100% - 1.5px) 50.0%,calc(100% - 1.1px) 54.2%,calc(100% - 3.4px) 58.3%,calc(100% - 2.0px) 62.5%,calc(100% - 2.6px) 66.7%,calc(100% - 3.2px) 70.8%,calc(100% - 0.2px) 75.0%,calc(100% - 1.0px) 79.2%,calc(100% - 2.0px) 83.3%,calc(100% - 1.8px) 87.5%,calc(100% - 1.5px) 91.7%,calc(100% - 0.7px) 95.8%,100.0% calc(100% - 3.3px),95.8% calc(100% - 0.2px),91.7% calc(100% - 1.3px),87.5% calc(100% - 1.2px),83.3% calc(100% - 2.4px),79.2% calc(100% - 3.3px),75.0% calc(100% - 1.9px),70.8% calc(100% - 0.6px),66.7% calc(100% - 1.5px),62.5% calc(100% - 1.0px),58.3% calc(100% - 1.3px),54.2% calc(100% - 1.5px),50.0% calc(100% - 1.2px),45.8% calc(100% - 1.9px),41.7% calc(100% - 2.2px),37.5% calc(100% - 0.8px),33.3% calc(100% - 3.3px),29.2% calc(100% - 1.6px),25.0% calc(100% - 3.1px),20.8% calc(100% - 2.3px),16.7% calc(100% - 2.3px),12.5% calc(100% - 1.9px),8.3% calc(100% - 1.8px),4.2% calc(100% - 2.5px),3.4px 100.0%,1.4px 95.8%,2.5px 91.7%,0.9px 87.5%,2.1px 83.3%,1.3px 79.2%,1.2px 75.0%,1.4px 70.8%,2.9px 66.7%,3.2px 62.5%,0.4px 58.3%,2.9px 54.2%,0.3px 50.0%,1.5px 45.8%,0.6px 41.7%,0.3px 37.5%,3.6px 33.3%,0.8px 29.2%,2.3px 25.0%,0.5px 20.8%,1.6px 16.7%,2.1px 12.5%,0.5px 8.3%,3.3px 4.2%); }
@@ -418,14 +420,14 @@
     position: absolute; inset: clamp(.8rem, 1.3vw, 1.5rem); z-index: -1; border-radius: 3px; pointer-events: none;
     box-shadow: inset 1px 1px 2px rgba(90,80,65,.3), inset -1px -1px 1px #fff, 1px 1px 1px #fff;
   }
-  .letter p + p { margin-top: .55em; }
-  .letter .festival, .letter .roep { color: #b5124f; }
+  .letter p + p { margin-top: .9em; }
+  .letter .festival, .letter .roep { color: #c4125c; font-weight: 800; }
   .letter .todo { color: #85775f; }
-  .letter .roep { font-size: 1.45em; line-height: 1.4; margin-right: .25em; }
+  .letter .roep { font-size: 1.3em; line-height: 1.4; margin-right: .15em; white-space: nowrap; }
   .letter__slot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1em; }
   .letter__zegel { flex: none; width: clamp(4.6rem, 6.4vw, 8rem); aspect-ratio: 1; background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3e%3cg transform='translate(1.5 1.7)' fill='%236f675a' stroke='%236f675a' opacity='.36'%3e%3ccircle cx='60' cy='60' r='54' fill='none' stroke-width='3'/%3e%3ccircle cx='60' cy='60' r='48' fill='none' stroke-width='1.2'/%3e%3cg fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M56 55L42 46L30 28M56 60L38 60L24 64M56 64L43 76L36 94M64 55L78 46L90 28M64 60L82 60L96 64M64 64L77 76L84 94M56 36L50 26L42 22M64 36L70 26L78 22'/%3e%3c/g%3e%3cg stroke='none'%3e%3cellipse cx='60' cy='84' rx='11' ry='16'/%3e%3cellipse cx='60' cy='60' rx='5.5' ry='10'/%3e%3cellipse cx='60' cy='41' rx='7.5' ry='8'/%3e%3c/g%3e%3c/g%3e%3cg transform='translate(-1.3 -1.4)' fill='%23fff' stroke='%23fff' opacity='0.95'%3e%3ccircle cx='60' cy='60' r='54' fill='none' stroke-width='3'/%3e%3ccircle cx='60' cy='60' r='48' fill='none' stroke-width='1.2'/%3e%3cg fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M56 55L42 46L30 28M56 60L38 60L24 64M56 64L43 76L36 94M64 55L78 46L90 28M64 60L82 60L96 64M64 64L77 76L84 94M56 36L50 26L42 22M64 36L70 26L78 22'/%3e%3c/g%3e%3cg stroke='none'%3e%3cellipse cx='60' cy='84' rx='11' ry='16'/%3e%3cellipse cx='60' cy='60' rx='5.5' ry='10'/%3e%3cellipse cx='60' cy='41' rx='7.5' ry='8'/%3e%3c/g%3e%3c/g%3e%3cg transform='translate(0 0)' fill='%23faf7f0' stroke='%23faf7f0' opacity='1'%3e%3ccircle cx='60' cy='60' r='54' fill='none' stroke-width='3'/%3e%3ccircle cx='60' cy='60' r='48' fill='none' stroke-width='1.2'/%3e%3cg fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M56 55L42 46L30 28M56 60L38 60L24 64M56 64L43 76L36 94M64 55L78 46L90 28M64 60L82 60L96 64M64 64L77 76L84 94M56 36L50 26L42 22M64 36L70 26L78 22'/%3e%3c/g%3e%3cg stroke='none'%3e%3cellipse cx='60' cy='84' rx='11' ry='16'/%3e%3cellipse cx='60' cy='60' rx='5.5' ry='10'/%3e%3cellipse cx='60' cy='41' rx='7.5' ry='8'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e") center / contain no-repeat; rotate: -8deg; }
   .letter .sign { text-align: right; }
-  .letter .sign .names { display: block; font-size: 1.35em; line-height: 1.7; }
+  .letter .sign .names { display: block; font-size: 1.15em; font-weight: 800; line-height: 1.5; }
 
   /* Fête-bord groot, als achtergrondfoto achter/naast de brief; landhuis erop */
   .prints {
@@ -461,7 +463,7 @@
 
   @media (max-width: 900px) {
     .invite__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "letter" "prints" "people"; }
-    .letter { margin: 0 -.4rem; font-size: 1.02rem; }
+    .letter { margin: 0 -.4rem; font-size: .95rem; }
     .prints { margin: -1.2rem -1rem 0; height: clamp(26rem, 125vw, 48rem); }
     .print--house { top: 2.4rem; right: -.6rem; width: 46%; height: 35%; }
     .people { position: relative; left: auto; bottom: auto; justify-self: center; margin: -6.5rem 0 0; }
@@ -928,8 +930,9 @@
     <article class="letter">
       <span class="letter__rand" aria-hidden="true"></span>
       <p data-t="brief.1">Hierbij de uitnodiging voor het tweedaagse mini-festival <span class="festival">I Got Ants In My Pants And I Need To Dance</span>, ter ere van onze verjaardagen.</p>
-      <p data-t="brief.2">We kijken er naar uit om jullie te omhelzen in de Franse lentezon en onze band te vieren met muziek, workshops en dansjes op een hele bijzondere plek. De line-up begint vorm te krijgen met (akoestische) bands en dj’s (verschillende genres) en daarnaast activiteiten voor de kinderen. Maar er is nog ruimte in het programma. Wil jij nog een bijdrage leveren of ken je iemand?</p>
-      <p data-t="brief.3">Laat het ons weten en <span class="roep">meld je aan!</span> Graag vóór 1 februari 2027.</p>
+      <p data-t="brief.2">We kijken er naar uit om jullie te omhelzen in de Franse lentezon en onze band te vieren met muziek, workshops en dansjes op een hele bijzondere plek.</p>
+      <p data-t="brief.3">De line-up begint vorm te krijgen met (akoestische) bands en dj’s (verschillende genres) en daarnaast activiteiten voor de kinderen. Maar er is nog ruimte in het programma. Wil jij nog een bijdrage leveren of ken je iemand?</p>
+      <p data-t="brief.4">Laat het ons weten en <span class="roep">meld je aan!</span> Graag vóór 1 februari 2027.</p>
       <div class="knoppen">
         <a class="knop" href="#aanmelden" data-t="erbij">Ik ben erbij!</a>
         <a class="knop knop--act" href="#act" data-t="act">Act aanmelden</a>
