@@ -56,6 +56,10 @@ window.TALEN = {
       'We’ll provide dinner and drinks on both festival days, plus breakfast for the campers.',
       'Nous offrons le dîner et les boissons les deux jours du festival, ainsi que le petit-déjeuner pour les campeurs.'],
     'eten.2': ['Lunch is not included.', 'Le déjeuner n’est pas prévu.'],
+    'letop.kop': ['Note: shops closed!', 'Magasins fermés&nbsp;!'],
+    'letop.1': [
+      'Saturday 1 May is Labour Day. Shops in France are closed that day, <strong>including supermarkets</strong>.',
+      'Le samedi 1er mai, c’est la Fête du Travail. En France, les magasins sont fermés ce jour-là, <strong>y compris les supermarchés</strong>.'],
     'geld.kop': ['Contribution', 'Participation'],
     'geld.1': [
       'Give us a festival present! Contribute whatever you can spare. Here is a guideline:',

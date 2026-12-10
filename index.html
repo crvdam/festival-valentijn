@@ -304,7 +304,8 @@
   .card li + li { margin-top: .35rem; }
   .card .todo { opacity: .6; font-style: italic; }
   .card--wide { grid-column: span 2; }
-  .card--hoog { grid-row: span 2; }
+  .kolom { grid-column: 3; grid-row: 1 / span 3; display: grid; gap: inherit; }
+  .c-letop  { --fg: #2a1612; --tilt: -1.8deg; background: linear-gradient(120deg, #ffe14d 0%, #ffb340 55%, #ff85a8 100%); }
   .c-teal   { --bg: #0d7268; --fg: var(--cream); --tilt: -.6deg;
               background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.06) 0 9px, transparent 9px 18px); }
 
@@ -323,11 +324,12 @@
 
   @media (max-width: 1100px) {
     .cards { grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; }
-    .card--hoog { grid-row: auto; }
+    .kolom { display: contents; }
+    .c-salmon { grid-column: span 2; order: 1; } .c-teal { order: 2; }   /* bijdrage, dan logeren, dan reis */
   }
   @media (max-width: 640px) {
     .cards { grid-template-columns: 1fr; }
-    .card--wide { grid-column: auto; }
+    .card--wide, .c-salmon { grid-column: auto; }
     .mosaic {
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(4, 1fr);
@@ -1101,11 +1103,28 @@
         <p data-t="adres.1"><strong>6 Grimaudy</strong><br>87140 Roussac<br>Saint-Pardoux-le-Lac<br>Frankrijk</p>
       </article>
 
+      <div class="kolom">   <!-- op breed scherm de rechterkolom, op smal scherm doen de vakjes gewoon mee in de rij -->
       <article class="card c-paper">
         <h3 class="tag green label" data-t="eten.kop">Eten &amp; drinken</h3>
         <p data-t="eten.1">Wij verzorgen diner en drankjes op de twee festivaldagen, en daarnaast ontbijt voor de kampeerders.</p>
         <p data-t="eten.2">Lunch is niet verzorgd.</p>
       </article>
+
+      <article class="card c-letop">
+        <h3 class="tag pink label" data-t="letop.kop">Let op: winkels dicht!</h3>
+        <p data-t="letop.1">Zaterdag 1 mei is het Dag van de Arbeid. In Frankrijk zijn dan de winkels dicht, dus <strong>ook de supermarkten</strong>.</p>
+      </article>
+
+      <article class="card c-salmon">
+        <h3 class="tag green label" data-t="slaap.kop">Logeren</h3>
+        <p data-t="slaap.1">Je bent welkom om op het terrein te kamperen tot en met zondag. Je kunt vanaf vrijdagochtend 30 april je kampement opzetten. We zorgen voor simpele faciliteiten.</p>
+        <p data-t="slaap.2">Je kunt ook in de buurt logement zoeken, bijvoorbeeld:</p>
+        <ul>
+          <li><a href="https://www.camping-lac-saint-pardoux.fr/#hebergements" target="_blank" rel="noopener">Camping du Lac de Saint-Pardoux</a></li>
+          <li data-t="slaap.3">een woning via platforms zoals Airbnb of Gîtes de France, bijvoorbeeld in de nabijgelegen dorpen Rancon of Châteauponsac</li>
+        </ul>
+      </article>
+      </div>
 
       <article class="card card--wide c-ink">
         <h3 class="tag pink label" data-t="geld.kop">Bijdrage</h3>
@@ -1118,16 +1137,6 @@
             <tr class="d66"><td data-t="geld.d66">D66-tarief</td><td>€ 80</td><td>€ 160</td><td>€ 200</td></tr>
           </tbody>
         </table>
-      </article>
-
-      <article class="card card--hoog c-salmon">
-        <h3 class="tag green label" data-t="slaap.kop">Logeren</h3>
-        <p data-t="slaap.1">Je bent welkom om op het terrein te kamperen tot en met zondag. Je kunt vanaf vrijdagochtend 30 april je kampement opzetten. We zorgen voor simpele faciliteiten.</p>
-        <p data-t="slaap.2">Je kunt ook in de buurt logement zoeken, bijvoorbeeld:</p>
-        <ul>
-          <li><a href="https://www.camping-lac-saint-pardoux.fr/#hebergements" target="_blank" rel="noopener">Camping du Lac de Saint-Pardoux</a></li>
-          <li data-t="slaap.3">een woning via platforms zoals Airbnb of Gîtes de France, bijvoorbeeld in de nabijgelegen dorpen Rancon of Châteauponsac</li>
-        </ul>
       </article>
 
       <article class="card card--wide c-teal">
