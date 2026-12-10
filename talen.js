@@ -107,6 +107,7 @@ window.TALEN = {
     // ---------- Gastenboek ----------
     'gast.naam': ['Your name', 'Votre nom'],
     'gast.bericht': ['Your message', 'Votre message'],
+    'maker': ['by', 'par'],
     'gast.knop': ['Tear', 'Déchirer'],
 
     // ---------- Formulier: aanmelden ----------

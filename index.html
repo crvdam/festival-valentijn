@@ -557,6 +557,9 @@
     content: ''; position: absolute; inset: 0;
     background: radial-gradient(ellipse at 50% 35%, transparent 40%, rgba(5,3,10,.55) 100%);
   }
+  .maker { position: absolute; z-index: 1001; right: 0; bottom: 0; font-size: .68rem; line-height: 1; color: rgba(253,246,223,.75); text-shadow: 0 1px 2px #000; pointer-events: none; padding: .35rem .6rem; }
+  .maker a { display: inline-block; margin: -.5rem; padding: .5rem; color: inherit; pointer-events: auto; text-underline-offset: .2em; }
+  .maker a:hover { color: #fff; }
   .gb-board { position: relative; min-height: 100vh; min-height: 100svh; }
   .gb-panel {
     position: absolute; z-index: 1000;
@@ -1153,6 +1156,7 @@
     </div>
     <!-- post-its worden hier door het script geplaatst -->
   </div>
+  <p class="maker"><span data-t="maker">door</span> <a href="https://studiofritsi.com" target="_blank" rel="noopener">Studio Fritsi</a></p>
 </section>
 
 
