@@ -35,6 +35,11 @@ window.TALEN = {
       'Dites-le-nous et <span class="roep">inscrivez-vous&nbsp;!</span> De préférence avant le 1er février 2027.'],
     'brief.groet': ['Love, <span class="names">Ine, Arthur and Valentijn</span>', 'Bises, <span class="names">Ine, Arthur et Valentijn</span>'],
 
+    // ---------- Line-up en contact ----------
+    'lineup.kop': ['Line-up', 'Programmation'],
+    'lineup.1': ['To be announced', 'Bientôt annoncée'],
+    'contact.kop': ['Contact', 'Contact'],
+
     // ---------- Praktische info ----------
     'info.rsvp': ['Sign up before 1 February 2027!', 'Réponse avant le 1er février 2027'],
     'data.kop': ['Dates &amp; times', 'Dates &amp; horaires'],

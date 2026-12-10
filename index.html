@@ -197,7 +197,9 @@
   .menu li:nth-child(5) a { --r: -1.2deg; }
   .menu li:nth-child(6) a { --r: 1deg; }
   .menu li:nth-child(7) a { --r: -.8deg; }
-  .menu-open .menu li:nth-child(7) a { transition-delay: .3s; }
+  .menu li:nth-child(8) a { --r: 1.2deg; }
+  .menu li:nth-child(9) a { --r: -1deg; }
+  .menu-open .menu li:nth-child(n+7) a { transition-delay: .3s; }
 
   /* ---------- Taalknop: het vlaggetje van de gekozen taal, klapt de andere twee uit ---------- */
   .taal { position: fixed; top: clamp(.8rem, 2.5vh, 1.5rem); right: calc(clamp(.8rem, 2.5vw, 1.5rem) + 2 * (var(--mb) + .7rem)); z-index: 20; width: var(--mb); }
@@ -492,6 +494,42 @@
     pointer-events: none;
   }
 
+  /* ---------- Line-up: theaterbord met lampjes voor een circuszon ---------- */
+  .lineup {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: clamp(5.5rem, 8vw, 8rem) clamp(1rem, 4vw, 3.5rem) clamp(5.5rem, 8vw, 9rem);
+    background: repeating-conic-gradient(from 4deg at 50% 62%, #ffc833 0 9deg, #f58a2c 0 18deg);
+  }
+  .lineup h2 { font-size: clamp(2rem, 4.5vw, 6rem); --r: -1.5deg; }
+  .lampen {
+    position: relative; width: fit-content; max-width: 100%; margin: clamp(2rem, 4vw, 3.5rem) auto 0; rotate: 1.2deg;
+    padding: clamp(2.4rem, 4.5vw, 5rem) clamp(1.6rem, 6vw, 7rem); background: var(--ink); border: clamp(.5rem, .7vw, .8rem) solid var(--pink);
+    box-shadow: .5rem .6rem 0 rgba(60,20,0,.5);
+  }
+  .lampen::before, .lampen::after {                /* een stippelrand wordt vanzelf een rij ronde lampjes */
+    content: ""; position: absolute; inset: clamp(.45rem, .6vw, .7rem); border: clamp(.5rem, .7vw, .8rem) dotted #fff0b0; pointer-events: none;
+  }
+  .lampen::after { border-color: #ffd21f; filter: drop-shadow(0 0 .35rem #ffb300); animation: lampen 1.6s steps(1) infinite paused; }
+  .lineup.in-beeld .lampen::after { animation-play-state: running; }
+  @keyframes lampen { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .lampen::after { animation: none; } }
+  .lampen p {
+    margin: 0; text-align: center; text-transform: uppercase; text-wrap: balance; color: var(--cream);
+    font-family: "Archivo Black", "Arial Black", sans-serif; font-size: clamp(1.5rem, 4vw, 5rem); line-height: 1.1;
+  }
+
+  /* ---------- Contact: roze voet van de pagina ---------- */
+  .contact {
+    position: relative; isolation: isolate; padding: clamp(3.4rem, 5vw, 5rem) clamp(1rem, 4vw, 3.5rem) clamp(3.2rem, 4vw, 4rem);
+    background: radial-gradient(rgba(255,255,255,.14) 1.5px, transparent 2px) 0 0 / 14px 14px, var(--pink); color: #fffbe3;
+  }
+  .contact__rij { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.6rem clamp(2.5rem, 6vw, 7rem); }
+  .contact h2 { font-size: clamp(1.6rem, 3vw, 4rem); --r: -1.5deg; }
+  .contact address { font-style: normal; font-weight: 700; font-size: clamp(1.1rem, 1.2vw, 1.5rem); line-height: 1.35; }
+  .contact h3 { margin: 0 0 .15rem; font-family: "Archivo Black", "Arial Black", sans-serif; font-weight: 400; font-size: 1.25em; }
+  .contact address a { display: block; width: fit-content; padding: .3rem 0; color: inherit; text-underline-offset: .2em; }
+  .contact a:hover { color: var(--ink); }
+
   /* ---------- In de buurt: ansichtkaarten in een Frans zomerlandschap ---------- */
   .omgeving {
     position: relative; isolation: isolate; overflow: hidden;
@@ -559,7 +597,7 @@
     content: ''; position: absolute; inset: 0;
     background: radial-gradient(ellipse at 50% 35%, transparent 40%, rgba(5,3,10,.55) 100%);
   }
-  .maker { position: absolute; z-index: 1001; right: 0; bottom: 0; font-size: .68rem; line-height: 1; color: rgba(253,246,223,.75); text-shadow: 0 1px 2px #000; pointer-events: none; padding: .35rem .6rem; }
+  .maker { position: absolute; right: 0; bottom: 0; font-size: .68rem; line-height: 1; color: rgba(255,251,227,.85); pointer-events: none; padding: .35rem .6rem; }
   .maker a { display: inline-block; margin: -.5rem; padding: .5rem; color: inherit; pointer-events: auto; text-underline-offset: .2em; }
   .maker a:hover { color: #fff; }
   .gb-board { position: relative; min-height: 100vh; min-height: 100svh; }
@@ -999,13 +1037,24 @@
   <ul style="display:contents">
     <li><a class="tag pink" href="#top" data-t="menu.home">Home</a></li>
     <li><a class="tag pink" href="#uitnodiging" data-t="menu.uitnodiging">Uitnodiging</a></li>
+    <li><a class="tag pink" href="#line-up" data-t="lineup.kop">Line-up</a></li>
     <li><a class="tag pink" href="#info" data-t="info.kop">Praktische info</a></li>
     <li><a class="tag pink" href="#omgeving" data-t="buurt.kop">In de buurt</a></li>
     <li><a class="tag pink" href="#gastenboek" data-t="gast.kop">Gastenboek</a></li>
+    <li><a class="tag pink" href="#contact" data-t="contact.kop">Contact</a></li>
     <li class="menu__knop"><a class="tag green" href="#aanmelden" data-t="erbij">Ik ben erbij!</a></li>
     <li class="menu__knop"><a class="tag green" href="#act" data-t="act">Act aanmelden</a></li>
   </ul>
 </nav>
+
+<section class="lineup" id="line-up">
+  <div class="info__inner">
+    <h2 class="tag pink title" data-t="lineup.kop">Line-up</h2>
+    <div class="lampen"><p data-t="lineup.1">To be announced</p></div>
+  </div>
+</section>
+
+<div class="checker checker--alt" aria-hidden="true"></div>
 
 <section class="info" id="info">
   <div class="mosaic" aria-hidden="true">
@@ -1159,8 +1208,27 @@
     </div>
     <!-- post-its worden hier door het script geplaatst -->
   </div>
-  <p class="maker"><span data-t="maker">door</span> <a href="https://studiofritsi.com" target="_blank" rel="noopener">Studio Fritsi</a></p>
 </section>
+
+<div class="checker checker--alt" aria-hidden="true"></div>
+
+<footer class="contact" id="contact">
+  <div class="info__inner contact__rij">
+    <h2 class="tag black title" data-t="contact.kop">Contact</h2>
+    <!-- LET OP: dit zijn verzonnen nummers en adressen. Vervang ze zowel in de link (href) als in de tekst. -->
+    <address>
+      <h3>Valentijn</h3>
+      <a href="tel:+31600000000">+31 6 00 00 00 00</a>
+      <a href="mailto:valentijn@example.com">valentijn@example.com</a>
+    </address>
+    <address>
+      <h3>Ine</h3>
+      <a href="tel:+31600000000">+31 6 00 00 00 00</a>
+      <a href="mailto:ine@example.com">ine@example.com</a>
+    </address>
+  </div>
+  <p class="maker"><span data-t="maker">door</span> <a href="https://studiofritsi.com" target="_blank" rel="noopener">Studio Fritsi</a></p>
+</footer>
 
 
 <!-- Pop-up: aanmelden -->
@@ -2143,7 +2211,7 @@ const GuestbookAPI = (() => {
 })();
 
 // ---------- Uitnodiging: verkleuren alleen als je het ziet ----------
-new IntersectionObserver(([e]) => e.target.classList.toggle('in-beeld', e.isIntersecting)).observe(document.querySelector('.invite'));
+for (const deel of document.querySelectorAll('.invite, .lineup')) new IntersectionObserver(([e]) => e.target.classList.toggle('in-beeld', e.isIntersecting)).observe(deel);
 
 // ---------- Hamburgermenu ----------
 (() => {
@@ -2200,13 +2268,15 @@ addEventListener('DOMContentLoaded', () => {
     if (r.right + L * 1.1 < innerWidth) return { x: r.right + L * 0.55, y: r.top + r.height / 2, angle: Math.PI };
     return { x: r.right - L * 0.7, y: r.bottom + L * 0.6, angle: -Math.PI / 2 };
   };
-  let on = false;
-  const show = () => { on = true; window.__antGuest?.enter(target); };
-  const hide = () => { on = false; window.__antGuest?.leave(); };
-  row.addEventListener('mouseenter', show);
-  row.addEventListener('mouseleave', hide);
-  // op touchscreens (geen hover) werkt een tik als aan/uit
-  row.addEventListener('click', () => { if (matchMedia('(hover: none)').matches) (on ? hide() : show()); });
+  const show = () => window.__antGuest?.enter(target);
+  const hide = () => window.__antGuest?.leave();
+  // Muis: erop en eraf. Vinger: een tik is aan/uit. Geen mouseenter gebruiken: die bootst een telefoon bij elke
+  // tik ook na, vlak vóór de klik, en dan ging de mier bij de eerste tik aan én meteen weer uit.
+  row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(); });
+  row.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+  let vinger = false;
+  row.addEventListener('pointerdown', (e) => { vinger = e.pointerType !== 'mouse'; });
+  row.addEventListener('click', () => { if (vinger) (window.__antGuest?.here ? hide() : show()); });
 });
 
 // ---------- Mieren ----------
@@ -2257,12 +2327,14 @@ addEventListener('DOMContentLoaded', () => {
     enter(getTarget) {
       if (guest && guest.mode === 'guest') { guest.getTarget = getTarget; return; }
       const t = getTarget();
-      guest = makeAnt(W + 120, t.y, Math.PI, { L: Math.max(112, Math.min(175, W * 0.106)) });   // 25% groter
+      const L = Math.max(112, Math.min(175, W * 0.106));   // 25% groter
+      guest = makeAnt(W + L * 0.35, t.y, Math.PI, { L });   // vlak langs de rand, zodat je hem meteen ziet aankomen
       Object.assign(guest, { isGuest: true, mode: 'guest', getTarget });
       ants.push(guest);
       wake();
     },
     leave() { if (guest) { guest.mode = 'exit'; guest = null; } },
+    get here() { return guest?.mode === 'guest'; },
   };
 
   function updateGuest(a, dt) {
