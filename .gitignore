@@ -10,6 +10,9 @@ desktop.ini
 # Muziek: auteursrechtelijk beschermd, niet mee in de (openbare) repo
 assets/audio/*.mp3
 
+# Originele foto's: de site gebruikt de verkleinde versies in assets/foto
+assets/origineel/
+
 # Eventuele tooling later
 node_modules/
 

@@ -74,7 +74,7 @@
     z-index: -1;
   }
 
-  /* ---------- Tekst in posterstijl (assets/2.jpeg): knipsels op gekleurde blokken ---------- */
+  /* ---------- Tekst in posterstijl: knipsels op gekleurde blokken ---------- */
   .hero__text {
     position: relative;
     padding: clamp(1.2rem, 4vh, 3rem) clamp(1rem, 4vw, 3.5rem) 0;
@@ -448,7 +448,7 @@
   .print--sign  { inset: 0; rotate: 1.2deg; z-index: 1; padding: clamp(.7rem, 1vw, 1.1rem); }
   .print--sign img { object-position: 35% 70%; }   /* pijl blijft vrij tussen het landhuis en de personen */
   .print--house { --schaduw: #ffee33; top: -1.2rem; right: -1.2rem; width: 42%; height: 42%; rotate: 4deg; z-index: 2; }
-  .print--house img { object-position: 60% 32%; }
+  .print--house img { object-position: 50% 60%; }
   .print--house:hover { rotate: 0deg; scale: 1.05; z-index: 4; }
 
   /* Personen: onderaan, schuin, deels over elkaar en over de grote foto */
@@ -530,17 +530,19 @@
   .contact address a { display: block; width: fit-content; padding: .3rem 0; color: inherit; text-underline-offset: .2em; }
   .contact a:hover { color: var(--ink); }
 
-  /* ---------- In de buurt: ansichtkaarten in een Frans zomerlandschap ---------- */
+  /* ---------- In de buurt: ansichtkaarten op een luchtfoto ---------- */
   .omgeving {
-    position: relative; isolation: isolate; overflow: hidden;
-    padding: clamp(8.5rem, 12vw, 12rem) clamp(1rem, 4vw, 3.5rem) clamp(8rem, 17vw, 18rem);
-    background: linear-gradient(180deg, #58b7e0 0%, #a9dde6 45%, #ffe9bf 82%);
+    position: relative; isolation: isolate; overflow: hidden; overflow: clip;   /* clip i.p.v. hidden, anders werkt sticky niet */
+    padding: clamp(8.5rem, 12vw, 12rem) clamp(1rem, 4vw, 3.5rem) clamp(9rem, 20vw, 24rem);
+    background: #3f6b3a;
   }
   .omgeving::before {                             /* vlaggetjes */
     content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: clamp(2.2rem, 4vw, 4rem); height: clamp(4.2rem, 6vw, 6.5rem);
     background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 64'%3e%3cpath d='M10 14.5h28l-14 31z' fill='%23e5196f'/%3e%3cpath d='M58 23h28l-14 31z' fill='%23fcfaf5'/%3e%3cpath d='M106 26h28l-14 31z' fill='%232f5d37'/%3e%3cpath d='M154 23h28l-14 31z' fill='%23ffd21f'/%3e%3cpath d='M202 14.5h28l-14 31z' fill='%23f0762a'/%3e%3cpath d='M0 8Q120 44 240 8' fill='none' stroke='%231c0c0e' stroke-width='2.5'/%3e%3c/svg%3e") 50% 0 / auto 100% repeat-x;
   }
-  .landschap { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: clamp(22rem, 48vw, 50rem); }
+  .omgeving .gb-bg-wrap { z-index: -2; }
+  .omgeving .gb-bg { object-position: 40% 50%; }
+  .omgeving .gb-bg-sticky::after { background: linear-gradient(rgba(70,50,0,.24), rgba(70,50,0,.1)); }
   .omgeving__kop { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
   .omgeving__kop h2 { font-size: clamp(2rem, 4.5vw, 6rem); --r: -1.5deg; }
   .kaarten { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(1.6rem, 2.4vw, 2.6rem); align-items: start; }
@@ -925,7 +927,7 @@
 <body>
 
 <section class="hero" id="top">
-  <img class="hero__img" src="assets/9.jpeg" alt="Discobollen onder het dak van een kleurrijke circustent">
+  <img class="hero__img" src="assets/foto/discobollen.webp" alt="Discobollen onder het dak van een kleurrijke circustent">
   <canvas class="hero__wash" aria-hidden="true"></canvas>
   <canvas class="hero__fx" aria-hidden="true"></canvas>
 
@@ -982,13 +984,13 @@
     </article>
 
     <div class="prints">
-      <figure class="print print--house"><img src="assets/10.jpeg" alt="Het landhuis met een tafel op het gras"></figure>
-      <figure class="print print--sign"><img src="assets/12.jpeg" alt="Handgeschilderd bord 'Fête' met een pijl naar rechts"></figure>
+      <figure class="print print--house"><img src="assets/foto/uitnodiging.webp" alt="Gasten en muzikanten op de rode dansvloer onder het tentdoek"></figure>
+      <figure class="print print--sign"><img src="assets/foto/bord.webp" alt="Handgeschilderd bord 'Fête' met een pijl naar rechts"></figure>
     </div>
 
     <div class="people">
-      <figure class="print"><img src="assets/cut/duo.jpg" alt="Twee lachende feestgangers maken een selfie"></figure>
-      <figure class="print"><img src="assets/11.jpeg" alt="Twee verklede feestgangers in de rode tent"></figure>
+      <figure class="print"><img src="assets/foto/duo-selfie.webp" alt="Twee lachende feestgangers maken een selfie"></figure>
+      <figure class="print"><img src="assets/foto/duo-tent.webp" alt="Twee verklede feestgangers in de rode tent"></figure>
     </div>
   </div>
 </section>
@@ -998,13 +1000,21 @@
 <!-- Fotolint. Nieuwe foto? Voeg hier een <img> toe, met de echte breedte en hoogte erbij. De rest gaat vanzelf. -->
 <section class="fotolint" aria-label="Foto's van eerdere feesten">
   <div class="fotolint__rij">
-    <img src="assets/3.jpeg" width="1600" height="1200" alt="Dansende kinderen en volwassenen in de draaimolen" loading="lazy" decoding="async">
-    <img src="assets/11.jpeg" width="1200" height="1600" alt="Twee verklede feestgangers in de rode tent" loading="lazy" decoding="async">
-    <img src="assets/5.jpeg" width="1600" height="1200" alt="Mensen dansen onder paars licht in de draaimolen" loading="lazy" decoding="async">
-    <img src="assets/4.jpeg" width="1200" height="1599" alt="Feestgangers met een discobal op het hoofd" loading="lazy" decoding="async">
-    <img src="assets/9.jpeg" width="640" height="443" alt="Discobollen onder het tentdoek" loading="lazy" decoding="async">
-    <img src="assets/7.jpeg" width="900" height="1600" alt="Gasten in de tuin bij het landhuis" loading="lazy" decoding="async">
-    <img src="assets/cut/duo.jpg" width="960" height="800" alt="Twee lachende feestgangers maken een selfie" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-01.webp" width="480" height="640" alt="Kinderen en muzikanten in de rood-witte tent" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-13.webp" width="853" height="640" alt="Dansende mensen in de verlichte draaimolen" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-02.webp" width="480" height="640" alt="Twee verklede barmannen achter een houten bar met discobal" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-05.webp" width="853" height="640" alt="Twee uitgelaten dj’s achter de draaitafels" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-04.webp" width="480" height="640" alt="Twee mensen dansen samen op de rode vloer" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-15.webp" width="1137" height="640" alt="De draaimolen bij nacht" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-10.webp" width="480" height="640" alt="Gedekte tafel met glazen onder de boom" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-03.webp" width="853" height="640" alt="Dj’s achter de draaitafels onder een discobal" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-07.webp" width="480" height="640" alt="Twee verklede gasten dansen rug aan rug" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-12.webp" width="853" height="640" alt="Onder het blauwe tentdak van de draaimolen" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-08.webp" width="480" height="640" alt="Iemand danst in de rook" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-09.webp" width="853" height="640" alt="Twee dj’s poseren in het hokje" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-11.webp" width="480" height="640" alt="Twee mensen maken muziek aan tafel" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-14.webp" width="1128" height="640" alt="Fel licht in de draaimolen" loading="lazy" decoding="async">
+    <img src="assets/foto/lint-06.webp" width="480" height="640" alt="Iemand poseert op de dansvloer voor de dj’s" loading="lazy" decoding="async">
   </div>
 </section>
 
@@ -1058,13 +1068,13 @@
 
 <section class="info" id="info">
   <div class="mosaic" aria-hidden="true">
-    <img class="p1" src="assets/1.jpeg" alt="" loading="lazy" decoding="async">
-    <img class="p3" src="assets/3.jpeg" alt="" loading="lazy" decoding="async">
-    <img class="p4" src="assets/4.jpeg" alt="" loading="lazy" decoding="async">
-    <img class="p5" src="assets/5.jpeg" alt="" loading="lazy" decoding="async">
-    <img class="p6" src="assets/6.jpeg" alt="" loading="lazy" decoding="async">
-    <img class="p7" src="assets/7.jpeg" alt="" loading="lazy" decoding="async">
-    <img class="p8" src="assets/8.jpeg" alt="" loading="lazy" decoding="async">
+    <img class="p1" src="assets/foto/landhuis-nacht.webp" alt="" loading="lazy" decoding="async">
+    <img class="p3" src="assets/foto/mozaiek-3.webp" alt="" loading="lazy" decoding="async">
+    <img class="p4" src="assets/foto/mozaiek-4.webp" alt="" loading="lazy" decoding="async">
+    <img class="p5" src="assets/foto/mozaiek-5.webp" alt="" loading="lazy" decoding="async">
+    <img class="p6" src="assets/foto/mozaiek-6.webp" alt="" loading="lazy" decoding="async">
+    <img class="p7" src="assets/foto/mozaiek-7.webp" alt="" loading="lazy" decoding="async">
+    <img class="p8" src="assets/foto/mozaiek-8.webp" alt="" loading="lazy" decoding="async">
   </div>
 
   <div class="info__inner">
@@ -1134,16 +1144,7 @@
 <div class="checker" aria-hidden="true"></div>
 
 <section class="omgeving" id="omgeving">
-  <svg class="landschap" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="1130" cy="215" r="85" fill="#ffd23f"/>
-    <path d="M0 330C180 260 360 300 540 340S880 270 1080 310s270-40 360-20v420H0z" fill="#8fc7a0"/>
-    <path d="M0 420C220 340 420 350 640 430s420-60 800-30v310H0z" fill="#5fa872"/>
-    <path d="M500 520c150-45 520-50 760 0-160 62-600 62-760 0z" fill="#2f93c4"/><path d="M640 515h180M900 500h210M780 535h260" stroke="#8fd3ee" stroke-width="5" stroke-linecap="round"/>
-    <path d="M250 372h46v34h-46zM238 374l35-22 35 22zM306 330h18v76h-18zM303 331l12-34 12 34z" fill="#f3e3c8"/><path d="M238 374l35-22 35 22zM303 331l12-34 12 34z" fill="#c4553a"/>
-    <path d="M0 520c200-70 360-30 560 60s500 20 880-60v190H0z" fill="#3d8a52"/>
-    <path d="M0 620c260-70 520-10 760 20s440-40 680-60v130H0z" fill="#2a6b3f"/>
-    <g fill="#1f5331"><ellipse cx="110" cy="478" rx="20" ry="62"/><ellipse cx="160" cy="490" rx="16" ry="48"/><ellipse cx="1330" cy="470" rx="22" ry="66"/><ellipse cx="1280" cy="492" rx="16" ry="46"/><ellipse cx="1385" cy="494" rx="15" ry="44"/></g>
-  </svg>
+  <div class="gb-bg-wrap" aria-hidden="true"><div class="gb-bg-sticky"><img class="gb-bg" src="assets/foto/omgeving.webp" alt="" loading="lazy" decoding="async"></div></div>
 
   <div class="info__inner">
     <div class="omgeving__kop">
@@ -1188,7 +1189,7 @@
 <div class="checker checker--third" aria-hidden="true"></div>
 
 <section class="guestbook" id="gastenboek">
-  <div class="gb-bg-wrap" aria-hidden="true"><div class="gb-bg-sticky"><img class="gb-bg" src="assets/1.jpeg" alt=""></div></div>
+  <div class="gb-bg-wrap" aria-hidden="true"><div class="gb-bg-sticky"><img class="gb-bg" src="assets/foto/landhuis-nacht.webp" alt=""></div></div>
   <div class="gb-board">
     <div class="gb-panel">
       <h2 class="tag pink title" data-t="gast.kop">Gastenboek</h2>
@@ -1364,7 +1365,7 @@ function makeLoop(draw, fps = 60) {
 
 (() => {
   // ---------- Config ----------
-  const IMG_W = 640, IMG_H = 443;           // afmetingen van assets/9.jpeg
+  const IMG_W = 640, IMG_H = 443;           // afmetingen van assets/foto/discobollen.webp
   const FOCUS = { x: 0.55, y: 0.55 };        // = --focus-x / --focus-y in CSS
   // Discobollen in beeldpixels (opgemeten in de originele foto)
   const BALLS = [
