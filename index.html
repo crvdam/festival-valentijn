@@ -182,6 +182,10 @@
   .menu-open .menu li:nth-child(3) a { transition-delay: .1s; }
   .menu-open .menu li:nth-child(4) a { transition-delay: .15s; }
   .menu li:nth-child(4) a { --r: 1.8deg; }
+  .menu-open .menu li:nth-child(5) a { transition-delay: .2s; }
+  .menu-open .menu li:nth-child(6) a { transition-delay: .25s; }
+  .menu li:nth-child(5) a { --r: -1.2deg; }
+  .menu li:nth-child(6) a { --r: 1deg; }
 
   /* ---------- Praktische info op fotomozaïek ---------- */
   .info {
@@ -448,6 +452,20 @@
     pointer-events: none;
   }
 
+  /* ---------- Fotolint: foto's die langzaam van links naar rechts schuiven ---------- */
+  .fotolint {
+    position: relative; overflow: hidden; background: var(--ink);
+    padding-block: calc(clamp(1.3rem, 2.6vw, 2.3rem) * 1.2 + 1.5vw);   /* ruimte voor de linten erboven en eronder */
+  }
+  .fotolint__rij { display: flex; width: max-content; animation: fotolint var(--duur, 90s) linear infinite paused; }
+  .fotolint.in-beeld .fotolint__rij { animation-play-state: running; }
+  .fotolint img {
+    flex: none; display: block; box-sizing: content-box; width: auto; height: clamp(10rem, 23vw, 22rem);
+    margin-right: clamp(.6rem, 1vw, 1rem); border: solid #fffdf6; border-width: .4rem .4rem 1.2rem;
+  }
+  @keyframes fotolint { from { transform: translateX(-50%); } to { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fotolint { overflow-x: auto; } .fotolint__rij { animation: none; } }
+
   /* ---------- Gastenboek: prikbord met post-its ---------- */
   .checker--third { rotate: -1deg; }
   .guestbook {
@@ -594,7 +612,7 @@
     overflow-wrap: anywhere;
   }
   .postit .from { display: block; margin-top: .5em; text-align: right; font-weight: 700; }
-  .postit:hover { rotate: 0deg; scale: 1.06; z-index: 999 !important; }
+  @media (hover: hover) { .postit:hover { rotate: 0deg; scale: 1.06; z-index: 999 !important; } }
   .postit.pending { opacity: 0; }
   .postit.stick { animation: stick .55s var(--delay, 0s) cubic-bezier(.2,1.4,.4,1) both; }
   @keyframes stick {
@@ -607,6 +625,91 @@
     .gb-board { min-height: 100svh; }
     .gb-panel { position: relative; left: auto; top: auto; width: auto; margin: 0 1.2rem; padding-top: 5rem; }
   }
+
+  /* Mobiel (het script zet .smal): vaste hoogte, kleine briefjes die groot worden als je erop tikt */
+  .gb-board.smal { padding-bottom: 25rem; }                    /* vaste ruimte voor de briefjes, hoeveel het er ook zijn */
+  .smal .gb-panel { pointer-events: none; }                    /* briefjes naast het formulier blijven aantikbaar */
+  .smal .gb-panel > * { pointer-events: auto; }
+  .smal .gb-status { position: absolute; top: 100%; left: 0; right: 0; margin: .6rem 0 0; }
+  .smal .postit { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .smal .postit:active { scale: .94; }
+  .smal .postit::before { inset: 8px 2px; box-shadow: 0 .25rem .4rem rgba(30,10,0,.55); }
+  .smal .postit .sheet {
+    height: calc(var(--w) * 1.05); min-height: 0; overflow: hidden;
+    padding: .8rem .5rem .6rem; font-size: .85rem; line-height: 1.1;
+    background-size: 9px 9px, 9px 9px, 100% 100%; background-position: 0 0, 4.5px 4.5px, 0 0;
+  }
+  .smal .postit blockquote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .smal .postit .from { margin-top: .25em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .smal .postit__weg { display: none; }
+
+  /* Uitvergroot briefje */
+  .lezer {
+    position: fixed; inset: 0; margin: 0; border: 0; padding: 1.5rem;
+    width: 100%; max-width: none; height: 100%; max-height: none; overflow-y: auto;
+    background: rgba(5,3,10,.82); color: var(--cream);
+  }
+  .lezer[open] { display: grid; place-content: safe center; justify-items: center; gap: 1.6rem; }
+  .lezer::backdrop { background: none; }
+  .lezer .postit { --w: min(80vw, 22rem); position: relative; left: auto; top: auto; animation: uitvergroot .35s cubic-bezier(.2,1.3,.4,1); }
+  @keyframes uitvergroot { from { opacity: 0; transform: scale(.35); } }
+  .lezer__nav { display: flex; align-items: center; gap: 1.2rem; font-size: 1rem; }
+  .lezer__nav button { width: 3rem; height: 3rem; border: 0; background: var(--pink); color: var(--cream); font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: .2rem .25rem 0 rgba(0,0,0,.6); }
+  .lezer__nav span { min-width: 4.5rem; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .lezer .postit { animation: none; } }
+
+  /* ---------- Pop-ups: aanmelden en act insturen ---------- */
+  html:has(dialog[open]) { overflow: hidden; }
+  a.rsvp { text-decoration: none; }
+  .letter a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
+  .menu a.green:hover, .menu a.green:focus-visible { background: var(--ink); }
+
+  .pop {
+    --accent: var(--pink);
+    width: min(35rem, calc(100vw - 1.6rem)); max-height: calc(100vh - 1.6rem); max-height: calc(100dvh - 1.6rem);
+    margin: auto; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain;
+    background: #fcfaf5; color: var(--ink);
+    box-shadow: .6rem .7rem 0 var(--accent);
+    font-size: 1rem; line-height: 1.45;
+  }
+  .pop--act { --accent: #1fb8a6; }
+  .pop::backdrop { background: rgba(18,6,10,.75); }
+  .pop[open] { animation: pop-in .3s cubic-bezier(.2,1.3,.4,1); }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(1.5rem) scale(.96); } }
+  @media (prefers-reduced-motion: reduce) { .pop[open] { animation: none; } }
+  .pop::before {                                  /* geblokt randje bovenaan */
+    content: ""; display: block; height: 1.4rem;
+    background: conic-gradient(#3b1612 25%, #f0906c 0 50%, #3b1612 0 75%, #f0906c 0) 0 0 / 1.4rem 1.4rem;
+  }
+  .pop__dicht { position: sticky; top: .7rem; z-index: 2; display: block; margin: .5rem .9rem -3.25rem auto; width: 2.75rem; height: 2.75rem; border: 0; background: var(--ink); color: var(--cream); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+  .pop__vel { display: grid; gap: 1.15rem; padding: 1.4rem clamp(1.1rem, 4vw, 2rem) 2rem; }
+  .pop__vel[hidden] { display: none; }
+  .pop a { color: inherit; text-underline-offset: .2em; }
+  .pop h2.tag { justify-self: start; font-size: clamp(1.7rem, 6vw, 2.5rem); background: var(--accent); max-width: calc(100% - 3.2rem); --r: -1.5deg; }
+  .pop--act h2.tag { background: var(--green); }
+  .pop__vel fieldset { border: 0; min-width: 0; }
+  .pop__vel legend, .pop__vel .veld > span { display: block; margin-bottom: .4rem; font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; }
+  .pop__vel small { text-transform: none; letter-spacing: 0; opacity: .7; }
+  .pop__vel .veld > :is(input, textarea, select) {
+    width: 100%; padding: .65rem .75rem; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink);
+    font: inherit; font-size: 1.05rem;            /* 16px of groter: anders zoomt een iPhone in */
+  }
+  .pop__vel textarea { min-height: 5.5rem; resize: vertical; }
+  .pop__vel .veld > :is(input, textarea, select):focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .keuzes { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .keuzes label { cursor: pointer; }
+  .keuzes input { position: absolute; opacity: 0; pointer-events: none; }
+  .keuzes span { display: block; padding: .6rem .9rem; border: 2px solid var(--ink); background: #fff; transition: background .15s, color .15s; }
+  .keuzes input:checked + span { background: var(--ink); color: var(--cream); }
+  .keuzes input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .pop__fout { padding: .6rem .8rem; background: #fde2ea; border-left: 5px solid var(--pink); }
+  .pop__fout:empty { display: none; }
+  .pop__onder { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .pop__onder small { font-size: .82rem; line-height: 1.35; opacity: .7; }
+  .pop__verstuur { flex: none; border: 0; cursor: pointer; font-family: "League Spartan", sans-serif; font-weight: 800; font-size: 1.5rem; }
+  .pop__verstuur:hover { background: var(--pink); }
+  .pop__verstuur:disabled { opacity: .6 !important; cursor: wait; }
+  .pop__hp { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
   /* ---------- Muziekknop naast het menu ---------- */
   .music-btn {
@@ -708,7 +811,7 @@
       <div class="stack">
         <span class="tag pink date" style="--r:1.5deg;--d:1.15s">30 avril &amp;</span>
         <span class="tag pink date" style="--r:-1deg;--d:1.25s">01 mai 2027</span>
-        <span class="tag black rsvp" style="--r:-1.5deg;--x:.6em;--d:1.35s">RSVP avant 1 janvier</span>
+        <a class="tag black rsvp" href="#aanmelden" style="--r:-1.5deg;--x:.6em;--d:1.35s">RSVP avant 1 janvier</a>
       </div>
     </div>
 
@@ -731,8 +834,8 @@
     <article class="letter">
       <span class="letter__rand" aria-hidden="true"></span>
       <p>Hierbij de uitnodiging voor het tweedaagse mini-festival <span class="festival">I Got Ants In My Pants And I Need To Dance</span>, ter ere van onze verjaardagen.</p>
-      <p>We kijken er naar uit om jullie te omhelzen in de Franse lentezon en onze band te vieren met muziek, workshops en dansjes op een hele bijzondere plek. De line-up begint vorm te krijgen. Maar er is nog ruimte in het programma. <span class="todo">(namen volgen)</span> Wil jij nog een bijdrage leveren of ken je iemand? Laat het ons weten.</p>
-      <p><span class="roep">Meld je aan!</span> Graag vóór 1 januari 2027.</p>
+      <p>We kijken er naar uit om jullie te omhelzen in de Franse lentezon en onze band te vieren met muziek, workshops en dansjes op een hele bijzondere plek. De line-up begint vorm te krijgen. Maar er is nog ruimte in het programma. <span class="todo">(namen volgen)</span> Wil jij nog een bijdrage leveren of ken je iemand? <a href="#act">Laat het ons weten.</a></p>
+      <p><a class="roep" href="#aanmelden">Meld je aan!</a> Graag vóór 1 januari 2027.</p>
       <div class="letter__slot">
         <span class="letter__zegel" aria-hidden="true"></span>
         <p class="sign">Liefs, <span class="names">Ine, Arthur en Valentijn</span></p>
@@ -752,6 +855,21 @@
 </section>
 
 <div class="checker checker--alt" aria-hidden="true"></div>
+
+<!-- Fotolint. Nieuwe foto? Voeg hier een <img> toe, met de echte breedte en hoogte erbij. De rest gaat vanzelf. -->
+<section class="fotolint" aria-label="Foto's van eerdere feesten">
+  <div class="fotolint__rij">
+    <img src="assets/3.jpeg" width="1600" height="1200" alt="Dansende kinderen en volwassenen in de draaimolen" loading="lazy" decoding="async">
+    <img src="assets/11.jpeg" width="1200" height="1600" alt="Twee verklede feestgangers in de rode tent" loading="lazy" decoding="async">
+    <img src="assets/5.jpeg" width="1600" height="1200" alt="Mensen dansen onder paars licht in de draaimolen" loading="lazy" decoding="async">
+    <img src="assets/4.jpeg" width="1200" height="1599" alt="Feestgangers met een discobal op het hoofd" loading="lazy" decoding="async">
+    <img src="assets/9.jpeg" width="640" height="443" alt="Discobollen onder het tentdoek" loading="lazy" decoding="async">
+    <img src="assets/7.jpeg" width="900" height="1600" alt="Gasten in de tuin bij het landhuis" loading="lazy" decoding="async">
+    <img src="assets/cut/duo.jpg" width="960" height="800" alt="Twee lachende feestgangers maken een selfie" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<div class="checker" aria-hidden="true"></div>
 
 <!-- Muziek: opent een klein YouTube-spelertje -->
 <button class="music-btn" type="button" aria-label="Muziek afspelen" aria-pressed="false">
@@ -774,6 +892,8 @@
     <li><a class="tag pink" href="#uitnodiging">Uitnodiging</a></li>
     <li><a class="tag pink" href="#info">Praktische info</a></li>
     <li><a class="tag pink" href="#gastenboek">Gastenboek</a></li>
+    <li><a class="tag green" href="#aanmelden">Aanmelden</a></li>
+    <li><a class="tag green" href="#act">Act insturen</a></li>
   </ul>
 </nav>
 
@@ -791,7 +911,7 @@
   <div class="info__inner">
     <div class="info__head">
       <h2 class="tag pink title">Praktische info</h2>
-      <span class="tag black rsvp">Meld je aan vóór 1 januari 2027!</span>
+      <a class="tag black rsvp" href="#aanmelden">Meld je aan vóór 1 januari 2027!</a>
     </div>
 
     <div class="cards">
@@ -862,6 +982,86 @@
   </div>
 </section>
 
+
+<!-- Pop-up: aanmelden -->
+<dialog class="pop" id="pop-aanmelden" aria-labelledby="kop-aanmelden">
+  <button class="pop__dicht" type="button" aria-label="Sluiten">✕</button>
+  <form class="pop__vel" data-type="aanwezig">
+    <h2 class="tag title" id="kop-aanmelden">Ik kom!</h2>
+    <p>Wat leuk! Laat even weten wanneer je er bent. Graag vóór 1 januari 2027.</p>
+    <label class="veld"><span>Wie komen er?</span><input name="naam" maxlength="120" required autocomplete="name" placeholder="Jouw naam, en wie je meeneemt"></label>
+    <label class="veld"><span>Met hoeveel personen? <small>(kinderen meegeteld)</small></span><input name="personen" type="number" inputmode="numeric" min="1" max="20" required value="1"></label>
+    <fieldset>
+      <legend>Op welke dag kom je? <small>(allebei mag)</small></legend>
+      <div class="keuzes">
+        <label><input type="checkbox" name="dagen" value="vrijdag"><span>Vrijdag 30 april</span></label>
+        <label><input type="checkbox" name="dagen" value="zaterdag"><span>Zaterdag 1 mei</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Blijf je kamperen?</legend>
+      <div class="keuzes">
+        <label><input type="radio" name="kamperen" value="ja" required><span>Ja</span></label>
+        <label><input type="radio" name="kamperen" value="nee"><span>Nee</span></label>
+        <label><input type="radio" name="kamperen" value="weet nog niet"><span>Weet ik nog niet</span></label>
+      </div>
+    </fieldset>
+    <label class="veld"><span>Nog iets kwijt? <small>(dieetwensen, vragen)</small></span><textarea name="opmerking" maxlength="600"></textarea></label>
+    <input class="pop__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="pop__fout" role="alert"></p>
+    <div class="pop__onder">
+      <small>Je gegevens gaan alleen naar Ine, Arthur en Valentijn.</small>
+      <button class="pop__verstuur tag green" type="submit">Ik kom!</button>
+    </div>
+  </form>
+  <div class="pop__vel pop__klaar" hidden tabindex="-1">
+    <h2 class="tag title">Tot in Roussac!</h2>
+    <p>Je aanmelding is binnen. Wat fijn dat je erbij bent!</p>
+    <p>Laat je ook een berichtje achter in het <a href="#gastenboek">gastenboek</a>? Of wil je zelf <a href="#act">iets komen doen</a> op het festival?</p>
+  </div>
+</dialog>
+
+<!-- Pop-up: act, muziek of masterclass insturen -->
+<dialog class="pop pop--act" id="pop-act" aria-labelledby="kop-act">
+  <button class="pop__dicht" type="button" aria-label="Sluiten">✕</button>
+  <form class="pop__vel" data-type="act">
+    <h2 class="tag title" id="kop-act">Ik doe iets!</h2>
+    <p>Een optreden, een dj-set, een masterclass zuurdesem? Er is nog ruimte in het programma.</p>
+    <label class="veld"><span>Wie ben je? <small>(of hoe heet jullie groep)</small></span><input name="naam" maxlength="120" required autocomplete="name"></label>
+    <fieldset>
+      <legend>Wat wil je doen?</legend>
+      <div class="keuzes">
+        <label><input type="radio" name="soort" value="act" required><span>Act</span></label>
+        <label><input type="radio" name="soort" value="muziek"><span>Muziek</span></label>
+        <label><input type="radio" name="soort" value="masterclass"><span>Masterclass</span></label>
+        <label><input type="radio" name="soort" value="iets anders"><span>Iets anders</span></label>
+      </div>
+    </fieldset>
+    <label class="veld"><span>Vertel!</span><textarea name="omschrijving" maxlength="1500" required placeholder="Wat ga je doen?"></textarea></label>
+    <label class="veld"><span>Hoe lang duurt het ongeveer?</span><select name="duur">
+      <option value="weet nog niet">Weet ik nog niet</option><option>15 minuten</option><option>30 minuten</option><option>45 minuten</option><option>1 uur</option><option value="langer">Langer dan een uur</option>
+    </select></label>
+    <fieldset>
+      <legend>Wanneer kun je? <small>(allebei mag)</small></legend>
+      <div class="keuzes">
+        <label><input type="checkbox" name="dagen" value="vrijdag"><span>Vrijdag 30 april</span></label>
+        <label><input type="checkbox" name="dagen" value="zaterdag"><span>Zaterdag 1 mei</span></label>
+      </div>
+    </fieldset>
+    <label class="veld"><span>Wat heb je nodig? <small>(stroom, geluid, ruimte)</small></span><textarea name="nodig" maxlength="600"></textarea></label>
+    <input class="pop__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="pop__fout" role="alert"></p>
+    <div class="pop__onder">
+      <small>Je gegevens gaan alleen naar Ine, Arthur en Valentijn.</small>
+      <button class="pop__verstuur tag green" type="submit">Stuur in</button>
+    </div>
+  </form>
+  <div class="pop__vel pop__klaar" hidden tabindex="-1">
+    <h2 class="tag title">Te gek!</h2>
+    <p>Je idee is binnen. Je hoort snel van Ine, Arthur of Valentijn.</p>
+    <p>Heb je jezelf al <a href="#aanmelden">aangemeld voor het festival</a>?</p>
+  </div>
+</dialog>
 
 <img id="d66-head" src="assets/cut/robs-hoofd.webp" alt="" hidden>
 <div class="debug-note">debug: druk op <b>D</b> om uit te zetten</div>
@@ -1127,7 +1327,7 @@ function makeLoop(draw, fps = 60) {
 
   // ---------- Render loop ----------
   let debug = false;
-  addEventListener('keydown', (e) => { if (e.key === 'd' || e.key === 'D') { debug = !debug; document.body.classList.toggle('debug', debug); } });
+  addEventListener('keydown', (e) => { if ((e.key === 'd' || e.key === 'D') && !e.target.closest?.('input, textarea, select, dialog')) { debug = !debug; document.body.classList.toggle('debug', debug); } });
 
   function frame(dt, t) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1317,9 +1517,13 @@ const GuestbookAPI = (() => {
   const notes = [];      // { el, fx, fy } — positie als fractie van het bord, zodat resizen niet alles husselt
   let zTop = 10;
 
+  const isSmal = () => board.clientWidth < 700;
+  const zetSmal = () => board.classList.toggle('smal', isSmal());
+  zetSmal();
+
   const noteWidth = () => {
     const W = board.clientWidth;
-    return W < 700 ? Math.round(Math.min(300, W - 2 * 18 - 30)) : Math.round(Math.min(360, Math.max(225, W * 0.18)));
+    return isSmal() ? Math.round(Math.min(120, Math.max(84, W * 0.25))) : Math.round(Math.min(360, Math.max(225, W * 0.18)));
   };
   const rectOf = (el) => {
     const b = board.getBoundingClientRect(), r = el.getBoundingClientRect();
@@ -1328,15 +1532,12 @@ const GuestbookAPI = (() => {
   const overlap = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
   const grow = (r, g) => ({ x: r.x - g, y: r.y - g, w: r.w + 2 * g, h: r.h + 2 * g });
 
-  // Op smalle schermen groeit het bord mee met het aantal briefjes (één kolom)
-  function ensureHeight(count) {
-    if (board.clientWidth >= 700) { board.style.minHeight = ''; return; }
-    const w = noteWidth();
-    board.style.minHeight = (panel.offsetTop + panel.offsetHeight + count * (w * 1.25 + 30) + 60) + 'px';
-  }
-
   // Zoek een plek: liefst helemaal vrij, anders de plek met de minste overlap.
   function findSpot(w, h) {
+    return isSmal() ? findSpotSmal(w, h) : findSpotBreed(w, h);
+  }
+
+  function findSpotBreed(w, h) {
     const W = board.clientWidth, H = board.clientHeight, pad = 26;
     // titel en formulier blijven vrij (de titel steekt breder uit dan het formulier)
     const obstacles = [panel, ...panel.children].filter((el) => el.offsetWidth).map((el) => grow(rectOf(el), 14));
@@ -1349,6 +1550,31 @@ const GuestbookAPI = (() => {
       const score = obstacles.reduce((s, o) => s + overlap(r, o), 0) * 1000 + others.reduce((s, o) => s + overlap(r, o), 0);
       if (score < bestScore) { best = r; bestScore = score; if (score === 0) break; }
     }
+    return best;
+  }
+
+  // Mobiel: het bord heeft een vaste hoogte, dus op den duur vallen briefjes over elkaar. Elk briefje heeft een
+  // raster van 5×5 meetpunten; we kiezen de plek die zo min mogelijk nog zichtbare punten bedekt, en houden
+  // van elk ouder briefje minstens een randje vrij om op te tikken.
+  function findSpotSmal(w, h) {
+    const W = board.clientWidth, H = board.clientHeight, pad = 12, top = 56;
+    const obstacles = [...panel.children].filter((el) => el.offsetWidth && el !== status).map((el) => grow(rectOf(el), 8));
+    const raakt = (r, p) => p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h;
+    let best = null, bestScore = Infinity;
+    for (let i = 0; i < 160; i++) {
+      const r = { x: pad + Math.random() * Math.max(1, W - w - 2 * pad), y: top + Math.random() * Math.max(1, H - h - top - 24), w, h };
+      let score = obstacles.reduce((s, o) => s + overlap(r, o), 0) * 1000;
+      for (const n of notes) {
+        const o = overlap(r, grow(n, 5));
+        if (!o) continue;
+        let zicht = 0, dicht = 0;
+        for (const p of n.punten) if (p.vrij) { zicht++; if (raakt(r, p)) dicht++; }
+        score += o * 0.01 + dicht * 100 + (dicht && zicht - dicht < 4 ? 50000 : 0);
+        if (score >= bestScore) break;
+      }
+      if (score < bestScore) { best = r; bestScore = score; if (score === 0) break; }
+    }
+    for (const n of notes) for (const p of n.punten) if (p.vrij && raakt(best, p)) p.vrij = false;
     return best;
   }
 
@@ -1367,7 +1593,7 @@ const GuestbookAPI = (() => {
       const weg = document.createElement('button');
       weg.type = 'button'; weg.className = 'postit__weg'; weg.textContent = '✕';
       weg.setAttribute('aria-label', `Briefje van ${entry.name} weghalen`);
-      weg.addEventListener('click', () => weghalen(el, entry));
+      weg.addEventListener('click', (e) => { e.stopPropagation(); weghalen(entry); });
       el.append(weg);
     }
     return el;
@@ -1388,36 +1614,67 @@ const GuestbookAPI = (() => {
     vak.append(wachtwoord);
     status.before(vak);
   }
-  async function weghalen(el, entry) {
+  async function weghalen(entry) {
+    lezer.close();
     if (!wachtwoord.value) { meld('Vul eerst het beheerwachtwoord in.'); wachtwoord.focus(); return; }
     if (!confirm(`Het briefje van ${entry.name} definitief weghalen?`)) return;
     try {
       await GuestbookAPI.remove(entry.id, wachtwoord.value);
-      el.remove();
-      const i = notes.findIndex((n) => n.el === el);
-      if (i >= 0) notes.splice(i, 1);
+      const i = notes.findIndex((n) => n.entry.id === entry.id);
+      if (i >= 0) notes.splice(i, 1)[0].el.remove();
       meld('Briefje weggehaald.');
     } catch (e) { meld(e.message); }
   }
 
+  // ---------- Mobiel: tik op een briefje om het groot te lezen ----------
+  const lezer = document.createElement('dialog');
+  lezer.className = 'lezer';
+  lezer.setAttribute('aria-label', 'Briefje lezen');
+  lezer.innerHTML = '<div class="lezer__vel"></div><div class="lezer__nav"><button type="button" aria-label="Vorig briefje">‹</button><span></span><button type="button" aria-label="Volgend briefje">›</button></div>';
+  document.body.append(lezer);
+  const [vorige, volgende] = lezer.querySelectorAll('button');
+  let leest = 0;
+  function lees(i) {
+    if (!notes.length) return lezer.close();
+    leest = (i + notes.length) % notes.length;
+    const groot = makeNote(notes[leest].entry);
+    groot.style.setProperty('--rot', '-1.5deg');
+    lezer.querySelector('.lezer__vel').replaceChildren(groot);
+    lezer.querySelector('.lezer__nav span').textContent = `${leest + 1} van ${notes.length}`;
+    if (!lezer.open) lezer.showModal();
+  }
+  vorige.addEventListener('click', (e) => { e.stopPropagation(); lees(leest - 1); });
+  volgende.addEventListener('click', (e) => { e.stopPropagation(); lees(leest + 1); });
+  let veeg = null, geveegd = false;
+  lezer.addEventListener('touchstart', (e) => { veeg = e.touches[0].clientX; geveegd = false; }, { passive: true });
+  lezer.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - veeg;
+    if (Math.abs(dx) > 50) { geveegd = true; lees(leest + (dx < 0 ? 1 : -1)); }
+  });
+  lezer.addEventListener('click', (e) => { if (!geveegd && !e.target.closest('.lezer__nav')) lezer.close(); geveegd = false; });
+
   // Zet een (bestaand) briefje op een vrije plek en onthoud die
-  function position(el) {
+  function position(el, entry) {
     const w = noteWidth();
     el.style.setProperty('--w', `${w}px`);
     const h = el.offsetHeight;
     const spot = findSpot(w, h);
     const W = board.clientWidth, H = board.clientHeight;
-    const n = { el, x: spot.x, y: spot.y, w, h, fx: spot.x / Math.max(1, W - w), fy: spot.y / Math.max(1, H - h) };
+    const punten = [];
+    for (let i = 0; i < 25; i++) punten.push({ x: spot.x + w * (0.06 + 0.22 * (i % 5)), y: spot.y + h * (0.06 + 0.22 * ((i / 5) | 0)), vrij: true });
+    const n = { el, entry, punten, x: spot.x, y: spot.y, w, h, fx: spot.x / Math.max(1, W - w), fy: spot.y / Math.max(1, H - h) };
     el.style.left = `${spot.x}px`; el.style.top = `${spot.y}px`;
     notes.push(n);
     return n;
   }
 
   function place(entry, { animate = false, delay = 0 } = {}) {
+    entry = { ...entry, color: entry.color || COLORS[(Math.random() * COLORS.length) | 0][1] };
     const el = makeNote(entry);
+    el.addEventListener('click', () => { if (isSmal()) lees(notes.findIndex((n) => n.el === el)); });
     el.style.visibility = 'hidden';
     board.appendChild(el);
-    const n = position(el);
+    const n = position(el, entry);
     el.style.zIndex = ++zTop;
     el.style.visibility = '';
     if (animate) {
@@ -1435,12 +1692,12 @@ const GuestbookAPI = (() => {
       // telefoon: in- of uitschuivende adresbalk is geen reden om alles opnieuw te leggen
       if (board.clientWidth === lastW && (LITE || innerHeight === lastVH)) return;
       lastW = board.clientWidth; lastVH = innerHeight;
-      ensureHeight(notes.length);
-      // wissel tussen smal (2 kolommen) en breed: alles opnieuw verdelen
-      if ((board.clientWidth < 700) !== narrow) {
-        narrow = board.clientWidth < 700;
-        const els = notes.map((n) => n.el); notes.length = 0;
-        els.forEach(position);
+      zetSmal();
+      // op mobiel, of bij een wissel tussen smal en breed: alles opnieuw verdelen
+      if (isSmal() || narrow) {
+        narrow = isSmal();
+        if (!narrow && lezer.open) lezer.close();
+        for (const n of notes.splice(0)) position(n.el, n.entry);
         return;
       }
       const W = board.clientWidth, H = board.clientHeight, w = noteWidth();
@@ -1465,7 +1722,6 @@ const GuestbookAPI = (() => {
   }, { threshold: 0, rootMargin: '0px 0px -20% 0px' }).observe(board);
 
   GuestbookAPI.list().then((entries) => {
-    ensureHeight(notes.length + entries.length);
     // met veel berichten plakken ze sneller achter elkaar, zodat je nooit lang hoeft te wachten
     const tempo = Math.min(0.09, 2 / Math.max(1, entries.length));
     entries.forEach((e, i) => place(e, { animate: true, delay: i * tempo }));
@@ -1488,7 +1744,6 @@ const GuestbookAPI = (() => {
     try {
       const bewaard = await GuestbookAPI.add(entry);
       board.classList.add('is-live');
-      ensureHeight(notes.length + 1);
       place({ ...entry, ...bewaard }, { animate: true });
       form.reset(); meld();
     } catch (e) {
@@ -1613,6 +1868,78 @@ const GuestbookAPI = (() => {
   addEventListener('resize', () => { if (!box.hidden && box.style.left) moveTo(box.offsetLeft, box.offsetTop); });
 })();
 
+// ---------- Pop-ups: aanmelden (#aanmelden) en act insturen (#act) ----------
+// Elke link naar #aanmelden of #act opent de pop-up. Je kunt zo'n adres dus ook gewoon doorsturen.
+(() => {
+  const POPS = { '#aanmelden': document.getElementById('pop-aanmelden'), '#act': document.getElementById('pop-act') };
+  const pops = Object.values(POPS);
+
+  function open(pop) {
+    pops.forEach((p) => p !== pop && p.open && p.close());
+    // al eens verstuurd? dan weer een leeg formulier
+    const klaar = pop.querySelector('.pop__klaar');
+    if (!klaar.hidden) { klaar.hidden = true; pop.querySelector('form').hidden = false; }
+    if (!pop.open) pop.showModal();
+    pop.scrollTop = 0;
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const pop = POPS[a.getAttribute('href')];
+    if (pop) { e.preventDefault(); open(pop); }
+    else pops.forEach((p) => p.open && p.close());   // bijvoorbeeld de link naar het gastenboek
+  }, true);
+
+  for (const pop of pops) {
+    const form = pop.querySelector('form'), knop = form.querySelector('[type=submit]');
+    const fout = form.querySelector('.pop__fout'), klaar = pop.querySelector('.pop__klaar');
+    pop.querySelector('.pop__dicht').addEventListener('click', () => pop.close());
+    // klik naast de pop-up sluit hem; wat je invulde blijft bewaard
+    let raakNaast = false;
+    const naast = (e) => { const r = pop.getBoundingClientRect(); return e.target === pop && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+    pop.addEventListener('pointerdown', (e) => { raakNaast = naast(e); });
+    pop.addEventListener('click', (e) => { if (raakNaast && naast(e)) pop.close(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (knop.disabled) return;
+      const velden = new FormData(form);
+      const data = { type: form.dataset.type, ...Object.fromEntries(velden), dagen: velden.getAll('dagen') };
+      const meld = (tekst) => { fout.textContent = tekst; fout.scrollIntoView({ block: 'nearest' }); };
+      fout.textContent = '';
+      if (data.type === 'aanwezig' && !data.dagen.length) return meld('Kies op welke dag je komt.');
+      if (!/^https?:$/.test(location.protocol)) return meld('Aanmelden werkt alleen als de site online staat.');
+      knop.disabled = true;
+      try {
+        let antwoord, uitslag;
+        try {
+          antwoord = await fetch('/api/aanmelden', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout?.(20000) });
+          uitslag = await antwoord.json();
+        } catch { throw new Error(antwoord?.status === 429 ? 'Rustig aan! Probeer het over een minuutje weer.' : 'Het versturen lukte niet. Probeer het zo nog eens; wat je invulde blijft staan.'); }
+        if (!antwoord.ok) throw new Error(uitslag.fout || 'Er ging iets mis.');
+        form.reset();
+        form.hidden = true; klaar.hidden = false;
+        pop.scrollTop = 0; klaar.focus();
+      } catch (err) { meld(err.message); }
+      finally { knop.disabled = false; }
+    });
+  }
+
+  if (POPS[location.hash]) open(POPS[location.hash]);
+})();
+
+// ---------- Fotolint: rij verdubbelen zodat hij naadloos rondloopt ----------
+(() => {
+  const lint = document.querySelector('.fotolint'), rij = lint.querySelector('.fotolint__rij');
+  const kopie = (img) => { const k = img.cloneNode(); k.alt = ''; k.setAttribute('aria-hidden', 'true'); return k; };
+  const zet = [...rij.children];
+  for (let i = 0; i < 6 && rij.offsetWidth < innerWidth * 1.1; i++) rij.append(...zet.map(kopie));   // breder dan het scherm
+  rij.append(...[...rij.children].map(kopie));
+  rij.style.setProperty('--duur', Math.round(rij.offsetWidth / 2 / 28) + 's');                       // 28 pixels per seconde
+  new IntersectionObserver(([e]) => lint.classList.toggle('in-beeld', e.isIntersecting)).observe(lint);
+})();
+
 // ---------- Uitnodiging: verkleuren alleen als je het ziet ----------
 new IntersectionObserver(([e]) => e.target.classList.toggle('in-beeld', e.isIntersecting)).observe(document.querySelector('.invite'));
 
@@ -1652,7 +1979,7 @@ new IntersectionObserver(([e]) => e.target.classList.toggle('in-beeld', e.isInte
   ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => { if (anim) { cancelAnimationFrame(anim); anim = null; } }, { passive: true }));
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || e.defaultPrevented) return;
     const target = a.getAttribute('href') === '#top' ? document.body : document.querySelector(a.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
