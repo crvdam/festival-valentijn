@@ -35,7 +35,6 @@ const SOORTEN = {
   },
   act: (d) => ({
     naam: tekst(d.naam, 120, 'Vul je naam in.'),
-    soort: keuze(d.soort, ['act', 'muziek', 'masterclass', 'iets anders'], 'Kies wat je wilt doen.'),
     omschrijving: tekst(d.omschrijving, 1500, 'Vertel wat je wilt doen.'),
     duur: keuze(d.duur, ['weet nog niet', '15 minuten', '30 minuten', '45 minuten', '1 uur', 'langer'], 'Kies hoe lang het duurt.'),
     dagen: dagen(d.dagen),

@@ -184,6 +184,9 @@
   .menu li:nth-child(4) a { --r: 1.8deg; }
   .menu-open .menu li:nth-child(5) a { transition-delay: .2s; }
   .menu-open .menu li:nth-child(6) a { transition-delay: .25s; }
+  .menu li:nth-child(5) { margin-top: 1.1rem; }                       /* de twee aanmeldknoppen staan los van de rest */
+  .menu li:nth-child(6) { margin-top: .6rem; }
+  .menu li:nth-child(n+5) a { border: 3px solid var(--cream); padding: .3em .55em .25em; box-shadow: .25rem .3rem 0 rgba(20,5,8,.7); }
   .menu li:nth-child(5) a { --r: -1.2deg; }
   .menu li:nth-child(6) a { --r: 1deg; }
 
@@ -218,7 +221,7 @@
   }
 
   .info__inner { max-width: min(92rem, 100%); margin: 0 auto; width: 100%; }
-  .info__head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: clamp(2.4rem, 5vh, 3.6rem); }
+  .info__head { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-bottom: clamp(3.4rem, 7vh, 4.4rem); }
   .info__head h2 { font-size: clamp(2rem, 4.5vw, 6rem); --r: -1.5deg; }
   .info__head .rsvp { font-size: clamp(.8rem, 1.3vw, 1.05rem); --r: 2deg; }
 
@@ -661,7 +664,22 @@
   /* ---------- Pop-ups: aanmelden en act insturen ---------- */
   html:has(dialog[open]) { overflow: hidden; }
   a.rsvp { text-decoration: none; }
-  .letter a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
+  /* Knoppen voor de twee aanmeldingen */
+  .knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 1.6rem; }
+  .knop {
+    display: inline-grid; place-items: center; min-height: 3rem; padding: .35em 1.1em .25em;
+    background: var(--kleur, var(--pink)); color: var(--cream);
+    font-family: "League Spartan", sans-serif; font-weight: 800; font-size: clamp(1.15rem, 1.5vw, 1.7rem); line-height: 1.1; letter-spacing: 0;
+    text-decoration: none; text-shadow: .045em .055em 0 #2a0b10;
+    border: 3px solid var(--ink); box-shadow: .28rem .32rem 0 var(--ink);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .knop--act { --kleur: var(--green); }
+  .knop:hover { transform: translate(-.1rem, -.1rem); box-shadow: .4rem .45rem 0 var(--ink); }
+  .knop:active { transform: translate(.22rem, .25rem); box-shadow: .06rem .07rem 0 var(--ink); }   /* knop wordt echt ingedrukt */
+  .knop:focus-visible { outline: 3px solid #2a8cff; outline-offset: 4px; }
+  .letter .knoppen { margin-top: 1.3rem; }
+  .info .knop { border-color: var(--cream); box-shadow: .28rem .32rem 0 rgba(10,3,5,.85); }
   .menu a.green:hover, .menu a.green:focus-visible { background: var(--ink); }
 
   .pop {
@@ -834,8 +852,12 @@
     <article class="letter">
       <span class="letter__rand" aria-hidden="true"></span>
       <p>Hierbij de uitnodiging voor het tweedaagse mini-festival <span class="festival">I Got Ants In My Pants And I Need To Dance</span>, ter ere van onze verjaardagen.</p>
-      <p>We kijken er naar uit om jullie te omhelzen in de Franse lentezon en onze band te vieren met muziek, workshops en dansjes op een hele bijzondere plek. De line-up begint vorm te krijgen. Maar er is nog ruimte in het programma. <span class="todo">(namen volgen)</span> Wil jij nog een bijdrage leveren of ken je iemand? <a href="#act">Laat het ons weten.</a></p>
-      <p><a class="roep" href="#aanmelden">Meld je aan!</a> Graag vóór 1 januari 2027.</p>
+      <p>We kijken er naar uit om jullie te omhelzen in de Franse lentezon en onze band te vieren met muziek, workshops en dansjes op een hele bijzondere plek. De line-up begint vorm te krijgen. Maar er is nog ruimte in het programma. <span class="todo">(namen volgen)</span> Wil jij nog een bijdrage leveren of ken je iemand? Laat het ons weten.</p>
+      <p><span class="roep">Meld je aan!</span> Graag vóór 1 januari 2027.</p>
+      <div class="knoppen">
+        <a class="knop" href="#aanmelden">Aanmelden</a>
+        <a class="knop knop--act" href="#act">Act aanmelden</a>
+      </div>
       <div class="letter__slot">
         <span class="letter__zegel" aria-hidden="true"></span>
         <p class="sign">Liefs, <span class="names">Ine, Arthur en Valentijn</span></p>
@@ -893,7 +915,7 @@
     <li><a class="tag pink" href="#info">Praktische info</a></li>
     <li><a class="tag pink" href="#gastenboek">Gastenboek</a></li>
     <li><a class="tag green" href="#aanmelden">Aanmelden</a></li>
-    <li><a class="tag green" href="#act">Act insturen</a></li>
+    <li><a class="tag green" href="#act">Act aanmelden</a></li>
   </ul>
 </nav>
 
@@ -911,7 +933,11 @@
   <div class="info__inner">
     <div class="info__head">
       <h2 class="tag pink title">Praktische info</h2>
-      <a class="tag black rsvp" href="#aanmelden">Meld je aan vóór 1 januari 2027!</a>
+      <span class="tag black rsvp">Meld je aan vóór 1 januari 2027!</span>
+      <div class="knoppen">
+        <a class="knop" href="#aanmelden">Aanmelden</a>
+        <a class="knop knop--act" href="#act">Act aanmelden</a>
+      </div>
     </div>
 
     <div class="cards">
@@ -1006,7 +1032,7 @@
         <label><input type="radio" name="kamperen" value="weet nog niet"><span>Weet ik nog niet</span></label>
       </div>
     </fieldset>
-    <label class="veld"><span>Nog iets kwijt? <small>(dieetwensen, vragen)</small></span><textarea name="opmerking" maxlength="600"></textarea></label>
+    <label class="veld"><span>Nog iets kwijt?</span><textarea name="opmerking" maxlength="600"></textarea></label>
     <input class="pop__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="pop__fout" role="alert"></p>
     <div class="pop__onder">
@@ -1028,16 +1054,7 @@
     <h2 class="tag title" id="kop-act">Ik doe iets!</h2>
     <p>Een optreden, een dj-set, een masterclass zuurdesem? Er is nog ruimte in het programma.</p>
     <label class="veld"><span>Wie ben je? <small>(of hoe heet jullie groep)</small></span><input name="naam" maxlength="120" required autocomplete="name"></label>
-    <fieldset>
-      <legend>Wat wil je doen?</legend>
-      <div class="keuzes">
-        <label><input type="radio" name="soort" value="act" required><span>Act</span></label>
-        <label><input type="radio" name="soort" value="muziek"><span>Muziek</span></label>
-        <label><input type="radio" name="soort" value="masterclass"><span>Masterclass</span></label>
-        <label><input type="radio" name="soort" value="iets anders"><span>Iets anders</span></label>
-      </div>
-    </fieldset>
-    <label class="veld"><span>Vertel!</span><textarea name="omschrijving" maxlength="1500" required placeholder="Wat ga je doen?"></textarea></label>
+    <label class="veld"><span>Wat wil je doen?</span><textarea name="omschrijving" maxlength="1500" required placeholder="Bijvoorbeeld een act, muziek of een masterclass"></textarea></label>
     <label class="veld"><span>Hoe lang duurt het ongeveer?</span><select name="duur">
       <option value="weet nog niet">Weet ik nog niet</option><option>15 minuten</option><option>30 minuten</option><option>45 minuten</option><option>1 uur</option><option value="langer">Langer dan een uur</option>
     </select></label>
