@@ -68,8 +68,8 @@ window.TALEN = {
     'geld.d66': ['D66 rate', 'Tarif D66'],
     'slaap.kop': ['Staying over', 'Hébergement'],
     'slaap.1': [
-      'You’re welcome to camp on the grounds until Sunday. You can set up camp from Thursday afternoon, 29 April. We’ll provide basic facilities.',
-      'Vous êtes les bienvenus pour camper sur le terrain jusqu’au dimanche inclus. Vous pouvez vous installer dès le jeudi 29 avril après-midi. Nous prévoyons des équipements simples.'],
+      'You’re welcome to camp on the grounds until Sunday. You can set up camp from Friday morning, 30 April. We’ll provide basic facilities.',
+      'Vous êtes les bienvenus pour camper sur le terrain jusqu’au dimanche inclus. Vous pouvez vous installer dès le vendredi 30 avril au matin. Nous prévoyons des équipements simples.'],
     'slaap.2': ['You can also find a place to stay nearby, for example:', 'Vous pouvez aussi vous loger dans les environs, par exemple&nbsp;:'],
     'slaap.3': [
       'a house via platforms such as Airbnb or Gîtes de France, for instance in the nearby villages of Rancon or Châteauponsac',
@@ -86,7 +86,6 @@ window.TALEN = {
       '<strong>En train&nbsp;:</strong> gare de La Souterraine (à 30 min en voiture de Grimaudy), Limoges (30 min) ou Bellac (15 min).'],
 
     // ---------- In de buurt ----------
-    'buurt.1.stempel': ['1 May', '1er mai'],
     'buurt.1.kop': ['Flea markets', 'Vide-greniers'],
     'buurt.1.1': [
       'On Saturday 1 May 2027, Labour Day (<em lang="fr">Fête du Travail</em>), there are <em lang="fr">vide-greniers</em> (flea markets) and other markets with local produce all over France. Exact locations and details will follow in the new year.',

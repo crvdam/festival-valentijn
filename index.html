@@ -429,8 +429,7 @@
   .letter .festival, .letter .roep { color: #c4125c; font-weight: 800; }
   .letter .todo { color: #85775f; }
   .letter .roep { font-size: 1.3em; line-height: 1.4; margin-right: .15em; white-space: nowrap; }
-  .letter__slot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1em; }
-  .letter__zegel { flex: none; width: clamp(4.6rem, 6.4vw, 8rem); aspect-ratio: 1; background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3e%3cg transform='translate(1.5 1.7)' fill='%236f675a' stroke='%236f675a' opacity='.36'%3e%3ccircle cx='60' cy='60' r='54' fill='none' stroke-width='3'/%3e%3ccircle cx='60' cy='60' r='48' fill='none' stroke-width='1.2'/%3e%3cg fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M56 55L42 46L30 28M56 60L38 60L24 64M56 64L43 76L36 94M64 55L78 46L90 28M64 60L82 60L96 64M64 64L77 76L84 94M56 36L50 26L42 22M64 36L70 26L78 22'/%3e%3c/g%3e%3cg stroke='none'%3e%3cellipse cx='60' cy='84' rx='11' ry='16'/%3e%3cellipse cx='60' cy='60' rx='5.5' ry='10'/%3e%3cellipse cx='60' cy='41' rx='7.5' ry='8'/%3e%3c/g%3e%3c/g%3e%3cg transform='translate(-1.3 -1.4)' fill='%23fff' stroke='%23fff' opacity='0.95'%3e%3ccircle cx='60' cy='60' r='54' fill='none' stroke-width='3'/%3e%3ccircle cx='60' cy='60' r='48' fill='none' stroke-width='1.2'/%3e%3cg fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M56 55L42 46L30 28M56 60L38 60L24 64M56 64L43 76L36 94M64 55L78 46L90 28M64 60L82 60L96 64M64 64L77 76L84 94M56 36L50 26L42 22M64 36L70 26L78 22'/%3e%3c/g%3e%3cg stroke='none'%3e%3cellipse cx='60' cy='84' rx='11' ry='16'/%3e%3cellipse cx='60' cy='60' rx='5.5' ry='10'/%3e%3cellipse cx='60' cy='41' rx='7.5' ry='8'/%3e%3c/g%3e%3c/g%3e%3cg transform='translate(0 0)' fill='%23faf7f0' stroke='%23faf7f0' opacity='1'%3e%3ccircle cx='60' cy='60' r='54' fill='none' stroke-width='3'/%3e%3ccircle cx='60' cy='60' r='48' fill='none' stroke-width='1.2'/%3e%3cg fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M56 55L42 46L30 28M56 60L38 60L24 64M56 64L43 76L36 94M64 55L78 46L90 28M64 60L82 60L96 64M64 64L77 76L84 94M56 36L50 26L42 22M64 36L70 26L78 22'/%3e%3c/g%3e%3cg stroke='none'%3e%3cellipse cx='60' cy='84' rx='11' ry='16'/%3e%3cellipse cx='60' cy='60' rx='5.5' ry='10'/%3e%3cellipse cx='60' cy='41' rx='7.5' ry='8'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e") center / contain no-repeat; rotate: -8deg; }
+  .letter__slot { display: flex; justify-content: flex-end; margin-top: 1em; }
   .letter .sign { text-align: right; }
   .letter .sign .names { display: block; font-size: 1.15em; font-weight: 800; line-height: 1.5; }
 
@@ -795,6 +794,7 @@
   .knop:active { transform: translate(.22rem, .25rem); box-shadow: .06rem .07rem 0 var(--ink); }   /* knop wordt echt ingedrukt */
   .knop:focus-visible { outline: 3px solid #2a8cff; outline-offset: 4px; }
   .letter .knoppen { margin-top: 1.3rem; }
+  .info .knoppen { position: relative; z-index: 1; flex-basis: 100%; margin-top: clamp(.6rem, 1.1vw, 1.6rem); }   /* vrij van de slagschaduw van de kop */
   .info .knop { border-color: var(--cream); box-shadow: .28rem .32rem 0 rgba(10,3,5,.85); }
   .menu a.green:hover, .menu a.green:focus-visible { background: var(--ink); }
 
@@ -977,7 +977,6 @@
         <a class="knop knop--act" href="#act" data-t="act">Act aanmelden</a>
       </div>
       <div class="letter__slot">
-        <span class="letter__zegel" aria-hidden="true"></span>
         <p class="sign" data-t="brief.groet">Liefs, <span class="names">Ine, Arthur en Valentijn</span></p>
       </div>
     </article>
@@ -1123,7 +1122,7 @@
 
       <article class="card card--hoog c-salmon">
         <h3 class="tag green label" data-t="slaap.kop">Logeren</h3>
-        <p data-t="slaap.1">Je bent welkom om op het terrein te kamperen tot en met zondag. Je kunt vanaf donderdagmiddag 29 april je kampement opzetten. We zorgen voor simpele faciliteiten.</p>
+        <p data-t="slaap.1">Je bent welkom om op het terrein te kamperen tot en met zondag. Je kunt vanaf vrijdagochtend 30 april je kampement opzetten. We zorgen voor simpele faciliteiten.</p>
         <p data-t="slaap.2">Je kunt ook in de buurt logement zoeken, bijvoorbeeld:</p>
         <ul>
           <li><a href="https://www.camping-lac-saint-pardoux.fr/#hebergements" target="_blank" rel="noopener">Camping du Lac de Saint-Pardoux</a></li>
@@ -1152,20 +1151,17 @@
     </div>
     <div class="kaarten">
     <article class="kaart">
-      <div class="zegel" style="--k:#f2b632" aria-hidden="true"><svg viewBox="0 0 60 72"><path d="M9 30h42l-5-13H14z" fill="#fcfaf5"/><path d="M14 17h8l-3 13H9zM28 17h6l1 13H25zM40 17h6l5 13H41z" fill="#e5196f"/><path d="M9 30a4.2 4.2 0 0 0 8.4 0a4.2 4.2 0 0 0 8.4 0a4.2 4.2 0 0 0 8.4 0a4.2 4.2 0 0 0 8.4 0a4.2 4.2 0 0 0 8.4 0z" fill="#fcfaf5"/><path d="M13 33v22M47 33v22" stroke="#1c0c0e" stroke-width="3"/><circle cx="21" cy="41" r="4" fill="#f0762a"/><circle cx="29" cy="41" r="4" fill="#2f5d37"/><path d="M36 36h8v9h-8z" fill="#1c0c0e"/><path d="M9 45h42v6H9z" fill="#7a4420"/></svg><span data-t="buurt.1.stempel">1 mei</span></div>
       <h3 data-t="buurt.1.kop">Rommelmarkten</h3>
       <p data-t="buurt.1.1">Op zaterdag 1 mei 2027, de Dag van de Arbeid (<em lang="fr">Fête du Travail</em>), zijn er in heel Frankrijk <em lang="fr">vide-greniers</em> (rommelmarkten) en andere markten met lokale producten. De exacte locaties en details volgen in het nieuwe jaar.</p>
     </article>
 
     <article class="kaart">
-      <div class="zegel" style="--k:#a9dde6" aria-hidden="true"><svg viewBox="0 0 60 72"><circle cx="45" cy="17" r="7" fill="#ffd21f"/><path d="M0 52L20 22l12 17 9-12 19 25z" fill="#2f5d37"/><path d="M0 60V48q18-8 34 0t26-2v14z" fill="#7cc05a"/><path d="M27 60q2-5 8-7t2-8" fill="none" stroke="#fcfaf5" stroke-width="3" stroke-dasharray="4 3"/><g fill="none" stroke="#1c0c0e" stroke-width="2.2"><circle cx="11" cy="60" r="5.5"/><circle cx="26" cy="60" r="5.5"/><path d="M11 60l6-9h7l2 9M17 51l3 9h-9M24 51l-1-3h4" stroke-linejoin="round"/></g></svg><span>VTT</span></div>
       <h3 data-t="buurt.2.kop">Fietsen en wandelen</h3>
       <p data-t="buurt.2.1">Er zijn kilometers idyllische routes door de natuur en dorpjes op de <em lang="fr">vélo tout-terrain</em> (VTT), voor zowel beginners als gevorderden.</p>
       <p data-t="buurt.2.2">Daarnaast zijn er talloze wandelroutes, waaronder de Butte de Frochet, Les Monts de Blond en de Sentier des Trois Moulins in Rancon.</p>
     </article>
 
     <article class="kaart">
-      <div class="zegel" style="--k:#f0906c" aria-hidden="true"><svg viewBox="0 0 60 72"><path d="M15 34a15 15 0 0 1 30 0z" fill="#ffd21f"/><path d="M0 34h60v38H0z" fill="#1f6fb8"/><path d="M31 12v32" stroke="#1c0c0e" stroke-width="2.5"/><path d="M33 13l15 27H33z" fill="#fcfaf5"/><path d="M29 20L15 40h14z" fill="#e5196f"/><path d="M13 44h36l-6 9H20z" fill="#1c0c0e"/><path d="M2 60q5-5 10 0t10 0 10 0 10 0 10 0 8-2" fill="none" stroke="#fcfaf5" stroke-width="2.6"/></svg><span>15 min</span></div>
       <h3 data-t="buurt.3.kop">Lac de Saint-Pardoux</h3>
       <p data-t="buurt.3.1">Op 15 minuten afstand ligt dit meer, met verschillende strandjes, wandel- en fietsroutes en watersport, zoals kanoën, surfen en wakeboarden. Ernaast vind je een zwembad (met hamam) en een klimbos.</p>
     </article>
@@ -1178,7 +1174,6 @@
     </article>
 
     <article class="kaart">
-      <div class="zegel" style="--k:#7bc4a4" aria-hidden="true"><svg viewBox="0 0 60 72"><path d="M30 20c0-4 6-4 6-8s-8-5-8 0" fill="none" stroke="#1c0c0e" stroke-width="2.6" stroke-linecap="round"/><path d="M19 27l11-7 11 7 13 9-7 9-6-4v19H19V41l-6 4-7-9z" fill="#fcfaf5"/><path d="M19 45h22v4H19zM19 52h22v4H19zM19 38h22v4H19z" fill="#e5196f"/></svg><span>Vintage</span></div>
       <h3 data-t="buurt.5.kop">Tweedehands winkels</h3>
       <p data-t="buurt.5.1">Voor de liefhebbers is er een lijstje beschikbaar. Laat het ons weten!</p>
     </article>
