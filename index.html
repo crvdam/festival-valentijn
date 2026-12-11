@@ -824,6 +824,8 @@
   .pop h2.tag { justify-self: start; font-size: clamp(1.7rem, 6vw, 2.5rem); background: var(--accent); max-width: calc(100% - 3.2rem); --r: -1.5deg; }
   .pop--act h2.tag { background: var(--green); }
   .pop__vel fieldset { border: 0; min-width: 0; }
+  .pop__vel .duo { display: grid; gap: inherit; }
+  @media (min-width: 560px) { .pop__vel .duo { grid-template-columns: 1fr 1fr; align-items: end; } }
   .pop__vel legend, .pop__vel .veld > span { display: block; margin-bottom: .4rem; font-size: .9rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
   .pop__vel .veld small, .pop__vel legend small { font-weight: 500; }
   .pop__vel small { text-transform: none; letter-spacing: 0; opacity: .7; }
@@ -1233,6 +1235,10 @@
     <h2 class="tag title" id="kop-aanmelden" data-t="erbij">Ik ben erbij!</h2>
     <p data-t="form.intro">Wat leuk! Laat even weten wanneer je er bent. Graag vóór 1 februari 2027.</p>
     <label class="veld"><span data-t="form.wie">Wie komen er?</span><input name="naam" maxlength="120" required autocomplete="name" data-tp="form.wie.hint" placeholder="Jouw naam, en wie je meeneemt"></label>
+    <div class="duo">
+      <label class="veld"><span data-t="form.email">E-mailadres</span><input name="email" type="email" maxlength="200" required autocomplete="email"></label>
+      <label class="veld"><span data-t="form.telefoon">Telefoon <small>(mag, hoeft niet)</small></span><input name="telefoon" type="tel" maxlength="30" autocomplete="tel"></label>
+    </div>
     <label class="veld"><span data-t="form.personen">Met hoeveel personen? <small>(kinderen meegeteld)</small></span><input name="personen" type="number" inputmode="numeric" min="1" max="20" required value="1"></label>
     <fieldset>
       <legend data-t="form.dag">Op welke dag kom je? <small>(allebei mag)</small></legend>
@@ -1271,6 +1277,10 @@
     <h2 class="tag title" id="kop-act" data-t="act.kop">Ik doe iets!</h2>
     <p data-t="act.intro">Een optreden, een dj-set, een masterclass zuurdesem? Er is nog ruimte in het programma.</p>
     <label class="veld"><span data-t="act.wie">Wie ben je? <small>(of hoe heet jullie groep)</small></span><input name="naam" maxlength="120" required autocomplete="name"></label>
+    <div class="duo">
+      <label class="veld"><span data-t="form.email">E-mailadres</span><input name="email" type="email" maxlength="200" required autocomplete="email"></label>
+      <label class="veld"><span data-t="form.telefoon">Telefoon <small>(mag, hoeft niet)</small></span><input name="telefoon" type="tel" maxlength="30" autocomplete="tel"></label>
+    </div>
     <label class="veld"><span data-t="act.wat">Wat wil je doen?</span><textarea name="omschrijving" maxlength="1500" required data-tp="act.wat.hint" placeholder="Bijvoorbeeld een act, muziek of een masterclass"></textarea></label>
     <label class="veld"><span data-t="act.duur">Hoe lang duurt het ongeveer?</span><select name="duur">
       <option value="weet nog niet" data-t="form.weetniet">Weet ik nog niet</option><option value="15 minuten" data-t="duur.15">15 minuten</option><option value="30 minuten" data-t="duur.30">30 minuten</option><option value="45 minuten" data-t="duur.45">45 minuten</option><option value="1 uur" data-t="duur.60">1 uur</option><option value="langer" data-t="duur.langer">Langer dan een uur</option>

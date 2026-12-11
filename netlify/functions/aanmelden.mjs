@@ -17,6 +17,12 @@ const tekst = (v, max, verplicht) => {
   return t;
 };
 const keuze = (v, opties, melding) => { if (!opties.includes(v)) throw new Fout(melding); return v; };
+const contact = (d) => {
+  const email = tekst(d.email, 200), telefoon = tekst(d.telefoon, 30);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Fout('Vul een geldig e-mailadres in.');
+  if (telefoon && (!/^[+\d\s().\/-]+$/.test(telefoon) || telefoon.replace(/\D/g, '').length < 6)) throw new Fout('Vul een geldig telefoonnummer in.');
+  return { email, telefoon };
+};
 const dagen = (v) => DAGEN.filter((d) => Array.isArray(v) && v.includes(d));
 
 const SOORTEN = {
@@ -27,6 +33,7 @@ const SOORTEN = {
     if (!op.length) throw new Fout('Kies op welke dag je komt.');
     return {
       naam: tekst(d.naam, 120, 'Vul je naam in.'),
+      ...contact(d),
       personen,
       dagen: op,
       kamperen: keuze(d.kamperen, ['ja', 'nee', 'weet nog niet'], 'Geef aan of je blijft kamperen.'),
@@ -35,6 +42,7 @@ const SOORTEN = {
   },
   act: (d) => ({
     naam: tekst(d.naam, 120, 'Vul je naam in.'),
+    ...contact(d),
     omschrijving: tekst(d.omschrijving, 1500, 'Vertel wat je wilt doen.'),
     duur: keuze(d.duur, ['weet nog niet', '15 minuten', '30 minuten', '45 minuten', '1 uur', 'langer'], 'Kies hoe lang het duurt.'),
     dagen: dagen(d.dagen),

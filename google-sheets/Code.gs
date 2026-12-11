@@ -13,7 +13,9 @@
  *  4. Zet in Netlify bij Environment variables:  SHEETS_URL = de URL,  SHEETS_GEHEIM = de geheime code.
  *  5. Deel de Sheet met Ine, Arthur en Valentijn.
  *
- * Later iets aan deze code veranderd? Implementeren → Implementaties beheren → potlood → Nieuwe versie.
+ * Later iets aan deze code veranderd? Plak de nieuwe code over de oude heen en sla op. Daarna:
+ * Implementeren → Implementaties beheren → potlood → Nieuwe versie → Implementeren.
+ * (Niet "Nieuwe implementatie": dan verandert de URL.) De functie "instellen" hoef je niet opnieuw uit te voeren.
  */
 
 var TABBEN = {
@@ -28,6 +30,22 @@ var TABBEN = {
     rij: function (d) { return [tijd(d), t(d.naam), t(d.soort), t(d.omschrijving), t(d.duur), dag(d, 'vrijdag'), dag(d, 'zaterdag'), t(d.nodig), t(d.id)]; }
   }
 };
+
+// Later bijgekomen kolommen. Die komen achteraan, rechts van alles wat er al staat, zodat bestaande rijen en
+// formules blijven kloppen. Het script zoekt ze op de kop in rij 1 en maakt ze zelf aan als ze er nog niet zijn.
+var EXTRA = [
+  { kop: 'E-mail', waarde: function (d) { return t(d.email); } },
+  { kop: 'Telefoon', waarde: function (d) { return t(d.telefoon); } }
+];
+
+function kolomVan(blad, kop) {
+  var breed = Math.max(1, blad.getLastColumn());
+  var plek = blad.getRange(1, 1, 1, breed).getValues()[0].indexOf(kop);
+  if (plek >= 0) return plek + 1;
+  if (breed >= blad.getMaxColumns()) blad.insertColumnAfter(breed);
+  blad.getRange(1, breed + 1, 1, 1).setValues([[kop]]).setFontWeight('bold');
+  return breed + 1;
+}
 
 function tijd(d) { return new Date(d.ts); }
 function dag(d, naam) { return (d.dagen || []).indexOf(naam) >= 0 ? 'ja' : ''; }
@@ -97,8 +115,10 @@ function doPost(e) {
       var blad = tabblad(boek, item.type);
       // Staat deze aanmelding er al (bijvoorbeeld na een nieuwe poging)? Dan overslaan.
       if (blad.createTextFinder(item.id).matchEntireCell(true).findNext()) return;
-      var rij = tab.rij(item);
-      blad.getRange(blad.getLastRow() + 1, 1, 1, rij.length).setValues([rij]);
+      var rij = tab.rij(item), nr = blad.getLastRow() + 1;
+      var extra = EXTRA.map(function (x) { return { kolom: kolomVan(blad, x.kop), waarde: x.waarde(item) }; });
+      extra.forEach(function (x) { if (x.waarde) blad.getRange(nr, x.kolom, 1, 1).setValues([[x.waarde]]); });
+      blad.getRange(nr, 1, 1, rij.length).setValues([rij]);   // als laatste: met de ID erin is de rij pas compleet
     });
     SpreadsheetApp.flush();
     return antwoord({ ok: true });
