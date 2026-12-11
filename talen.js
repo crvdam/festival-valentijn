@@ -127,7 +127,7 @@ window.TALEN = {
       'Quelle joie&nbsp;! Dites-nous quand vous serez là, de préférence avant le 1er février 2027.'],
     'form.wie': ['Who is coming?', 'Qui vient&nbsp;?'],
     'form.wie.hint': ['Your name, and who you’re bringing', 'Votre nom, et qui vous accompagne'],
-    'form.email': ['Email address', 'Adresse e-mail'],
+    'form.email': ['Email <small>(optional)</small>', 'E-mail <small>(facultatif)</small>'],
     'form.telefoon': ['Phone <small>(optional)</small>', 'Téléphone <small>(facultatif)</small>'],
     'form.personen': ['How many people? <small>(children included)</small>', 'Combien de personnes&nbsp;? <small>(enfants compris)</small>'],
     'form.dag': ['Which day are you coming? <small>(both is fine)</small>', 'Quel jour venez-vous&nbsp;? <small>(les deux, c’est possible)</small>'],

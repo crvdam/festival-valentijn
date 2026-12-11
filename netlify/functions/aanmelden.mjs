@@ -19,7 +19,7 @@ const tekst = (v, max, verplicht) => {
 const keuze = (v, opties, melding) => { if (!opties.includes(v)) throw new Fout(melding); return v; };
 const contact = (d) => {
   const email = tekst(d.email, 200), telefoon = tekst(d.telefoon, 30);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Fout('Vul een geldig e-mailadres in.');
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Fout('Vul een geldig e-mailadres in.');
   if (telefoon && (!/^[+\d\s().\/-]+$/.test(telefoon) || telefoon.replace(/\D/g, '').length < 6)) throw new Fout('Vul een geldig telefoonnummer in.');
   return { email, telefoon };
 };
